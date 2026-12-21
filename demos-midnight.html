@@ -1,0 +1,1073 @@
+---
+layout: null
+permalink: /demos/midnight/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf6ec">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Bon Ivy · Midnight Lab</title>
+<link rel="stylesheet" href="../../demo-practice.css">
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{--green:#205542;--rust:#994823;--line:#d6cbb6;--paper:#faf6ec;--ink:#262f26}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 DM,Arial,sans-serif}
+.shell{width:min(1120px,92%);margin:auto}
+header,.brand,.subbrand,.row,.between,.clock,button,.eyebrow,.duration,.location,nav,.miniRow,.result,footer,.tick,.art,.verdict{display:flex;align-items:center;gap:12px}
+header{padding:17px 0;border-bottom:3px double var(--line)}
+.brand,h1,h2,h3{font:700 30px/1.12 Fraunces,Georgia,serif;margin:0;letter-spacing:-.035em}
+.brand{color:var(--green);gap:6px;white-space:nowrap}.brand svg{width:32px}
+.subbrand{border-left:1px solid var(--line);padding-left:16px;font-weight:bold;gap:6px;color:#414562}
+.clock{margin-left:auto}.ico{width:20px;height:20px;flex:none}
+button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}
+button{gap:8px;border:none;background:none;justify-content:center;min-height:43px;font-weight:bold;color:var(--green);padding:6px;transition:background .15s,transform .15s}
+button:hover{background:#e7eada}button:active{transform:scale(.98)}
+.btn{border-radius:8px;background:var(--green);color:white;padding:13px 20px;min-height:46px}
+.btn:hover{background:#113b2f}.small{padding:9px 14px;font-size:15px;min-height:41px}
+.lineBtn{border:1px solid #9ea797;color:var(--green);background:transparent}.lineBtn:hover{background:#e3ebdb}
+.intro{display:grid;grid-template-columns:54% 46%;align-items:center;position:relative}
+.introCopy{padding:36px 0;z-index:1}
+#scene{width:100%;height:auto;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 68% 66%,black 57%,transparent 84%)}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:bold;gap:7px}
+.rust,.danger,.fail{color:var(--rust)}.line{background:currentColor;width:30px;height:1px}
+h1{font-size:clamp(42px,5.95vw,74px);margin:12px 0;color:#213d31}em{font-weight:400;color:var(--rust)}
+.intro p{font-size:19px;max-width:460px;margin:0 0 24px;color:#504b40}
+nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0}
+.tab{width:25%;padding:15px 2px;border-bottom:3px solid transparent;color:#625d50}
+.tab[aria-pressed=true]{color:var(--green);border-color:var(--green);background:#e9ecdf}
+.between,.miniRow,footer{justify-content:space-between}.between,.row,footer,.location{flex-wrap:wrap}
+.toolbar{padding:24px 0 18px}
+.switch{display:flex;border:1px solid var(--line);border-radius:9px;padding:3px}
+.pick{border-radius:6px;min-height:33px;font-size:14px;padding:5px 15px;color:#665e50}.pick[aria-pressed=true]{background:#e5e7d8;color:#214b38}
+.selectTitle{position:relative;max-width:100%}
+.selectTitle select{appearance:none;background:none;border:none;border-radius:0;font:700 28px Fraunces,serif;letter-spacing:-.04em;padding:4px 32px 4px 0;width:100%;color:var(--ink)}
+.selectTitle svg{position:absolute;right:5px;top:12px;pointer-events:none}
+.location{max-width:100%;gap:5px}.location button{font-size:14px}
+.field{border-radius:16px;border:1px solid var(--line);padding:20px 25px;background:radial-gradient(#ad91671c .9px,transparent 1px) 0 0/14px 14px,#f3ecdc}
+.bubbles{display:flex;align-items:center;justify-content:space-evenly;gap:20px;flex-wrap:wrap;padding:16px 0}
+.neighbor{text-align:center;color:#4c4938}.neighbor h3{font-size:22px;margin:12px 0 3px}
+.bubble{margin:auto;display:flex;flex-direction:column;gap:1px;border-radius:50%;width:var(--size);height:var(--size);font-size:14px;color:#513815;background:radial-gradient(circle at 32% 22%,#fff4d5,#ebce97 65%,#cfaa6e);border:1px solid #b49659;box-shadow:0 6px 12px #4a36121c,inset 0 0 0 5px #fff4}
+.bubble.trusted{background:radial-gradient(circle at 32% 22%,#518766,#296348 68%,#10422f);color:#fff;border-color:#174732}
+.bubble:hover{transform:scale(1.05)}.bubble b{font:700 calc(var(--size)*.27) Fraunces,serif;line-height:1}
+h2{font-size:29px}h3{font-size:23px}h4{margin:5px 0}p{margin:10px 0 15px}
+.smallText,small,.duration,footer{color:#615b50;font-size:14px}
+footer{margin:36px 0 20px;border-top:3px double var(--line);padding-top:18px}
+.split,.twocol{display:grid;grid-template-columns:1.3fr 1fr;gap:20px}.lab,.twocol{grid-template-columns:1fr 1fr}
+.stack,.fields,label{display:grid;align-content:start;gap:16px;min-width:0}
+label,summary{font-weight:bold}label{gap:6px}.fields{margin-top:16px}
+input,select,textarea{width:100%;min-width:0;border:1px solid #bdb4a0;border-radius:7px;background:#fffef9;padding:10px;font-weight:400}
+input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--green)}.row select,.miniRow select{width:auto}
+.box,.paper,.example{padding:22px;background:#fffdf7;border-radius:13px;border:1px solid var(--line);overflow-wrap:anywhere}
+.checkBox{background:#eef1ef}.checkBox h2{margin-top:10px}
+.miniRow,.checkLine,.event,.moderate,details{padding:13px 0;border-top:1px solid var(--line);margin-top:10px;overflow-wrap:anywhere}
+.checkLine{display:flex;gap:9px;padding:9px 0;margin:0}.checkLine svg{margin-top:2px}#checks{margin-top:15px}
+.pass,.good,.ok{color:var(--green)}.skip{color:#666}
+.moderate h3,.paper h3{margin-top:12px}.tag{font-size:13px;font-weight:bold;border-radius:6px;background:#e6eddf;padding:4px 9px}
+.ink{background:#eaebf0;color:#404862}.bad,.warn,.caution{background:#f9ead8;color:#893617}.ok{background:#e2eddd}
+.result,.verdict{margin-top:14px;padding:12px 16px;border-radius:10px}.result .plain:last-child{margin-left:auto}
+.sr{position:absolute;left:-10000px}main:focus{outline:none}
+dialog{border:none;border-radius:17px;background:var(--paper);color:inherit;width:min(560px,95%);padding:0;max-height:91vh}
+dialog::backdrop{background:#12261eb0}.modalBody{padding:15px 26px 26px}
+#popTitle{font-size:32px;outline:none;margin:4px 0 18px}.paper{margin:12px 0}.userText{white-space:pre-wrap}
+.art{background:#e1e8d3;justify-content:center;height:102px;border:3px double;padding:4px;color:#25513a;margin:14px 0;font:italic 28px Fraunces,serif}
+.art .ico{width:34px;height:34px}.music{background:#f4dfbc;color:#863f20}.plant{height:auto}.plant img{width:100%}
+.qr svg{display:block;margin:auto;width:min(230px,100%);height:auto}.center{text-align:center}
+.steps,.fileField{margin:14px 0}.quote{font:italic 19px Fraunces,serif}
+@media(max-width:800px){
+ .split{grid-template-columns:1fr}.intro p{font-size:16px}.introCopy{padding:22px 0}.intro .row{gap:6px;font-size:14px}.intro .btn{padding:10px}.subbrand{font-size:14px}.clock{gap:3px}
+ .field{padding:16px}.bubble{width:min(var(--size),26vw);height:min(var(--size),26vw)}
+}
+@media(max-width:650px){
+ .brand{font-size:24px}.brand svg{width:24px}.clock span,.subbrand,.location button span{display:none}header{gap:3px;padding:10px 0}
+ .clock button{font-size:13px;padding:6px}.clock .ico{width:16px}
+ .intro{display:flex;flex-direction:column-reverse;text-align:center}
+ #scene{width:245px;margin:6px auto -6px}.introCopy{padding:6px 0 18px}.intro .row,.intro .eyebrow{justify-content:center}
+ .intro p{margin:0 auto 12px;max-width:390px}.eyebrow{font-size:11px}h1{font-size:clamp(32px,10vw,46px);margin:7px 0}.intro .line{display:none}
+ .tab{flex-direction:column;font-size:12px;gap:4px;padding:9px 0}.toolbar{padding:13px 0;gap:8px}.toolbar .row,.location{width:100%;justify-content:space-between}
+ .selectTitle select{font-size:23px}.pick{padding:4px 10px}.row{gap:5px}.box,.paper,.modalBody{padding:16px}.twocol{gap:8px}
+ .field .between{gap:4px}.bubbles{gap:10px}.neighbor h3{font-size:17px}.neighbor small{font-size:12px}
+ .bubble{width:min(var(--size),47vw);height:min(var(--size),47vw)}.field .bubble{width:calc(var(--size)*.76);height:calc(var(--size)*.76);font-size:12px}
+ .field .neighbor:first-child{width:100%}.field .bubbles{justify-content:space-around}
+ .field{padding:11px}.field .neighbor h3{margin-top:5px}.small{font-size:14px;padding:8px 10px}.miniRow{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div class="site-return"><div><a href="../../trust/"><span aria-hidden="true">←</span> Trust</a><span>Practice only · Use made-up details</span></div></div>
+<div class="shell">
+<header id="top"></header>
+<section class="intro" id="intro">
+  <div class="introCopy">
+    <div class="eyebrow rust"><span class="line"></span> Santa Fe &nbsp;·&nbsp; Practice edition</div>
+    <h1>The village <em>board</em></h1>
+    <p>One neighbor, one circle. Tap a circle to see everything that person has posted here.</p>
+    <div class="row" id="start"></div>
+  </div>
+  <img id="scene" src="../../neighbors.webp" width="1536" height="1024" alt="Bones hands Ivy a tomato plant at a Santa Fe market. A small dog looks on.">
+</section>
+<nav id="roles" aria-label="View the simulation as"></nav>
+<main id="work" tabindex="-1"></main>
+<footer><div><b>Bon Ivy</b> &nbsp;·&nbsp; Midnight simulation</div><div>Fictional neighbors &amp; venues. No live messages, wallet or Midnight connection. Reload to start over.</div></footer>
+</div>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<dialog id="pop" aria-labelledby="popTitle"></dialog>
+<noscript>Turn on JavaScript to try the village board.</noscript>
+<script src="../../demo-qr.js"></script>
+<script>
+/* Bon Ivy offline publishing lab. Every actor and decision is simulated.
+ * All state is visible to the local operator. Projections illustrate audience
+ * boundaries in the UI and provide no security against access to this process.
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.BonIvyLab = api;
+})(typeof window === 'undefined' ? globalThis : window, function () {
+  'use strict';
+
+  const aliases = {
+    cafe:   { ivy: 'PIN-73WX', bones: 'PIN-5Q2K', rosa: 'PIN-F64N' },
+    books:  { ivy: 'JUN-B8Z4', bones: 'JUN-92TY', rosa: 'JUN-7CW3' },
+    garden: { ivy: 'OAK-2JRF', bones: 'OAK-MP63', rosa: 'OAK-X5H8' }
+  };
+  const own = (map, key) => typeof key === 'string' && Object.hasOwn(map, key);
+  const credentials = ['none', 'valid', 'expired', 'revoked'];
+  const artwork = ['none', 'tomato', 'music', 'books'];
+  const active = post => post.status === 'live' || post.status === 'pending';
+  const between = (n, min, max) => Number.isInteger(n) && min <= n && n <= max;
+  const trim = value => typeof value === 'string' ? value.trim() : '';
+  const violation = value => ['Offensive content','Illegal content'].includes(value);
+  const result = (ok, code, message) => ({ ok, code, message });
+  const fail = (code, message) => result(false, code, message);
+  const pass = (code, message) => result(true, code, message);
+  const invalid = message => fail('input', message);
+  const copyList = rows => rows.map(row => ({ ...row }));
+  const copyMap = map => Object.fromEntries(Object.entries(map).map(([key, value]) => [key, { ...value }]));
+
+  // Provider contract for this teaching model:
+  // alias(person, board) -> local label or null
+  // verify({ online, credential }) -> { ok, code, message }
+  // Only this in-memory implementation is wired into create(). No endpoints,
+  // keys, wallets, proofs, injected remote providers or network fallback.
+  class SimulatedMidnight {
+    alias(person, board) {
+      return own(aliases, board) && own(aliases[board], person) ? aliases[board][person] : null;
+    }
+    verify({ online, credential } = {}) {
+      if (online !== true) return fail('offline', 'The simulated provider is offline. Try again when it returns.');
+      switch (credential) {
+        case 'valid': return pass('valid', 'The simulated credential is valid.');
+        case 'expired': return fail('expired', 'The credential has expired. Renew it to publish.');
+        case 'revoked': return fail('revoked', 'The credential was revoked. Publishing is blocked on all boards.');
+        default: return fail('none', 'Choose a valid simulated credential to publish.');
+      }
+    }
+  }
+
+  function create() {
+    const provider = new SimulatedMidnight();
+    const people = {
+      ivy: { name: 'Ivy', credential: 'none' },
+      bones: { name: 'Bones', credential: 'valid' },
+      rosa: { name: 'Rosa', credential: 'valid' }
+    };
+    const boards = {
+      cafe: { name: 'Piñon Cup Café', review: false },
+      books: { name: 'Juniper Bookshop', review: true },
+      garden: { name: 'Seed & Spade', review: false }
+    };
+    let day = 0;
+    let providerOnline = true;
+    const posts = [];
+    const sanctions = [];
+    const log = [];
+    const archive = new Set(); // Pending notices that time out never enter the public archive.
+    const alias = (person, board) => provider.alias(person, board);
+    const suspension = (person, board) => sanctions.find(s =>
+      s.person === person && s.board === board && s.status !== 'restored');
+
+    function snapshot() {
+      return {
+        day, providerOnline, people: copyMap(people), boards: copyMap(boards),
+        posts: copyList(posts), sanctions: copyList(sanctions), log: copyList(log)
+      };
+    }
+
+    // Explicit allowlists keep private fields out of future projections.
+    function publicFields({ id, board, title, details, art, intro, created, ends }) {
+      return { id, board, title, details, art, intro, created, ends };
+    }
+    function publicBoard(board, options) {
+      const past = options?.past === true;
+      return posts.filter(p => p.board === board && (past ? archive.has(p.id) : p.status === 'live'))
+        .map(p => past ? { ...publicFields(p), art: 'none', intro: '' } : publicFields(p));
+    }
+    const trusted=new Set();
+    const labels={cafe:{bones:'Juniper',rosa:'Sunflower',ivy:'Sparrow'},books:{bones:'Maple',rosa:'Finch',ivy:'Daisy'},garden:{bones:'Poppy',rosa:'Sage',ivy:'Quail'}};
+    function circles(board,{past=false}={}){
+      if(!own(boards,board))return [];
+      const authors=new Map(posts.map(p=>[p.id,p.person]));
+      const groups=new Map();
+      for(const item of publicBoard(board,{past})){
+        const person=authors.get(item.id), label=labels[board][person];
+        if(!groups.has(label))groups.set(label,{label,trusted:trusted.has(alias(person,board)),items:[]});
+        groups.get(label).items.push(item);
+      }
+      return [...groups.values()].sort((a,b)=>a.label.localeCompare(b.label));
+    }
+    function hostBoard(board) {
+      return posts.filter(p => p.board === board)
+        .map(p => ({ ...publicFields(p), label:labels[board][p.person], trusted:trusted.has(p.alias), alias: p.alias, status: p.status, consent: p.consent }));
+    }
+
+    function draft({ person, board, title, details, days, art = 'none', intro = '', consent = false }) {
+      return { person, board, title: trim(title), details: trim(details), days, art,
+        intro: trim(intro), consent: consent === true && art !== 'none' };
+    }
+    function validate(d) {
+      if (!own(people, d.person)) return 'Choose a demo publisher.';
+      if (!own(boards, d.board)) return 'Choose a board.';
+      if (!d.title || d.title.length > 80) return 'Enter a title of 1 to 80 characters.';
+      if (!d.details || d.details.length > 300) return 'Enter notice details of 1 to 300 characters.';
+      if (!between(d.days, 1, 30)) return 'Choose a whole number of days from 1 to 30.';
+      if (!artwork.includes(d.art)) return 'Choose a sample artwork or no artwork.';
+      if (d.intro.length > 180) return 'Keep the artwork introduction to 180 characters or fewer.';
+      return '';
+    }
+
+    function inspect(d, reservation) {
+      const { person, board, art, intro, consent } = d;
+      const checks = [];
+      let failure;
+      function add(key, label, ok, message, code = key) {
+        const state = ok === null ? 'skip' : ok ? 'pass' : 'fail';
+        checks.push({ key, label, state, message });
+        if (state === 'fail' && !failure) failure = fail(code, message);
+      }
+      const error = validate(d);
+      const policy = own(boards, board) ? boards[board] : null;
+      const publisher = own(people, person) ? people[person] : null;
+      const verified = provider.verify({ online: providerOnline, credential: publisher?.credential });
+      add('input', 'Notice', !error, error || 'The notice and duration are complete.');
+      add('provider', 'Provider', providerOnline, providerOnline ? 'The simulated provider is online.' : verified.message, 'offline');
+      const canVerify = publisher && providerOnline;
+      add('credential', 'Credential', canVerify ? verified.ok : null,
+        canVerify ? verified.message : 'Credential check unavailable.', verified.code);
+
+      if (policy && publisher) {
+        const blocked = suspension(person, board);
+        add('suspension', 'Board access', !blocked, blocked ?
+          'Publishing is suspended on this board.' : 'No suspension on this board.');
+      } else {
+        for (const [key, label] of [['suspension', 'Board access']]) {
+          add(key, label, null, 'Choose a publisher and board first.');
+        }
+      }
+
+      const hasArt = art !== 'none' && artwork.includes(art);
+      add('consent', 'Artwork rights', hasArt ? consent && !!intro : null,
+        !hasArt ? 'No artwork to check.' : !consent ? 'Confirm you have the right to share this artwork.' :
+        !intro ? 'Add a short introduction to the artwork.' : 'Rights confirmed and introduction included.');
+      return { ...(failure || pass('ready', policy.review && !reservation ? 'Ready for host review.' : 'Ready to publish.')), checks };
+    }
+
+    function check(input) {
+      try { return inspect(draft(input || {})); }
+      catch { return inspect(draft({})); }
+    }
+    function post(input) {
+      const d = draft(input);
+      const report = inspect(d);
+      if (!report.ok) return report;
+      const { person, board, title, details, art, intro, consent, days } = d;
+      const status = boards[board].review ? 'pending' : 'live';
+      const id = 'notice-' + (posts.length + 1);
+      posts.push({ id, person, board, alias: alias(person, board), title, details, art,
+        intro: art === 'none' ? '' : intro, consent, created: day, ends: day + days, status });
+      return { ...pass(status, status === 'pending' ? 'Sent to the host for review.' : 'Your notice is live.'),
+        id, status, checks: report.checks };
+    }
+
+    function moderate({ board, id, type, reason }) {
+      if(type!=='approve' && !violation(reason)) return invalid('Choose offensive or illegal content.');
+      const p = posts.find(row => row.id === id && row.board === board);
+      if (!p) return fail('missing', 'That notice is unavailable on this board.');
+      if (type === 'remove') {
+        if (p.status !== 'live') return fail('status', 'Only a live notice can be removed.');
+        p.status = 'removed';
+        return pass('removed', 'Notice removed from this board.');
+      }
+      if (p.status !== 'pending') return fail('status', 'Only pending notices can be reviewed.');
+      if (type === 'reject') {
+        p.status = 'rejected';
+        return pass('rejected', 'Notice declined.');
+      }
+      const report = inspect({ ...p, days: p.ends - p.created }, p);
+      if (!report.ok) return report;
+      p.status = 'live';
+      return { ...pass('live', 'Notice approved and published.'), checks: report.checks };
+    }
+
+    function changeAccess(input) {
+      const { type, board } = input;
+      if (!own(boards, board)) return invalid('Choose a board.');
+      const person = type === 'appeal' ? input.person :
+        Object.keys(people).find(key => alias(key, board) === input.alias);
+      if (!own(people, person)) return invalid('Choose a publisher on this board.');
+      const record = suspension(person, board);
+      if (type === 'suspend') {
+        if (record) return fail('suspension', 'This publisher is already suspended here.');
+        const reason = trim(input.reason);
+        if (!violation(reason)) return invalid('Choose offensive or illegal content.');
+        // Suspension blocks posting and approval. Removing a live post is a separate host decision.
+        sanctions.push({ board, person, alias: alias(person, board), reason, status: 'suspended', appeal: '' });
+        return pass('suspended', 'Publishing suspended here. Live notices stay visible until removed or expired.');
+      }
+      if (!record) return fail('missing', 'There is no active suspension on this board.');
+      if (type === 'appeal') {
+        if (record.status === 'appealed') return fail('status', 'An appeal is already waiting for review.');
+        const appeal = trim(input.appeal);
+        if (!appeal) return invalid('Enter a message for the host.');
+        record.appeal = appeal;
+        record.status = 'appealed';
+        return pass('appealed', 'Appeal sent to the host. Publishing remains suspended here.');
+      }
+      record.status = 'restored';
+      return pass('restored', 'The suspension has been lifted on this board.');
+    }
+
+    const commands = {
+      trust({board,alias:id,value}){
+        if(!own(boards,board)||!Object.values(aliases[board]).includes(id)||typeof value!=='boolean')return invalid('Choose a local poster.');
+        if(value)trusted.add(id);else trusted.delete(id);
+        return pass('trust','Trust updated for this board only.');
+      },
+      post,
+      approve: moderate,
+      reject: moderate,
+      remove: moderate,
+      suspend: changeAccess,
+      appeal: changeAccess,
+      restore: changeAccess,
+      withdraw({ person, id }) {
+        const p = posts.find(row => row.id === id && row.person === person);
+        if (!p) return fail('missing', 'That notice is unavailable to this publisher.');
+        if (!active(p)) return fail('status', 'Only live or pending notices can be withdrawn.');
+        p.status = 'withdrawn';
+        return pass('withdrawn', 'Notice withdrawn.');
+      },
+      credential({ person, value }) {
+        if (!own(people, person) || !credentials.includes(value)) return invalid('Choose a publisher and credential state.');
+        // All new publication decisions recheck credentials. Live notices stay up.
+        people[person].credential = value;
+        return pass('credential', 'Simulated credential updated.');
+      },
+      provider({ online }) {
+        if (typeof online !== 'boolean') return invalid('Choose online or offline.');
+        providerOnline = online;
+        return pass('provider', online ? 'Simulated provider online.' : 'Simulated provider offline.');
+      },
+      policy({ board, review }) {
+        if (!own(boards, board) || typeof review !== 'boolean') {
+          return invalid('Choose a board, a review setting.');
+        }
+        Object.assign(boards[board], { review });
+        return pass('policy', 'Board rules updated.');
+      },
+      advance({ days }) {
+        if (!between(days, 1, 365)) return invalid('Advance by 1 to 365 whole days.');
+        day += days;
+        let expired = 0;
+        for (const p of posts) {
+          if (active(p) && p.ends <= day) {
+            if (p.status === 'live') archive.add(p.id);
+            p.status = 'expired';
+            expired++;
+          }
+        }
+        return { ...pass('advance', 'Lab day ' + day + '. Notices expired this step: ' + expired + '.'), expired };
+      }
+    };
+    function act(input) {
+      let type = 'unknown';
+      let board;
+      let outcome;
+      try {
+        const action = { ...input };
+        if (own(commands, action.type)) type = action.type;
+        if (own(boards, action.board)) board = action.board;
+        outcome = type === 'unknown' ? invalid('Choose a lab action.') : commands[type](action);
+      } catch {
+        outcome = invalid('Check the supplied lab action.');
+      }
+      const { ok, code, message } = outcome;
+      const entry = { day, type, ok, code, message };
+      if (board) entry.board = board;
+      log.unshift(entry);
+      return outcome;
+    }
+
+    return Object.freeze({ snapshot, alias, check, act, publicBoard, hostBoard, circles });
+  }
+  return Object.freeze({ create, SimulatedMidnight });
+});
+
+</script>
+<script>
+// Offline host-app boundary. No vault reads, provider discovery or automatic sync.
+// A real integration would enforce each audience on a trusted service.
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.BonIvyBoards = api;
+})(typeof window === 'undefined' ? globalThis : window, function () {
+  'use strict';
+  const codes = Object.freeze({cafe:'bonivy:board:pinon', books:'bonivy:board:juniper', garden:'bonivy:board:spade'});
+  const identify = code => Object.keys(codes).find(key => codes[key] === code) || null;
+
+  function connect(lab) {
+    if (!lab || !['publicBoard','hostBoard','check','act','snapshot'].every(k=>typeof lab[k]==='function'))
+      throw new Error('A local board simulator is required.');
+    function at(code) {
+      const board = identify(code);
+      if (!board) return null;
+      function prepare(person, draft) {
+        const {title,details,art,intro,consent,days} = draft || {};
+        return {person,board,title,details,art,intro,consent,days};
+      }
+      return Object.freeze({
+        board,
+        circles: (past=false) => lab.circles(board,{past}),
+        current: () => lab.publicBoard(board),
+        past: () => lab.publicBoard(board,{past:true}),
+        check: (person,draft) => lab.check(prepare(person,draft)),
+        submit: (person,draft) => lab.act({...prepare(person,draft),type:'post'}),
+        // Aliases and appeals are for the host console only.
+        host: () => ({
+          notices:lab.hostBoard(board),
+          suspensions:lab.snapshot().sanctions.filter(row=>row.board===board && row.status!=='restored')
+            .map(({alias,status,reason,appeal})=>({alias,status,reason,appeal}))
+        })
+      });
+    }
+    return Object.freeze({at});
+  }
+  return Object.freeze({version:1,mode:'simulation',codes,identify,connect});
+});
+
+</script>
+<script>
+// Each example starts with an empty village and leaves the visitor's lab untouched.
+(function () {
+  'use strict';
+
+  function runBonIvyExamples(Engine) {
+    const results = [];
+    const first = 'Tomato seedlings to share';
+    const second = 'Saturday music circle';
+    const picture = { art: 'tomato', intro: 'Meet the gardeners.', consent: true };
+
+    function example(title, expected, test) {
+      try {
+        const lab = Engine.create();
+        const act = (type, data) => lab.act({ type, ...data });
+        const post = (board = 'cafe', name = first, extra = {}) => act('post', {
+          person: 'bones', board, title: name, details: name + ' in the courtyard.',
+          art: 'none', intro: '', consent: false, days: 3, ...extra
+        });
+        const read = (board = 'cafe', past = false) => lab.publicBoard(board, { past });
+        const host = (board = 'cafe') => lab.hostBoard(board);
+        const credential = value => act('credential', { person: 'bones', value });
+        const suspend = () => act('suspend', {
+          board: 'cafe', alias: lab.alias('bones', 'cafe'), reason: 'Offensive content'
+        });
+        const [ok, observed] = test({ lab, act, post, read, host, credential, suspend });
+        results.push({ title, expected, observed, ok: Boolean(ok) });
+      } catch {
+        results.push({ title, expected, observed: 'The example stopped before it finished.', ok: false });
+      }
+    }
+
+    const outcome = result => result.ok ? 'accepted' : 'blocked';
+    const blocked = (result, reason) => !result.ok && result.code === reason;
+    const count = (rows, noun) => rows.length + ' ' + noun + (rows.length === 1 ? '' : 's');
+    const only = (rows, id) => rows.length === 1 && rows[0].id === id;
+
+    example('Free browsing', 'Anyone can read a public notice without a credential.',
+      ({ lab, post, read }) => {
+        const notice = post();
+        const page = read();
+        return [notice.ok && lab.snapshot().people.ivy.credential === 'none' &&
+          only(page, notice.id) && page[0].title === first,
+          'The public board shows ' + count(page, 'notice') + '.'];
+      });
+
+    for (const [title, value] of [['No credential', 'none'], ['Expired credential', 'expired'],
+      ['Revoked credential', 'revoked']]) {
+      example(title, 'The board refuses the notice. It stays out of the host’s list.',
+        ({ credential, post, read, host }) => {
+          const changed = credential(value);
+          const attempt = post();
+          const saved = host();
+          return [changed.ok && blocked(attempt, value) && !read().length && !saved.length,
+            'Posting was ' + outcome(attempt) + '. The host sees ' + count(saved, 'notice') + '.'];
+        });
+    }
+
+    example('Renewal', 'Renewing an expired credential allows posting again.',
+      ({ credential, post, read }) => {
+        const expired = credential('expired');
+        const before = post();
+        const renewed = credential('valid');
+        const after = post();
+        return [expired.ok && blocked(before, 'expired') && renewed.ok && after.ok && only(read(), after.id),
+          'Posting was ' + outcome(before) + ' before renewal and ' + outcome(after) + ' afterward.'];
+      });
+
+    example('A different alias at each board', 'One writer keeps the same alias at the café and gets another at the garden.',
+      ({ post, host }) => {
+        const a = post(), b = post('cafe', second), c = post('garden');
+        const cafe = host(), garden = host('garden');
+        const aliases = rows => new Set(rows.map(row => row.alias).filter(Boolean)).size;
+        const all = aliases([...cafe, ...garden]);
+        return [a.ok && b.ok && c.ok && cafe.length === 2 && garden.length === 1 &&
+          aliases(cafe) === 1 && cafe.every(row => row.alias) && all === 2,
+          'The café shows ' + count(cafe, 'notice') + ' under ' + aliases(cafe) +
+          ' alias. Both boards together show ' + all + ' distinct aliases.'];
+      });
+
+    example('What readers and hosts see', 'Only the host sees the alias. Neither view shows the writer’s account.',
+      ({ post, read, host }) => {
+        const notice = post('cafe', first, picture);
+        const page = read(), records = host();
+        const allowed = ['id', 'board', 'title', 'details', 'art', 'intro', 'created', 'ends'];
+        const privateFields = (rows, keys) => rows.reduce((n, row) =>
+          n + Object.keys(row).filter(key => !keys.includes(key)).length, 0);
+        const leaks = privateFields(page, allowed) + privateFields(records, [...allowed, 'alias', 'status', 'consent','label','trusted']);
+        const alias = records[0]?.alias;
+        const exposed = /bones/i.test(JSON.stringify([page, records])) ||
+          Boolean(alias && JSON.stringify(page).includes(alias));
+        return [notice.ok && only(page, notice.id) && only(records, notice.id) && alias &&
+          !leaks && !exposed && page[0].art === picture.art && page[0].intro === picture.intro,
+          (alias ? 'The host sees an alias. ' : 'The host sees no alias. ') +
+          (leaks || exposed ? 'Private information appeared.' : 'Readers see no alias. Neither view names the writer.')];
+      });
+
+    example('One hundred notices', 'A single circle holds all 100 notices.',
+      ({lab,post})=>{
+        for(let i=0;i<100;i++)post('garden','Seed packet '+i);
+        const groups=lab.circles('garden');
+        return [groups.length===1&&groups[0].items.length===100,groups.length+' circle with '+groups[0]?.items.length+' notices.'];
+      });
+    example('Trust stays local', 'Green at the café leaves the garden neutral.',
+      ({lab,post,act})=>{
+        post();post('garden');act('trust',{board:'cafe',alias:lab.alias('bones','cafe'),value:true});
+        const a=lab.circles('cafe')[0].trusted,b=lab.circles('garden')[0].trusted;
+        return [a&&!b,'Café trusted '+a+' · Garden trusted '+b];
+      });
+    example('Bookshop approval', 'The notice stays private until the host approves it.',
+      ({ post, act, read, host }) => {
+        const draft = post('books'), before = read('books'), queue = host('books');
+        const decision = act('approve', { board: 'books', id: draft.id });
+        const after = read('books');
+        return [draft.ok && only(queue, draft.id) && queue[0].status === 'pending' &&
+          !before.length && decision.ok && only(after, draft.id) && host('books')[0]?.status === 'live',
+          'Readers saw ' + before.length + ' before approval and ' + after.length + ' afterward.'];
+      });
+
+    example('Artwork permission', 'A picture needs permission before the board can accept the notice.',
+      ({ post, read, host }) => {
+        const attempt = post('cafe', first, { ...picture, consent: false });
+        const page = read();
+        return [blocked(attempt, 'consent') && !page.length && !host().length,
+          'Posting was ' + outcome(attempt) + '. Readers see ' + count(page, 'notice') + '.'];
+      });
+
+    example('Early withdrawal', 'The writer can take a live notice down before it expires.',
+      ({ post, act, read, host }) => {
+        const notice = post('cafe', first, picture), before = read();
+        const takenDown = act('withdraw', { person: 'bones', id: notice.id });
+        const after = read();
+        return [notice.ok && only(before, notice.id) && takenDown.ok && !after.length &&
+          !read('cafe', true).length && host()[0]?.status === 'withdrawn',
+          'Readers saw ' + before.length + ' before withdrawal and ' + after.length + ' afterward.'];
+      });
+
+    example('When a notice expires', 'Past notices keep the text and lose the picture and introduction.',
+      ({ post, act, read }) => {
+        const notice = post('cafe', first, { ...picture, days: 1 });
+        const before = read();
+        const next = act('advance', { days: 1 });
+        const past = read('cafe', true);
+        const pictures = past.filter(row => row.art !== 'none');
+        const intros = past.filter(row => row.intro);
+        return [notice.ok && only(before, notice.id) && before[0].art === picture.art &&
+          before[0].intro === picture.intro && next.ok && !read().length && only(past, notice.id) &&
+          past[0].title === first && past[0].details === before[0].details &&
+          past[0].art === 'none' && past[0].intro === '',
+          'The archive shows ' + count(past, 'notice') + ', ' + count(pictures, 'picture') +
+          ' and ' + count(intros, 'introduction') + '.'];
+      });
+
+    example('A suspension at one board', 'A café suspension leaves the garden open to the same writer.',
+      ({ post, suspend, read }) => {
+        const original = post(), pause = suspend();
+        const cafe = post('cafe', second), garden = post('garden', second);
+        return [original.ok && pause.ok && blocked(cafe, 'suspension') && only(read(), original.id) &&
+          garden.ok && only(read('garden'), garden.id),
+          'The café ' + outcome(cafe) + ' the notice. The garden ' + outcome(garden) + ' it.'];
+      });
+
+    example('Appeal and return', 'Posting resumes only after the host restores access.',
+      ({ lab, post, act, suspend, read }) => {
+        const firstPost = post(), pause = suspend();
+        const appeal = act('appeal', { board: 'cafe', person: 'bones', appeal: 'Please review the café notices again.' });
+        const before = post('cafe', second);
+        const restored = act('restore', { board: 'cafe', alias: lab.alias('bones', 'cafe') });
+        const after = post('cafe', second);
+        return [firstPost.ok && pause.ok && appeal.ok && blocked(before, 'suspension') && restored.ok && after.ok &&
+          read().some(row => row.id === after.id),
+          'Posting was ' + outcome(before) + ' during appeal and ' + outcome(after) + ' after review.'];
+      });
+
+    example('A service outage', 'During an outage, readers can browse but writers cannot post.',
+      ({ post, act, read, host }) => {
+        const original = post(), outage = act('provider', { online: false });
+        const newPost = post('cafe', second), page = read();
+        return [original.ok && outage.ok && blocked(newPost, 'offline') && only(page, original.id) && only(host(), original.id),
+          'The new notice was ' + outcome(newPost) + '. Readers can still see ' + count(page, 'notice') + '.'];
+      });
+
+    example('A second check at approval', 'A credential revoked while a notice waits prevents publication.',
+      ({ post, credential, act, read, host }) => {
+        const notice = post('books'), pending = host('books')[0]?.status === 'pending';
+        const revoked = credential('revoked');
+        const decision = act('approve', { board: 'books', id: notice.id });
+        const page = read('books');
+        return [notice.ok && pending && revoked.ok && blocked(decision, 'revoked') && !page.length &&
+          !host('books').some(row => row.status === 'live'),
+          'Approval was ' + outcome(decision) + '. Readers see ' + count(page, 'notice') + '.'];
+      });
+
+    return results;
+  }
+
+  globalThis.runBonIvyExamples = runBonIvyExamples;
+  if (typeof module !== 'undefined' && module.exports) module.exports = runBonIvyExamples;
+})();
+
+</script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const marks={
+ home:'M3 10l9-7 9 7v10H3z M9 20v-7h6v7',
+ book:'M4 4a2 2 0 0 1 2-2h13v19H6a2 2 0 0 1-2-2z M4 19c0-2 1-3 3-3h12M9 2v14M12 6h4M12 9h3',
+ qr:'M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4M14 20h2M21 14v.2M6.4 6.5h.2M17.4 6.5h.2M6.4 17.5h.2',
+ write:'M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M17 3l4 4M8 16l4-1L22 5l-3-3L9 12z',
+ spark:'M10.5 3c1.2 6.9 2.3 8 9 9.5-6.7 1.2-8 2.6-9 9-1.1-6.6-2.4-7.9-9-9 6.8-1.5 7.8-2.6 9-9.5ZM19 2v5m-2.5-2.5h5M19 18v4m-2-2h4',
+ search:'M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0ZM16 16l5 5',
+ heart:'M12 21 3.5 12C-2 5 6-1 12 6c6-7 14-1 8.5 6Z',
+ pin:'M5 3q0-1 1-1h12q1 0 1 1v18l-7-5-7 5Z',
+ help:'M2 15h4l3-2h5c2 0 2 3 0 3h-3M2 19h3l6 2 10-5c2-1.5.1-4-2-3l-4 2M12 10 8 6c-2-3 1.5-5 4-2.5C14.5 1 18 3 16 6Z',
+ goods:'M2 8h20L19 3H5ZM3 8v2a3 3 0 0 0 6 0V8v2a3 3 0 0 0 6 0V8v2a3 3 0 0 0 6 0V8M4 13v8h16v-8M9 21v-5h6v5',
+ learn:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8q2-.4 4 .8M15 9q2-1 4-1M5 12q2-.4 4 .7',
+ kind:'M12 20 4 13C-2 7 6 1 12 7c6-6 14 0 8 6ZM12 1v2M2 2l2 2M20 4l2-2',
+ sun:'M3 17h18M5 20h14M7 14a5 5 0 0 1 10 0M12 2v3M3.5 5.5l2 2M18.5 7.5l2-2M1 13h2M21 13h2',
+ close:'M5 5l14 14M19 5 5 19',check:'M4 12l5 5L20 6'
+};
+const ic=k=>k?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+marks[k]+'"/></svg>':'';
+const logo='<svg viewBox="0 0 42 46" aria-hidden="true" fill="currentColor"><path d="M6 44Q22 34 22 9M17 32 9 19M20 25Q24 21 35 17M19 30l12-1" stroke="currentColor" stroke-width="2" fill="none"/><path d="M22 15Q9 6 25 0q7 11-3 15M16 28Q1 28 3 12q15 2 13 16M22 23Q23 9 40 10 38 24 22 23M20 30Q28 22 38 34q-10 7-18-4M11 39Q1 39 0 29q10-1 11 10"/></svg>';
+Object.assign(marks,{
+  moon:'M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11ZM17 2v6m-3-3h6M21 8v3m-1.5-1.5h3',
+  day:'M3 7h18v13H3zM3 7V4h18v3M7 2v4M17 2v4M8 12h3M14 12h2M8 16h3',
+  reset:'M3 4v6h6M3.5 10a9 9 0 1 1 1.6 8',
+  arrow:'M4 12h16M14 6l6 6-6 6',
+  plus:'M12 5v14M5 12h14',
+  next:'M4 5v14l9-7zM14 5l8 7-8 7',
+  eye:'M2 12Q12-3 22 12Q12 27 2 12ZM15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0',
+  host:'M12 2c3 2 6 3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11V5c3 0 6-1 9-3ZM8 12l3 3 5-6',
+  lab:'M2 6h8m4 0h8M2 18h12m4 0h4M2 12h3m4 0h13M10 4h4v4h-4zM5 10h4v4H5zM14 16h4v4h-4z',
+  tests:'M3 6l2 2 4-5M12 6h9M3 13l2 2 4-5M12 13h9M3 20l2 2 4-5M12 20h9',
+  down:'M6 9l6 6 6-6',
+  time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 6v6l4 2',
+  music:'M9 16V5l12-3v12M9 9l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0ZM21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Z',
+  alert:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 4v.2',
+  lock:'M4 10h16v11H4zM8 10V6a4 4 0 1 1 8 0v4M12 14v3',
+  dash:'M6 12h12'
+});
+
+</script>
+<script>
+'use strict';
+(() => {
+const $=q=>document.querySelector(q);
+const Engine=window.BonIvyLab, Boards=window.BonIvyBoards;
+const btn=(a,l,i='',c='btn',attrs='')=>`<button type="button" class="${c}" data-do="${esc(a)}" ${attrs}>${ic(i)}${l}</button>`;
+const option=(k,label,val)=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(label)}</option>`;
+const options=(items,val)=>Object.entries(items).map(([k,v])=>option(k,v.name||v,val)).join('');
+const tag=(txt,style='')=>`<span class="tag ${style}">${esc(txt)}</span>`;
+const credentials={none:'None',valid:'Valid',expired:'Expired',revoked:'Revoked'};
+const artwork={none:'Text only',tomato:'Tomato plant',music:'Music night',books:'Book club'};
+const roles=[['visitor','Visitor','eye'],['poster','Poster','write'],['host','Board host','host'],['lab','Lab controls','lab']];
+const active=p=>p.status==='live'||p.status==='pending';
+const pop=$('#pop'), work=$('#work');
+const firstDraft=()=>({title:'A little help with the garden',details:'Could someone help me move two heavy pots on Saturday? I can trade a jar of peach jam.',days:3,art:'none',intro:'',consent:false});
+let engine,bridge,role,person,board,past,drafts,notice,historyStart,tourStep;
+const here=()=>bridge.at(Boards.codes[board]);
+const local=()=>engine.snapshot();
+const profile=()=>local().people[person];
+const draft=()=>drafts[person];
+const announce=msg=>{$('#announce').textContent=msg};
+const activeBan=()=>local().sanctions.find(row=>row.person===person&&row.board===board&&row.status!=='restored');
+function begin(){
+  engine=Engine.create();
+  bridge=Boards.connect(engine);
+  role='visitor'; person='ivy'; board='cafe'; past=false; notice=null;
+  drafts={ivy:firstDraft(),bones:{...firstDraft(),title:'A spare garden stool',details:'Free to a good home. Collect it at the garden club swap table.'},rosa:{...firstDraft(),title:'Looking for a fiddle player',details:'Our trio needs a fourth. We rehearse at the community hall on Thursdays.'}};
+  function seed(where,who,title,details,days,art='none',intro=''){
+    const r=bridge.at(Boards.codes[where]).submit(who,{title,details,days,art,intro,consent:art!=='none'});
+    if(!r.ok)throw Error(r.message);
+    if(r.code==='pending')engine.act({type:'approve',board:where,id:r.id});
+  }
+  seed('cafe','rosa','A morning of mending','Bring a jacket and a patch. We have needles, thread and plenty of coffee.',1,'books','A little stitching circle at the café.');
+  seed('books','bones','The neighborhood book drive','Children’s books collected in the reading room.',1);
+  seed('garden','bones','Seed swap','We traded saved seeds in the courtyard.',1);
+  engine.act({type:'advance',days:1});
+  seed('cafe','bones','A chair with a wobble','Bring a wobbly chair to the repair table on Saturday. I’ll bring the clamps. You bring the patience.',5);
+  seed('cafe','rosa','Peach jam for trade','I have four jars of homemade jam. I’d love a few fresh eggs or a loaf of sourdough in return.',4);
+  seed('cafe','rosa','Porch songs at six','Acoustic music on the café patio this Friday. Bring a friend. Admission is free.',3,'music','A little music to welcome the weekend.');
+  seed('books','rosa','Poetry after hours','Read an original poem or pull up a chair and listen. We start at seven in the reading room.',4,'books','An evening among the shelves.');
+  seed('books','bones','Learn to bind a book','Make a pocket notebook in the courtyard. Paper and thread provided.',7);
+  seed('garden','bones','Tomatoes for a tune','Trade a tomato plant for a harmonica lesson. The dog has earplugs.',6,'tomato','From a gardener with three extra seedlings.');
+  engine.act({type:'credential',person:'ivy',value:'valid'});
+  seed('cafe','rosa','Guitar lessons','Learn three chords at the courtyard table.',6);
+  for(let i=0;i<14;i++)seed('cafe','ivy',['Bread baking','Garden walks','Seed exchange','Knitting circle','Clay workshop','Tea and stories','Poetry reading'][i%7]+' · '+(i<7?'Morning':'Afternoon'),'Join us at the long table. Beginners welcome.',2+i%6);
+  for(let i=0;i<99;i++)seed('cafe','bones',['Oak chair','Blue bowl','Garden stool','Brass lamp','Wool rug','Writing desk','Coffee pot','Pine shelf','Glass vase','Wooden bench'][i%10]+' · Lot '+(i+1),'Estate sale in the courtyard. Available for $'+(5+i%24)+' or trade.',2+i%7);
+  for(const who of ['bones','rosa'])engine.act({type:'trust',board:'cafe',alias:engine.alias(who,'cafe'),value:true});
+  historyStart=local().log.length;
+  render();
+}
+function render(){
+  const s=local();
+  $('#top').innerHTML=`<div class="brand">${logo}Bon Ivy</div><span class="subbrand">${ic('moon')} Midnight Lab</span>
+    <div class="clock">${btn('day','Day '+s.day,'day','plain','aria-label="Day '+s.day+', change practice time"')}${btn('advance:1','Next day','next','btn lineBtn small')}${btn('reset','<span>Reset</span>','reset','plain','aria-label="Reset lab"')}</div>`;
+  $('#intro').hidden=role!=='visitor';
+  $('#start').innerHTML=btn('tour:0','Try Ivy’s story '+ic('arrow'))+btn('examples','Run checks','tests','plain');
+  $('#roles').innerHTML=roles.map(([k,label,i])=>btn('role:'+k,label,i,'tab',`aria-pressed="${role===k}"`)).join('');
+  const msg=notice?`<div role="status" class="result ${notice.ok?'ok':'warn'}">${ic(notice.ok?'check':'alert')}<div>${esc(notice.message)}${notice.link||''}</div>${btn('dismiss','','close','plain','aria-label="Dismiss update"')}</div>`:'';
+  const loc=`<div class="location"><div class="selectTitle"><select id="venue" aria-label="Choose a board">${options(s.boards,board)}</select>${ic('down')}</div>${btn('qr','<span>Board QR</span>','qr','plain','aria-label="Board QR"')}</div>`;
+  const toolbar=role==='lab'?'':`<div class="between toolbar">${loc}${role==='visitor'?`<div class="row"><div class="switch">${['Current','Past'].map((v,i)=>btn('past:'+i,v,'','pick',`aria-pressed="${!!i===past}"`)).join('')}</div>${btn('role:poster','Post a notice','plus','btn small')}</div>`:role==='poster'?`<label class="row">Posting as <select id="person">${options(s.people,person)}</select></label>`:tag('Host view · aliases only','ink')}</div>`;
+  work.innerHTML=msg+toolbar+({visitor,poster,host,lab})[role](s);
+  if(role==='poster')refreshDraft();
+}
+function show(view,info=null){
+  notice=info; role=view; render();
+  if(view==='visitor'){
+    if(info)$('#roles').scrollIntoView({block:'start'});
+    else window.scrollTo(0,0);
+  }else window.scrollTo(0,0);
+  work.focus({preventScroll:true});
+}
+function artworkBlock(key){
+  if(key==='none')return '';
+  return key==='tomato'?`<div class="art plant"><img src="${$('#scene').src}" alt="A neighbor giving away a tomato plant"></div>`:
+    `<div class="art ${key}">${ic(key==='music'?'music':'learn')}<span>${key==='music'?'Live music':'At the bookshop'}</span></div>`;
+}
+function card(p,day,archived=false,clickable=true) {
+  const left=p.ends-day;
+  return `<article class="paper ${p.art!=='none'?'printed':''}">
+    <div class="between"><span class="eyebrow">${p.art!=='none'?ic('spark')+' Illustrated':ic('write')+' Text only'}</span>
+    <span class="duration">${ic('time')} ${archived?'Ended day '+p.ends:left+(left===1?' day':' days')+' left'}</span></div>
+    ${artworkBlock(p.art)}
+    <h3>${esc(p.title)}</h3><p class="userText">${esc(p.details)}</p>
+    ${p.intro?`<p class="quote userText">“${esc(p.intro)}”</p>`:''}
+    ${clickable?btn('inspect:'+p.id,'What can visitors see? '+ic('arrow'),'','linkAction'):''}
+  </article>`;
+}
+function bubbles(groups,story=false){
+ return '<div class="bubbles">'+groups.map(g=>{
+   const count=g.items.length,size=Math.min(214,86+13*Math.sqrt(count));
+   return `<div class="neighbor"><button class="bubble ${g.trusted?'trusted':''}" style="--size:${size}px" data-do="${story?'storyOpen':'open'}:${g.label}" aria-label="${g.label}, ${count} notices, ${g.trusted?'trusted':'unmarked'}"><b>${count}</b><span>${count===1?'notice':'notices'}</span></button><h3>${g.label}</h3><small>${g.trusted?'✓ Trusted here':'Unmarked'}</small></div>`;
+ }).join('')+'</div>';
+}
+function visitor(s){
+ const groups=here().circles(past);
+ return `<section class="field"><div class="between"><b>${groups.length} ${groups.length===1?'neighbor':'neighbors'} · ${groups.reduce((n,g)=>n+g.items.length,0)} ${past?'past':'current'} notices</b><div class="smallText">Larger circles have more notices. Green means this host trusts the poster.</div></div>
+ ${groups.length?bubbles(groups):'<p>No notices here yet.</p>'}</section>`;
+}
+let opened,storyGroup;
+function collection(g){
+ opened=g;
+ modal(g.trusted?'Trusted here':'Unmarked',g.label+' · '+g.items.length+' notices',
+ `<label>Find a notice<input type="search" id="find" placeholder="Search these notices"></label><div id="matches"></div>`);
+ filterGroup('');
+}
+function filterGroup(q){
+ const items=opened.items.slice().reverse().filter(p=>(p.title+' '+p.details).toLowerCase().includes(q.toLowerCase()));
+ $('#matches').innerHTML='<p>'+items.length+' found</p>'+items.map(p=>card(p,local().day,past,false)).join('');
+}
+pop.addEventListener('input',e=>{if(e.target.id==='find')filterGroup(e.target.value)});
+function posterLabel(){
+ const id=engine.alias(person,board);
+ const p=here().host().notices.find(n=>n.alias===id);
+ return p?'Your circle here is <b>'+p.label+'</b>. ':'';
+}
+function poster(s){
+  const d=draft(),who=s.people[person],ban=activeBan(), alias=engine.alias(person,board);
+  const mine=s.posts.filter(p=>p.board===board&&p.person===person).reverse();
+  const troubleshoot=!s.providerOnline?btn('provider:on','Bring simulation online','moon','btn small'):
+    who.credential!=='valid'?btn('credential','Give '+who.name+' a practice credential','host','btn small'):'';
+  return `<div class="split">
+    <div class="stack">
+    ${ban?`<section class="box caution"><h3>Posting paused here</h3><p>${esc(ban.reason)}</p>${ban.status==='appealed'?'<b>Appeal waiting for the host</b>':btn('appeal','Ask the host to review','','btn small')} ${btn('role:host','See host view','','plain')}</section>`:''}
+    <section class="box">
+      <div class="between"><h2>Write a notice</h2>${btn('clear','Clear draft','','plain')}</div>
+      <p class="smallText">Use made-up details. Anything you write may show up on the board.</p>
+      <div class="fields">
+        <label>Title <input id="title" maxlength="80" value="${esc(d.title)}"></label>
+        <label>Details <textarea id="details" rows="3" maxlength="300">${esc(d.details)}</textarea></label>
+        <div class="twocol"><label>Show for <select id="days">${Array.from({length:30},(_,i)=>option(i+1,(i+1)+(i?' days':' day'),d.days)).join('')}</select></label>
+        <label>Flyer <select id="art">${options(artwork,d.art)}</select></label></div>
+        <div id="rights" class="fields" ${d.art==='none'?'hidden':''}>
+          <label>Introduce the artwork <input id="introText" maxlength="180" placeholder="A few words from the artist" value="${esc(d.intro)}"></label>
+          <label class="tick"><input id="consent" type="checkbox" ${d.consent?'checked':''}>I have permission to share this artwork until the notice ends.</label>
+        </div>
+        <div class="row">${btn('submit',s.boards[board].review?'Send for review':'Post to board','write')}${btn('preview','Preview','eye','plain')}</div>
+        <div id="verdict" aria-live="polite"></div>
+      </div>
+    </section>
+    </div>
+    <div class="stack">
+    <section class="box checkBox">
+      <div class="eyebrow">${ic('moon')} Midnight · simulated</div>
+      <h2>Can ${who.name} post?</h2>
+      <p>${who.credential==='none'?'Reading is free. Publishing needs a practice credential.':'Practice credential · '+credentials[who.credential]}</p>
+      ${troubleshoot}
+      <div id="checks"></div>
+      <p class="smallText">${posterLabel()}This board knows ${who.name} as <b>${alias}</b>. A different board sees a different code. Visitors see neither code.</p>
+      ${btn('role:lab','Change lab settings '+ic('arrow'),'','linkAction')}</section>
+    <section class="box"><h3>${who.name}’s notices here</h3>${mine.length?mine.map(p=>`<div class="miniRow"><div>${tag(p.status)}<h4>${esc(p.title)}</h4></div>${active(p)?btn('withdraw:'+p.id,'Withdraw','','plain danger'):''}</div>`).join(''):'<p class="smallText">No notices yet on this board.</p>'}</section>
+    </div>
+  </div>`;
+}
+function refreshDraft(){
+  const result=here().check(person,draft());
+  $('#checks').innerHTML=result.checks.map(c=>`<div class="checkLine ${c.state}">${ic(c.state==='pass'?'check':c.state==='fail'?'alert':'dash')}<div><b>${c.label}</b>${c.state==='fail'?'<div>'+esc(c.message)+'</div>':''}</div></div>`).join('');
+  $('#verdict').innerHTML=`<strong class="${result.ok?'good':'rust'}">${esc(result.message)}</strong>`;
+}
+function host(s){
+  const policy=s.boards[board], {notices,suspensions}=here().host();
+  const pending=notices.filter(r=>r.status==='pending').reverse(), live=notices.filter(r=>r.status==='live').reverse();
+  function row(p){
+    const wait=p.status==='pending',blocked=suspensions.some(r=>r.alias===p.alias);
+    return `<article class="moderate"><div class="between">${tag(p.label+' · '+p.alias,'ink')}<span class="duration">Ends day ${p.ends}</span></div>
+      <h3>${esc(p.title)}</h3><p class="userText">${esc(p.details)}</p>
+      ${p.art!=='none'?`<details><summary>View artwork and permission</summary>${artworkBlock(p.art)}<p class="userText">${esc(p.intro)}</p><b>${p.consent?'Permission declared':'No declaration'}</b></details>`:''}
+      <div class="row">${wait?btn('approve:'+p.id,'Approve','check','btn small')+btn('reject:'+p.id,'Decline','','plain danger'):btn('remove:'+p.id,'Remove notice','','btn small lineBtn')}
+      ${blocked?tag('Suspended','bad'):btn('suspend:'+p.alias,'Suspend poster','','plain danger')}</div></article>`;
+  }
+  return `<div class="split"><div class="stack">
+    <section class="box"><h2>Waiting for review (${pending.length})</h2>${pending.length?pending.map(row).join(''):'<p>No notices waiting. Turn on host review to try it with the next submission.</p>'}</section>
+    <section class="box"><h2>On the board (${live.length})</h2>${live.map(row).join('')||'<p>No live notices here.</p>'}</section>
+  </div><div class="stack">
+    <section class="box"><h2>Circle colors</h2><p>Mark a neighbor green on this board. Unmarked circles stay neutral.</p>${Array.from(new Map(notices.map(p=>[p.alias,p])).values()).map(p=>`<div class="miniRow"><b>${p.label}</b>${btn('trust:'+p.alias,p.trusted?'Clear trust':'Mark trusted','','btn small '+(p.trusted?'lineBtn':''))}</div>`).join('')}</section>
+    <section class="box"><h2>Board rules</h2><div class="fields">
+      <label class="tick"><input type="checkbox" id="review" ${policy.review?'checked':''}>Review new notices before they appear</label>
+      <div class="smallText">No posting limit. Use moderation only for offensive or illegal content.</div>
+      ${btn('policy','Save board rules','check','btn small')}
+    </div></section>
+    <section class="box"><h2>Suspensions &amp; appeals</h2><p class="smallText">A suspension stops new posts here. Remove a live notice separately. Other boards make their own decisions.</p>
+      ${suspensions.map(b=>`<div class="moderate">${tag(b.alias,'ink')} ${tag(b.status,'bad')}<p>${esc(b.reason)}</p>${b.appeal?`<p class="userText"><b>Appeal</b> · ${esc(b.appeal)}</p>`:''}
+      ${btn('restore:'+b.alias,'Restore access','check','btn small')}</div>`).join('')||'<p><b>No active suspensions</b></p>'}</section>
+  </div></div>`;
+}
+
+function lab(s){
+  const rows=s.log.slice(0,s.log.length-historyStart);
+  return `<div class="between toolbar"><h2>Lab controls</h2><div class="row">${btn('tour:0','Try Ivy’s story','learn','plain')}${btn('examples','Run checks','tests','btn small')}</div></div>
+  <div class="split lab"><div class="stack">
+    <section class="box"><h2>Practice credentials</h2>
+      <p>Set a neighbor’s status. Only a valid credential can pass a new posting or approval check. Existing live notices stay up.</p>
+      ${Object.keys(s.people).map(k=>`<label class="miniRow">${s.people[k].name}<select data-who="${k}">${options(credentials,s.people[k].credential)}</select></label>`).join('')}
+      ${btn('role:poster','Try posting '+ic('arrow'),'','linkAction')}</section>
+    <section class="box checkBox"><div class="eyebrow">${ic('moon')} Simulated Midnight</div>
+      <h2>${s.providerOnline?'Online':'Offline'}</h2>
+      <p>Turn the check off to simulate an outage. People can still read. Publishing and approvals will wait.</p>
+      ${s.providerOnline?btn('provider:off','Simulate an outage','','btn small lineBtn'):btn('provider:on','Bring simulation online','','btn small')}</section>
+    <section class="box"><h2>Practice day ${s.day}</h2>
+      <p>Advance time to clear expired notices. Only previously public text moves into Past.</p>
+      <div class="row">${[1,3,7,30].map(n=>btn('advance:'+n,'+ '+n+(n===1?' day':' days'),'','btn small lineBtn')).join('')}</div></section>
+  </div>
+  <div class="stack">
+    <section class="box">
+    <h2>What each board sees</h2><p>Compare the host codes for one neighbor. Only the lab operator sees this whole table.</p>
+    <label>Neighbor <select id="person">${options(s.people,person)}</select></label>
+    ${Object.entries(s.boards).map(([k,v])=>`<div class="miniRow"><span>${v.name}</span>${tag(engine.alias(person,k),'ink')}</div>`).join('')}
+    <div class="smallText">These are fixed examples. There is no real identity check or privacy proof. Text or artwork can still identify someone.</div></section>
+    <section class="box"><h2>Recent actions</h2><p class="smallText">Newest first · This practice session only</p>
+    ${rows.length?rows.slice(0,25).map(r=>`<div class="event"><div class="eyebrow ${r.ok?'good':'rust'}">Day ${r.day} · ${esc(r.type)} ${r.board?' · '+esc(s.boards[r.board].name):''}</div>${esc(r.message)}</div>`).join(''):'<p>Post a notice or change a setting to begin.</p>'}
+    </section></div></div>`;
+}
+function modal(eyebrow,title,body){
+  pop.innerHTML=`<div class="modalBody"><div class="between"><div class="eyebrow rust">${esc(eyebrow)}</div>${btn('close','','close','plain','aria-label="Close dialog"')}</div>
+    <h2 id="popTitle" tabindex="-1">${esc(title)}</h2>${body}</div>`;
+  if(!pop.open)pop.showModal();
+  $('#popTitle').focus({preventScroll:true}); pop.scrollTop=0;
+}
+const close=()=>{if(pop.open)pop.close();pop.innerHTML=''};
+function tour(n){
+ const t=Engine.create();
+ t.act({type:'credential',person:'ivy',value:'valid'});
+ const count=[3,100,100,3][n];
+ for(let i=1;i<=100;i++){
+   if(i>count&&n===0)break;
+   t.act({type:'post',person:'ivy',board:'cafe',title:'Seedling tray '+i,details:'Share a tray of '+['tomatoes','beans','peppers','herbs'][i%4]+' with a neighbor.',days:i<=3?7:1});
+ }
+ if(n>=2)t.act({type:'trust',board:'cafe',alias:t.alias('ivy','cafe'),value:true});
+ if(n===3)t.act({type:'advance',days:1});
+ const groups=t.circles('cafe');storyGroup=groups[0];
+ modal('Ivy’s story · '+(n+1)+' of 4',['Three notices, one circle','Still one circle','The host knows Ivy','Back to three'][n],
+ `<p>${['Ivy has three trays of seedlings to share. The café gives her the local name Sparrow.','Ivy adds 97 more trays. All 100 notices fit in her circle. It grows only so far, leaving space for others.','The café host marks her trusted. Her circle turns green here. She could have earned that trust with a single notice.','After one day, 97 notices expire. Ivy’s circle shrinks and stays green.'][n]}</p>${bubbles(groups,true)}<div class="between">${n?btn('tour:'+(n-1),'Back','','plain'):''}${btn(n===3?'close':'tour:'+(n+1),['Add 97 notices','Mark trusted','Advance a day','Done'][n])}</div><p class="smallText">This story leaves your board unchanged.</p>`);
+ tourStep=n;
+}
+function examples(){
+  const rows=window.runBonIvyExamples(Engine), total=rows.filter(r=>r.ok).length;
+  modal('Practice results',total+' of '+rows.length+' checks passed',
+    `<p>Each check uses a fresh village. Open a result to compare the rule with what happened.</p>${rows.map(row=>`<details class="exampleCheck"><summary class="${row.ok?'good':'rust'}">${esc(row.title)} · ${row.ok?'Pass':'Failed'}</summary><p><b>Expected</b> &nbsp;${esc(row.expected)}</p><p><b>Observed</b> &nbsp;${esc(row.observed)}</p></details>`).join('')}<div class="steps">${btn('close','Done','check')}</div>`);
+}
+function qr(){
+  const code=Boards.codes[board];
+  modal('Practice QR · Local only',local().boards[board].name,
+    `<div class="qr">${window.IvyQR.svg(code)}</div><div class="center"><code>${code}</code></div>
+    <p>Each board has its own code. Try the sample below to visit the bookshop.</p>
+    <label>Practice code<input id="qrCode" maxlength="100" value="bonivy:board:juniper" autocomplete="off" autocapitalize="off"></label>
+    <p class="rust" id="qrError" role="alert"></p>${btn('readCode','Open board','qr')}`);
+}
+function readCode(code){
+  const key=Boards.identify(code.trim());
+  if(!key){$('#qrError').textContent='Use a Bon Ivy board code for pinon, juniper or spade.';return;}
+  close(); board=key; past=false;show('visitor',{ok:true,message:'Opened '+local().boards[board].name+'.'});
+}
+function change(action,link='',view=role){
+  const r=engine.act(action);
+  show(view,{...r,link:r.ok?link:''});
+}
+function post(){
+  const r=here().submit(person,draft());
+  const link=r.ok?btn(r.code==='live'?'role:visitor':'role:host',r.code==='live'?'View on board':'Review as host','arrow','plain'):'';
+  past=false;
+  if(r.ok)show('poster',{...r,link});
+  else{
+    const key=r.code;
+    const next=key==='none'||key==='expired'||key==='revoked'?btn('credential','Give '+profile().name+' a practice credential','host'):
+      key==='offline'?btn('provider:on','Bring simulation online','moon'):
+      key==='suspension'&&activeBan()?.status==='suspended'?btn('appeal','Ask for a review','write'):btn('close','Back to notice');
+    modal('Posting check','Notice held back',`<p>${esc(r.message)}</p>${next}`);
+  }
+}
+function preview(){
+  const d=draft(),day=local().day;
+  const allowed=d.consent&&d.intro.trim()&&d.art!=='none';
+  modal('Draft · Visitor preview',local().boards[board].name,
+    card({...d,title:d.title||'Your title',details:d.details||'Your details',intro:allowed?d.intro:'',art:allowed?d.art:'none',ends:day+d.days},day,false,false)+
+    `<p>${d.art!=='none'&&!allowed?'Only the text is shown until you add an introduction and confirm permission. Choose Text only to post without art.':'Visitors see the notice and its dates. Your credential and board code stay out of the notice.'}</p>${btn('close','Back to draft')}`);
+}
+function reasonPicker(){return '<label>Reason<select id="reason"><option value="">Choose a violation</option><option>Offensive content</option><option>Illegal content</option></select></label>';}
+function accessDialog(id){
+  const appeal=!id;
+  modal(local().boards[board].name,appeal?'Ask for a second look':'Suspend '+id+'?',
+    `<p>${appeal?'The host will see your message and your board code. Use fictional details.':'This pauses new notices on this board. Existing notices stay up unless removed separately.'}</p>
+    ${appeal?'<label>Your message<textarea id="reason" rows="3" maxlength="240">Could you review my notice again?</textarea></label>':reasonPicker()}
+    <p class="rust" id="reasonError" role="alert"></p>${btn(appeal?'confirmAppeal':'confirmSuspend:'+id,appeal?'Send appeal':'Suspend here')}`);
+}
+function doAction(action){
+  const [key,val]=action.split(':');
+  switch(key){
+    case 'close':close();break;
+    case 'role':close();if(val==='visitor')past=false;show(val);break;
+    case 'try':close();person='ivy';board='cafe';show('poster');break;
+    case 'dismiss':notice=null;render();break;
+    case 'tour':tour(Number(val));break;
+    case 'examples':examples();break;
+    case 'past':past=val==='1';notice=null;render();break;
+    case 'inspect':{
+      const p=(past?here().past():here().current()).find(v=>v.id===val);
+      if(p)modal('Public view · '+local().boards[board].name,'What visitors see',card(p,local().day,past,false)+
+        `<p>${past?'The artwork and introduction have expired. ':''}The board shows the notice, place and dates. The poster’s credential and host code stay off the public board.</p><details><summary>See the exact public data</summary><pre>${esc(JSON.stringify(p,null,2))}</pre></details>`);
+      break;
+    }
+    case 'qr':qr();break;
+    case 'readCode':readCode($('#qrCode').value);break;
+    case 'day':modal('Practice clock','Day '+local().day,`<p>Skip ahead to watch notices expire. A reset brings back the sample board and clears your changes.</p><div class="row">${[1,3,7,30].map(n=>btn('advance:'+n,'+ '+n+(n===1?' day':' days'),'','btn small')).join('')}</div>`);break;
+    case 'advance':{
+      close();const r=engine.act({type:'advance',days:Number(val)});
+      show(role,{ok:r.ok,message:'Day '+local().day+' · '+r.expired+' '+(r.expired===1?'notice expired':'notices expired')+' across all boards.'});break;
+    }
+    case 'reset':modal('Practice session','Start over?',`<p>This clears your practice notices and changes. The sample village will return to day 1.</p><div class="row">${btn('restart','Reset lab','reset')}${btn('close','Keep working','','plain')}</div>`);break;
+    case 'restart':close();begin();window.scrollTo(0,0);break;
+    case 'clear':drafts[person]={...firstDraft(),title:'',details:''};notice=null;render();$('#title').focus();break;
+    case 'credential':close();change({type:'credential',person,value:'valid'});break;
+    case 'provider':close();change({type:'provider',online:val==='on'});break;
+    case 'policy':change({type:'policy',board,review:$('#review').checked,});break;
+    case 'preview':preview();break;
+    case 'submit':post();break;
+    case 'open':collection(here().circles(past).find(g=>g.label===val));break;
+    case 'storyOpen':modal('Ivy’s story','Sparrow',btn('tour:'+tourStep,'Back to story')+storyGroup.items.map(p=>card(p,tourStep===3?1:0,false,false)).join(''));break;
+    case 'trust':change({type:'trust',board,alias:val,value:!here().host().notices.find(p=>p.alias===val).trusted});break;
+    case 'reject':case 'remove':modal('Host review','Choose a reason',reasonPicker()+'<p id="reasonError"></p>'+btn('moderate:'+key+'_'+val,'Confirm'));break;
+    case 'moderate':{
+      const reason=$('#reason').value;if(!reason){$('#reasonError').textContent='Choose a violation first.';return;}
+      const [type,id]=val.split('_');close();change({type,board,id,reason});break;
+    }
+    case 'approve':change({type:key,board,id:val});break;
+    case 'withdraw':change({type:'withdraw',person,id:val});break;
+    case 'suspend':accessDialog(val);break;
+    case 'appeal':accessDialog(null);break;
+    case 'confirmAppeal':case 'confirmSuspend':{
+      const text=$('#reason').value.trim();
+      if(!text){$('#reasonError').textContent='A reason or appeal is required.';return;}
+      close();
+      if(key==='confirmAppeal')change({type:'appeal',board,person,appeal:text},btn('role:host','Open host view','arrow','plain'));
+      else change({type:'suspend',board,alias:val,reason:text});
+      break;
+    }
+    case 'restore':change({type:'restore',board,alias:val});break;
+  }
+}
+document.addEventListener('click',ev=>{
+  const item=ev.target.closest('[data-do]');
+  if(item)doAction(item.dataset.do);
+});
+function edit(el){
+  const d=draft();
+  switch(el.id){
+    case 'title':case 'details':d[el.id]=el.value;break;
+    case 'days':d.days=Number(el.value);break;
+    case 'art':
+      if(d.art!==el.value){d.art=el.value;d.consent=false;$('#consent').checked=false;d.intro='';$('#introText').value='';}
+      $('#rights').hidden=d.art==='none';break;
+    case 'introText':d.intro=el.value;break;
+    case 'consent':d.consent=el.checked;break;
+    default:return;
+  }
+  refreshDraft();
+}
+work.addEventListener('input',e=>{if(role==='poster')edit(e.target)});
+work.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='venue'){board=el.value;past=false;notice=null;render();announce('Selected '+local().boards[board].name);}
+  else if(el.id==='person'){person=el.value;notice=null;render();}
+  else if(el.dataset.who)change({type:'credential',person:el.dataset.who,value:el.value});
+  else if(role==='poster')edit(el);
+});
+begin();
+})();
+
+</script>
+</body></html>

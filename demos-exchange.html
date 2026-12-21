@@ -1,0 +1,53 @@
+---
+layout: null
+permalink: /demos/exchange/
+---
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bon Ivy • Santa Fe shop rehearsal</title>
+<link rel="stylesheet" href="../../demo-practice.css"><style>
+*{box-sizing:border-box}body{background:#fff8eb;color:#39291f;font:18px/1.5 system-ui;margin:auto;max-width:960px;padding:4vw}h1,h2,h3,strong{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(36px,6vw,60px);margin:.35em 0}h2{font-size:30px}header{border-bottom:4px double;padding-bottom:12px;color:#804127;font-weight:bold;letter-spacing:.09em}section{border-top:1px solid #a88662;margin-top:26px}fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}input,button{font:inherit;border-radius:6px;padding:10px;border:1px solid #815336}input{display:block;width:100%;background:#fffdfa}button{background:#593420;color:white;cursor:pointer;margin:5px 6px 5px 0}button:hover{background:#814625}button:focus-visible,input:focus-visible{outline:4px solid teal}aside{padding:18px;background:#f3e4cb;margin:20px 0;border-left:5px solid #8a4328}strong{font-size:26px}small{display:block;font-size:16px}li{margin-bottom:9px}#record{font-weight:bold;color:#694023} @media print{body{font-size:11pt;line-height:1.32;padding:0}h1{font-size:28pt}h2{font-size:20pt}button,#stage{display:none}#practice{break-before:page}small{font-size:10pt}fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}input{border:0;padding:0}aside{padding:10px}}
+body{font-family:DM,Arial,sans-serif}h1,h2,h3{font-family:Fraunces,Georgia,serif}body>.site-return{margin-bottom:1.5rem}fieldset label{min-width:0}fieldset input{max-width:100%}#result{overflow-wrap:anywhere}</style>
+<div class="site-return"><div><a href="../../exchange/"><span aria-hidden="true">←</span> The Exchange</a><span>Practice only · Use made-up details</span></div></div><header>BON IVY &nbsp; / &nbsp; SANTA FE</header>
+<h1>Could one shelf pay for itself?</h1>
+<p>Try your shop’s numbers. Then use a book set from your own shelf to practice a handoff. Everything runs on this page. Use fictional details only.</p>
+<noscript>Enable JavaScript for the calculator and practice buttons.</noscript>
+<section><h2>One month at the counter</h2>
+<form id="model"><fieldset id="fields"></fieldset>
+<aside aria-live="polite" id="result"></aside>
+<small>Staff time includes rejected requests, check-in, reminders, returns and pickup, averaged across accepted items. Fixed costs start at $48 for admin and $22 for shelf space. Add any extra insurance and other monthly expenses. Figures exclude tax, startup costs and losses. The seller pays at intake even if the buyer misses pickup.</small>
+<p><button type="reset">Restore example</button><button type="button" onclick="print()">Print the worksheet</button></p></form>
+<h3>Test local interest</h3>
+<p>Ask 20 sellers who already have a buyer, “How would you hand over your last sale? Would you book a spot here for $12? What would make that easier?” Count actual requests separately from people who like the idea. Ask about shipping, home visits and timing. Skip names and addresses.</p>
+<p>People asked ______ &nbsp; Would book ______ &nbsp; Items that fit ______</p></section>
+<section id="practice"><h2>Practice a handoff in 20 minutes</h2>
+<p>Use a shop-owned set of books. Bones is selling it to Ivy. Try each path with staff. The example assumes the shop opens Monday through Saturday and no additional hold applies.</p>
+<div id="stage"><aside aria-live="polite"><strong id="heading"></strong><p id="prompt"></p><div id="choices"></div><p id="record"></p></aside><button onclick="start()">Start over</button></div>
+<h3>The counter checklist</h3>
+<ol><li><b>Before drop-off.</b> Review the photo, value, size, condition and category. Confirm the buyer, shelf space, fee, cancellation terms, seller’s return plan and backup collector. Refuse unapproved or unattended deliveries.</li>
+<li><b>At intake.</b> Inspect again. If anything differs, decline. Otherwise take the fee, log condition, tag and secure the item. Give the seller a return ticket with both deadlines. Send a private pickup code separately to the buyer when ready.</li>
+<li><b>At pickup.</b> Match the booking, authorized collector, item and unused code. Paper works too. For a mismatch, stop and call the original contact. Void any replaced code. Mark the pickup used before release and give a receipt.</li>
+<li><b>Optional ID check.</b> Explain the purpose, record and access. Ask permission. Compare the face and booking name to an accepted photo ID in private. Offer the regular route if declined, where allowed. Keep only required records. A match says nothing about character or safety.</li>
+<li><b>If no one comes.</b> Remind the buyer Wednesday. Cancel their code Thursday at close. Notify the seller immediately. Return to the seller or authorized backup by Saturday at close with the return ticket. If overdue, secure it, pause new intake as needed and escalate for documented notice. Never assume ownership passes to the shop.</li></ol>
+<p>Minutes used ______ &nbsp; What slowed us down? _____________________</p>
+<small>Training only. Before real intake, confirm local hold, ID and record rules, tax, insurance, payment and refund terms and lawful handling of unclaimed goods. Count three open days after the ready notice and two more for return. Allow for holidays.</small></section>
+<script>
+const $=id=>document.getElementById(id),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const labels=['Items accepted','Fee ($)','Minutes per item','Hourly cost ($)','Supplies + fees ($/item)','Fixed costs ($)','Shelf spaces','Open days','Days per item'];
+[20,12,10,24,1,70,6,24,3].forEach((v,i)=>$('fields').insertAdjacentHTML('beforeend','<label>'+labels[i]+'<input type="number" required min="'+(i>=6?1:0)+'" max="'+(i===7?31:100000)+'" step="'+([0,6,7].includes(i)?1:0.01)+'" value="'+v+'"></label>'));
+function calc(){
+const a=[...document.querySelectorAll('input')],r=$('result');
+if(a.some(e=>!e.validity.valid)){r.textContent='Check each number. Use whole items, spaces and open days.';return}
+let [n,f,t,w,c,b,s,d,h]=a.map(e=>e.valueAsNumber),m=f-c-t*w/60,total=m*n-b,cap=Math.floor(s*d/h),be=m>0?Math.ceil(b/m-1e-10):null;
+r.innerHTML='<strong>'+money(total)+' '+(total<0?'monthly loss':'left this month')+'</strong><p>'+money(n*f)+' in fees, less '+money(n*(f-m))+' in item costs and '+money(b)+' in fixed costs.</p>'+(be===null?'There is no positive margin per item.':'Break-even volume is '+be+' items.')+' At this pace the shelf holds up to '+cap+' items per month on average. '+(cap<n?'This volume exceeds available space. Lower the intake count. ': 'Check daily availability before accepting each item. ')+(be>cap?'Break-even exceeds capacity. ':'')+(n>20?'The pilot caps intake at 20. Larger volumes are for planning only.':'')}
+$('model').oninput=calc;$('model').onreset=()=>setTimeout(calc);$('model').onsubmit=e=>e.preventDefault();calc();
+let log=[];
+function show(title,prompt,buttons={}){
+$('heading').textContent=title;$('prompt').textContent=prompt;$('choices').replaceChildren();$('record').textContent=log.join(' • ');
+for(const [label,fn] of Object.entries(buttons)){let el=document.createElement('button');el.textContent=label;el.onclick=fn;$('choices').append(el)}}
+function start(){log=[];show('1. Does the item fit?','The shop approved a book set by photo. Check it in person and confirm the written return plan.',{'Matches and fits':()=>{log.push('Accepted Monday');pickup()},'Wrong item or shelf full':()=>show('Decline intake','The seller keeps the item. No fee. Offer another date if space is the issue.')})}
+function pickup(){show('2. Who can collect?','Tag B7 is visible on the shelf. Ivy has a separate private code. Check the booking and permission before release.',{'Only the tag or a wrong code':()=>show('Hold the books','Call the original booking contact. A tag alone cannot authorize pickup. Replace a lost pass only after checking permission and voiding the old pass.',{'Try another visit':pickup}),'Authorized and code matches':idCheck,'No pickup by Thursday close':late})}
+function idCheck(){show('3. Ivy can choose','“Would you like a private photo ID check? We can give you a receipt for the check. Sharing it is up to you.” This example allows pickup without optional ID.',{'Skip optional check':()=>finish(false),'Consent and ID match':()=>finish(true),'Conflicting details':()=>show('Pause pickup','Ask a manager to resolve the mismatch privately. Keep the books secure. Do not add a public warning.',{'Back to booking':pickup})})}
+function finish(ok){log.push('Pickup code used','Books collected');if(ok)log.push('Private receipt offered for photo ID comparison');show('Give Ivy her receipt','Close the booking. Keep home addresses private.',{'Try the code again':()=>show('Already collected','Do not release another item. Ask a manager to review any dispute.')})}
+function late(){log.push('Buyer code canceled','Seller notified');show('Return by Saturday close','After the Wednesday reminder, Ivy missed Thursday’s deadline. Only the seller or named backup can collect with the return ticket.',{'Return verified':()=>show('Return complete','Record the return, give a receipt and free the space.'),'Buyer arrives late':()=>show('Hold for the seller','The old code has expired.',{'Continue return':()=>{log=[];late()}}),'Nobody collects':()=>show('Keep the books secure','Log contact attempts. Use the manager’s written notice process. Block this space until resolved. No automatic disposal or resale.')})}
+start();
+</script></html>

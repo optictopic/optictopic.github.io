@@ -1,0 +1,1112 @@
+---
+layout: null
+permalink: /demos/festival/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf5e8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>The Village Festival · Bon Ivy</title>
+<link rel="stylesheet" href="../../demo-practice.css">
+<style>
+*{box-sizing:border-box}
+:root{--forest:#204f3f;--deep:#183c32;--ink:#292e25;--sage:#e6ecdf;--clay:#9b4829;--line:#d9ceba;--paper:#fbf6eb;--card:#fffbf2;--mute:#675f52;--shadow:0 3px 0 #5441200a}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.5 DM,Arial,sans-serif}
+.shell{width:min(1150px,92%);margin:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select,input[type=checkbox]{cursor:pointer}
+button{border:0;background:transparent;font-weight:700;min-height:44px;display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 16px;color:var(--forest);border-radius:9px;line-height:1.28;transition:background .15s,box-shadow .15s}
+button:hover{background:#e8e9db}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #a4502c;outline-offset:3px}#stage:focus,#dialogTitle:focus{outline:0}
+.primary{background:var(--forest);color:#fffdf4;box-shadow:0 2px 0 #102a22}.primary:hover{background:#123f30}
+.outline{box-shadow:inset 0 0 0 1px #99a696;background:#fffdf850}
+.quiet{padding:8px}.tiny{font-size:14px;min-height:39px;padding:9px 12px}.iconOnly{height:42px;width:42px;padding:7px}
+.ico{height:20px;width:20px;flex:none}button .ico{height:19px;width:19px}
+.row,.between,.brand,header,footer,#roles,.eyebrow,.stepper,.need,.introLine span,.chatMeta,.testRow,.slot,.dataRow,.toggle,.notice,.labNote,.tip,.choose{display:flex;align-items:center;gap:12px}
+.row,.between,footer,.chatMeta{flex-wrap:wrap}.between,footer,.dataRow{justify-content:space-between}
+header{padding:13px 0;border-bottom:3px double var(--line)}
+h1,h2,h3,.brand,.stats b{font:700 30px/1.12 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.brand{font-size:31px;color:var(--forest);gap:5px}.brand svg{width:32px}
+.edition{border-left:1px solid #cabba5;padding:4px 0 4px 16px;margin-left:5px;font-size:15px;color:var(--mute)}
+.tools{margin-left:auto;gap:10px;font-size:15px}
+#cover{display:grid;grid-template-columns:40% 60%;position:relative;align-items:center;padding:15px 0;isolation:isolate}
+#festivalArt{width:106%;height:auto;margin-left:-6%;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,black 11% 94%,transparent),linear-gradient(180deg,transparent,black 8% 92%,transparent);mask-composite:intersect}
+.headline{z-index:1;padding:8px 0 12px}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--forest);font-weight:700;gap:8px}
+.eyebrow .ico{width:18px;height:18px}.accent{color:var(--clay)}
+.ornament{width:32px;height:1px;background:#b56e42;position:relative}.ornament:after{content:'';height:6px;width:6px;transform:rotate(45deg);background:#b56e42;position:absolute;right:0;top:-2.5px}
+h1{font-size:clamp(59px,6.55vw,83px);letter-spacing:-.05em;line-height:.95;margin:16px 0 17px;color:var(--deep)}
+em{font-weight:400;color:var(--clay)}.headline p{font-size:18px;line-height:1.46;max-width:412px;margin:0;color:#514a3f}
+#roles{border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:0}
+.tab{flex:1;border-radius:0;color:#625949;min-height:56px;font-size:17px;position:relative}
+.tab[aria-pressed=true]{background:#e7ecdf;color:var(--deep);box-shadow:inset 0 -3px var(--forest)}
+.tab+.tab:before{content:'';position:absolute;left:0;top:27%;bottom:27%;border-left:1px solid var(--line)}
+#stage{padding:25px 0 20px}
+h2{font-size:clamp(27px,3vw,36px);color:var(--deep)}h3{font-size:24px;color:#273c32}
+p{margin:10px 0 16px}small,.muted,footer,.tip,.chatMeta,.labNote{font-size:14px;color:var(--mute);line-height:1.46}
+small{display:block;font-weight:400}b{overflow-wrap:anywhere}
+.prose{white-space:pre-wrap;overflow-wrap:anywhere}
+.setup{display:grid;grid-template-columns:40fr 60fr;gap:clamp(24px,3.5vw,46px);align-items:center}
+.inviteCard{padding:20px 25px 24px;background:#f3e9d4;border:1px solid #d6bf98;border-radius:6px;box-shadow:inset 0 0 0 5px #f8efde,inset 0 0 0 6px #dfcfae,var(--shadow)}
+.inviteCard .eyebrow{color:var(--clay)}.inviteCard h2{font-size:31px;margin-top:7px}.inviteCard p{line-height:1.5;margin:13px 0 21px}
+.sendRow{gap:16px}.major{padding:14px 19px;gap:15px}.needs h3{font-size:26px}
+.roleGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;margin:13px 0 3px}
+.need{min-width:0;border-top:1px solid var(--line);padding:14px 0;gap:10px;font-weight:700;font-size:15px;line-height:1.2}
+.symbol,.seal{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;background:#efe2c9;color:#82552b}
+.symbol .ico{width:22px;height:22px}
+.paint{background:#f2dbcc;color:#9a4628}.costume{background:#dfebe5;color:#275a56}.music{background:#eae0dc;color:#80515d}.food{background:#eee4bd;color:#795919}.help,.seal{background:#e1e9d9;color:var(--forest)}
+.stepper{margin-left:auto;gap:1px;flex:none}.step{min-height:34px;width:34px;border-radius:50%;background:#fffcf6;border:1px solid #c8c4b1;padding:0}.step .ico{width:15px;height:15px}
+.stepper b{width:25px;text-align:center;font-size:17px}
+.tip{gap:8px;align-items:flex-start;margin:15px 0}.tip .ico{width:17px;height:17px;margin-top:1px}.needs .tip{margin:0;border-top:1px solid var(--line);padding-top:15px}
+footer{border-top:3px double var(--line);margin-top:10px;padding:18px 0 30px}footer span:first-child{font-weight:bold;color:var(--forest)}
+.titleRow{padding:0 0 21px;gap:14px}.titleRow h2,.panel .eyebrow+h3,.panel .eyebrow+h2,.panel .between+h2{margin-top:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:24px;overflow-wrap:anywhere;min-width:0}
+.cols{display:grid;gap:22px;align-items:start}
+.guestCols{grid-template-columns:1.65fr 1fr}.chatCols,.observerCols{grid-template-columns:1fr 2fr}
+.insight,.shared,.agreement,.notice,.labNote,.decision{background:#eaf0e4;border:1px solid #d5dfce;padding:17px 19px;border-radius:10px;margin:18px 0}
+.insight p,.shared p,.agreement p,.decision p{margin:6px 0}.insight small{margin-top:8px}
+.insight,.decision{background:#f4ecd9;border-color:#eadcbf}
+.notice,.labNote{margin:0 0 17px;color:#244534;padding:12px 16px}.notice button{margin-left:auto;min-height:28px;height:28px}
+.labNote{background:#eceae6;border-color:#ddd9d0;color:#464450}
+label{display:grid;gap:7px;font-weight:bold;min-width:0}
+input:not([type=checkbox]),select,textarea{width:100%;min-width:0;background:#fffefa;border:1px solid #bdb49f;border-radius:8px;padding:10px 12px;font-weight:400;font-size:16px}
+textarea{resize:vertical;line-height:1.48;display:block}.choose select{width:auto;max-width:100%}
+.toggle{gap:10px;align-items:flex-start;font-weight:400;cursor:pointer}.toggle input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--forest);flex:none}
+.fields,.form,.offers{display:grid;gap:15px;margin:18px 0}
+hr{border:0;border-top:1px solid var(--line);margin:19px 0}
+.dataRow{gap:16px;align-items:baseline;padding:7px 0;font-size:15px;line-height:1.4}
+.dataRow span{color:var(--mute)}.dataRow b{text-align:right;overflow-wrap:anywhere;max-width:65%}
+.vault{background:#f4efe3}.hint,.agreement small{margin-top:12px}
+details{border-top:1px solid var(--line);margin:13px 0 0;padding-top:12px}summary{font-weight:bold;color:var(--forest);padding:5px 0}
+.totals{margin:0 0 20px;padding:10px 19px;border:1px solid var(--line);border-radius:10px;background:#f4eddd}.totals summary span{float:right;font-size:14px;font-weight:400}
+.slotGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 26px;padding:14px 0 8px}
+.slot{gap:8px;font-size:15px}.slot b{margin-left:auto;white-space:nowrap}.full{color:var(--forest);font-weight:700}
+.blank{padding:clamp(29px,5vw,55px) 20px;text-align:center}.blank p{max-width:520px;margin:16px auto 20px}.blank .row{justify-content:center}
+.seal{margin:0 auto 15px;width:55px;height:55px}.seal .ico{width:27px;height:27px}
+.badge{display:inline-flex;gap:5px;font-size:13px;font-weight:bold;padding:5px 10px;border-radius:20px;line-height:1.3}
+.soft{background:#eee2cb;color:#70451b}.good{background:#dcebd9;color:var(--deep)}
+.directory,.inbox{padding:19px}.threads,#roster{max-height:545px;overflow:auto;margin:12px -6px 0;padding:0 6px;scrollbar-width:thin}
+.thread{width:100%;text-align:left;padding:10px;justify-content:flex-start;border-radius:7px;gap:12px;min-height:64px}
+.thread[aria-pressed=true]{background:var(--sage)}.thread>.ico{margin-left:auto;width:16px;height:16px}
+.chatMeta{margin:9px 0}.history{overflow:auto;max-height:335px;padding:12px 0 5px;scrollbar-width:thin}
+.bubble{width:fit-content;max-width:91%;background:#f4ead6;margin:0 0 13px;padding:13px 16px;border-radius:13px 13px 13px 1px}
+.bubble.mine{margin-left:auto;background:#e5eddf;border-radius:13px 13px 1px 13px}.bubble b{font-size:14px}
+.send{margin:10px 0}.introLine{margin:14px 0 6px;padding:14px 0 8px;border-top:1px solid var(--line);font-size:15px}
+.introLine span{gap:7px}.agreement h3 .ico{vertical-align:middle}
+.directory input,.directory select{margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:21px}
+.stats div{display:flex;align-items:center;gap:13px;font-size:15px}.stats b{color:var(--forest);font-size:33px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.logItem{display:grid;grid-template-columns:minmax(100px,1fr) 3fr;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+dialog{width:min(530px,94%);padding:0;max-height:92dvh;overflow-y:auto;border-radius:16px;background:var(--card);color:var(--ink);border:none;box-shadow:0 12px 50px #132b2540}
+dialog::backdrop{background:#142c2599}.dialogIn{padding:16px 27px 26px}.dialogIn h2{margin:8px 0 15px;font-size:31px}.dialogIn .form{margin-bottom:0}
+.guide{padding-left:20px}.guide li{padding-left:4px}.guide p{margin:2px 0 11px}
+.testRow{gap:9px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}.testRow .ico{color:var(--forest)}
+#dialogError,.failed{color:#963713;font-weight:700}#dialogError:not(:empty){margin-top:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1060px){
+  .roleGrid{column-gap:16px}.need .symbol{width:33px;height:33px}.need{gap:6px;font-size:14px}.step{width:31px;min-height:31px}
+  .inviteCard{padding:18px 21px}.setup{gap:24px}.sendRow{gap:8px}.heading{padding-right:10px}
+  .headline p{font-size:16px;max-width:350px}#festivalArt{width:103%;margin-left:-3%}.introLine{align-items:flex-start}
+}
+@media(max-width:890px){
+  .setup{grid-template-columns:1fr}.inviteCard{padding:19px 24px}.headline p{max-width:310px}.headline h1{font-size:52px}
+  .roleGrid{column-gap:22px}.need{font-size:16px;gap:12px}.step{width:37px;min-height:37px}.cols{gap:14px}.facts{grid-template-columns:1fr}
+  .chatCols,.observerCols{grid-template-columns:1fr 1.8fr}.slotGrid{grid-template-columns:1fr 1fr}
+  .stats div{flex-direction:column;gap:5px;align-items:flex-start}.panel{padding:19px}
+}
+@media(max-width:800px){
+  .cols{grid-template-columns:1fr}.threads,#roster{max-height:210px}.thread{min-height:54px;padding:8px}
+  .inbox .tip{margin-bottom:0}.guestCols .vault{order:2}#inspection,#thread{scroll-margin:8px}
+  .headline h1{font-size:47px}.edition{font-size:14px}.tab{font-size:16px}
+}
+@media(max-width:660px){
+  header{padding:9px 0;gap:5px}.brand{font-size:25px;gap:3px}.brand svg{width:27px}.edition{display:none}
+  .tools{gap:4px;font-size:13px}.tools button{gap:5px;padding:6px;min-height:40px}
+  #cover{display:flex;flex-direction:column-reverse;padding:8px 0 13px}
+  #festivalArt{width:min(100%,400px);margin:0 auto}.headline{text-align:center;padding:0 0 1px}
+  .headline .eyebrow{font-size:10px;justify-content:center;margin-top:5px}.ornament{display:none}
+  .headline h1{font-size:clamp(30px,9.25vw,50px);margin:8px 0 10px}.headline br{display:none}.headline em:before{content:' '}
+  .headline p{max-width:440px;font-size:15px;line-height:1.38}
+  .tab{font-size:14px;gap:4px;flex-direction:column;padding:9px 2px;min-height:60px}.tab .ico{height:19px}
+  .setup{gap:24px}#stage{padding:15px 0}.inviteCard{padding:13px 17px 18px}.inviteCard h2{font-size:26px}
+  .inviteCard p{font-size:15px;margin:10px 0 14px}.major{font-size:15px;padding:12px 14px;gap:7px}
+  .sendRow{gap:10px}.sendRow .muted{font-size:13px}.roleGrid{grid-template-columns:1fr;margin-top:10px}
+  .needs h3{font-size:23px}.need{padding:9px 0}.stepper{gap:4px}.needs .between{gap:5px}
+  .titleRow{padding-bottom:15px}.titleRow .row,.choose{width:100%}.choose select{flex:1;min-width:0}
+  .row,.between{gap:8px}.panel{padding:16px}.eyebrow{letter-spacing:.095em;font-size:11px}
+  .slotGrid{grid-template-columns:1fr;gap:10px}.totals{padding:9px 11px;font-size:14px}.totals summary span{display:none}
+  .stats{grid-template-columns:1fr 1fr;gap:8px 15px}.stats div{font-size:13px;flex-direction:row;align-items:center;gap:9px}.stats b{font-size:26px}
+  .dialogIn{padding:11px 19px 22px}.dialogIn h2{font-size:27px}.dataRow{font-size:14px}
+  .notice,.labNote{font-size:14px;padding:10px 12px;gap:8px}.bubble{font-size:15px}
+  .insight,.shared,.agreement,.decision{padding:13px;margin:13px 0}.logItem{grid-template-columns:1fr;gap:3px}
+  footer{gap:6px}.introLine span{font-size:14px}.primary,.outline{font-size:15px}.tiny{font-size:14px}
+}
+@media(max-width:370px){.tools button span{display:none}.tools button{width:40px}.tools .ico{width:21px}.tab{font-size:13px}.stepper{gap:1px}.need{gap:8px}.headline p{font-size:14px}}
+\n.method{margin:12px 0 5px}.agreement .row{margin-top:12px}.agreement small{margin-bottom:10px}\n
+</style>
+</head>
+<body>
+<div class="site-return"><div><a href="../../event-planning/"><span aria-hidden="true">←</span> Event Planning</a><span>Practice only · Use made-up details</span></div></div>
+<div class="shell">
+<header id="mast"></header>
+<section id="cover">
+  <div class="headline">
+    <div class="eyebrow accent"><span class="ornament"></span> Santa Fe, New Mexico</div>
+    <h1>The Village<br><em>Festival</em></h1>
+    <p>Bring a harvest fair to life with 50 neighbors. See how two strangers can lend a hand before they even know each other’s names.</p>
+  </div>
+  <img id="festivalArt" alt="Bones and Ivy prepare for the festival as their little dog joins in." width="1560" height="678" src="../../ivy-fiesta.webp">
+</section>
+<nav id="roles" aria-label="Choose a perspective"></nav>
+<main tabindex="-1" id="stage"></main>
+<footer><span>Bon Ivy &nbsp;·&nbsp; The Village Festival</span><span>Offline practice. All people are fictional. Reloading clears your changes.</span></footer>
+</div>
+<div id="live" role="status" aria-live="polite" class="sr"></div>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<noscript>Turn on JavaScript to try this demo.</noscript>
+<script>
+// All 50 neighbors are fictional. A pitch stays a draft until its owner shares it.
+;(function () {
+  function neighbor(number, name, alias, skill, inferred, receipts, hours, clue, pitch,
+                    { available = true, optIn = true } = {}) {
+    const suffix = String(number).padStart(2, '0');
+    return {
+      id: 'p' + suffix, name, alias, skill, inferred, clue, hours, available, optIn, receipts,
+      email: name.toLowerCase() + '@bonivy.example', phone: '505-555-01' + suffix, pitch
+    };
+  }
+
+  const people = [
+    neighbor(1, 'Ivy', 'Sparrow', 'paint', true, 3, '9 am – noon',
+      'You painted the sunflowers on the garden wall mural.',
+      'I can paint the welcome sign Saturday from 9 am to noon. How about a sunflower taller than the mayor?'),
+    neighbor(2, 'Bones', 'Juniper', 'wood', false, 8, '8 am – noon',
+      'You listed carpentry and built the seed swap benches.',
+      'I can build the market stalls Saturday from 8 am to noon. I’ll bring clamps and a cure for wobbly tables.'),
+    neighbor(3, 'Luz', 'Marigold', 'costume', true, 4, '10 am – 1 pm',
+      'You sewed little wings for the library puppet show.',
+      'I can sew wings for the parade on Saturday from 10 am to 1 pm. I’ll leave room for a sweater.'),
+    neighbor(4, 'Rafael', 'Coyote', 'music', false, 7, '1 pm – 4 pm',
+      'You listed guitar and led the porch singalong.',
+      'I can play guitar for the dancers Saturday from 1 to 4 pm. I know a good two-step for beginners.'),
+    neighbor(5, 'Mei', 'Apricot', 'food', true, 2, '8 am – 11 am',
+      'You baked three trays of apple turnovers for the book sale.',
+      'I can bake apple hand pies Saturday from 8 to 11 am. I’ll mark the cinnamon ones with a little star.'),
+    neighbor(6, 'Theo', 'River', 'help', false, 1, 'noon – 3 pm',
+      'You signed up to greet visitors at the spring plant sale.',
+      'I can take the welcome table Saturday from noon to 3 pm and show families the shortest way to the pie tent.'),
+    neighbor(7, 'Alma', 'Bluebird', 'paint', false, 5, '10 am – 2 pm',
+      'You listed sign painting and lettered the orchard map.',
+      'I can paint big, easy-to-read arrows Saturday from 10 am to 2 pm. I’ll make a set for the quiet garden too.'),
+    neighbor(8, 'Sam', 'Aspen', 'wood', true, 2, '9 am – 1 pm',
+      'You turned scrap lumber into two free book boxes.',
+      'I can make low display shelves for the kids’ crafts Saturday from 9 am to 1 pm.'),
+
+    neighbor(9, 'Pilar', 'Butterfly', 'costume', false, 6, '1 pm – 3 pm',
+      'You listed costume repair and mended the choir robes.',
+      'I can run a mending table Saturday from 1 to 3 pm. Loose buttons are welcome.', { optIn: false }),
+    neighbor(10, 'Otis', 'Cottonwood', 'music', true, 3, '11 am – 2 pm',
+      'You played fiddle at three community suppers.',
+      'I can play fiddle by the food stalls Saturday from 11 am to 2 pm and teach a tune by ear.'),
+    neighbor(11, 'Nora', 'Peach', 'food', false, 9, '6 am – 10 am',
+      'You listed cooking and made breakfast burritos for the trail crew.',
+      'I can roll breakfast burritos for the early crew Saturday from 6 to 10 am. Red, green or both?'),
+    neighbor(12, 'Gabe', 'Pebble', 'help', true, 1, '4 pm – 6 pm',
+      'You sorted and returned borrowed tools after the garden workday.',
+      'I can check tools back in Saturday from 4 to 6 pm and match stray lids to their bins.', { available: false }),
+    neighbor(13, 'Leila', 'Sunrise', 'paint', true, 1, '8 am – 10 am',
+      'You drew a desert sunrise for the school fundraiser flyers.',
+      'I can paint a sunrise across the stage backdrop Saturday from 8 to 10 am. I’ve got just the pink for it.'),
+    neighbor(14, 'Emil', 'Oak', 'wood', false, 7, '7 am – 11 am',
+      'You listed woodworking and built the library’s rolling book cart.',
+      'I can put wheels on the harvest cart Saturday from 7 to 11 am and give it a test roll.', { optIn: false }),
+    neighbor(15, 'Rosa', 'Dahlia', 'costume', false, 5, '9 am – noon',
+      'You listed costume design and made flower hats for the school play.',
+      'I can turn felt scraps into flower hats on Saturday from 9 am to noon. Pick your petal color.'),
+    neighbor(16, 'Dax', 'Cricket', 'music', false, 0, '2 pm – 5 pm',
+      'You listed hand drums and offered to teach a rhythm game.',
+      'I can lead a drum circle Saturday from 2 to 5 pm. I’ll bring a few extra drums.', { available: false }),
+    neighbor(17, 'Elena', 'Honeybee', 'food', true, 2, '11 am – 1 pm',
+      'You made peach preserves for the pantry fundraiser.',
+      'I can set out jam samples and little squares of toast Saturday from 11 am to 1 pm.', { optIn: false }),
+    neighbor(18, 'Cass', 'Willow', 'help', true, 6, '10 am – 1 pm',
+      'You helped newcomers find their plots at the community garden.',
+      'I can walk folks from the gate to their stalls Saturday from 10 am to 1 pm. I’ll bring spare maps.'),
+    neighbor(19, 'Felix', 'Lark', 'paint', false, 4, '2 pm – 4 pm',
+      'You listed painting and decorated the tool shed doors.',
+      'I can paint vines around the photo booth Saturday from 2 to 4 pm.', { available: false }),
+    neighbor(20, 'Jo', 'Pinecone', 'wood', true, 3, '7 am – 10 am',
+      'You fitted new legs to the chess tables in the park.',
+      'I can fix up the picnic tables Saturday from 7 to 10 am. I’ll bring a box of spare bolts.'),
+
+    neighbor(21, 'Asha', 'Robin', 'costume', true, 3, 'noon – 4 pm',
+      'You stitched a dozen cloth birds for the winter window display.',
+      'I can make feathered capes Saturday from noon to 4 pm. The feathers are all fabric, so nobody has to chase a chicken.'),
+    neighbor(22, 'Nico', 'Meadow', 'music', true, 1, '3 pm – 5 pm',
+      'You taught the campfire crowd a song in rounds.',
+      'I can teach a harvest song in three parts Saturday from 3 to 5 pm.', { optIn: false }),
+    neighbor(23, 'Tess', 'Plum', 'food', false, 4, '9 am – 11 am',
+      'You listed baking and supplied muffins for the bike ride.',
+      'I can bake blue corn muffins Saturday from 9 to 11 am. I’ll bring the ingredient cards too.', { available: false }),
+    neighbor(24, 'Ben', 'Otter', 'help', false, 0, '3 pm – 6 pm',
+      'You offered to fold tables and stack chairs at closing time.',
+      'I can help pack up Saturday from 3 to 6 pm. I’ve got a hand truck for the heavy bins.'),
+    neighbor(25, 'Marisol', 'Poppy', 'paint', false, 6, '1 pm – 4 pm',
+      'You listed art workshops and taught a class on color mixing.',
+      'I can run the kids’ painting table Saturday from 1 to 4 pm. Let’s see how many oranges we can mix.'),
+    neighbor(26, 'Kel', 'Cedar', 'wood', true, 2, '8 am – noon',
+      'You built cedar planters for the senior center courtyard.',
+      'I can make wooden boxes for the squash display Saturday from 8 am to noon.', { available: false }),
+    neighbor(27, 'Mina', 'Finch', 'costume', false, 7, '11 am – 3 pm',
+      'You listed sewing and fitted the dancers’ vests.',
+      'I can fit parade vests Saturday from 11 am to 3 pm and add pockets for little treasures.', { available: false }),
+    neighbor(28, 'Hugo', 'Thunder', 'music', false, 5, 'noon – 2 pm',
+      'You listed bass and played with the summer picnic band.',
+      'I can play upright bass Saturday from noon to 2 pm. Give me a nod when it’s time to start.'),
+    neighbor(29, 'Ana', 'Sage', 'food', true, 4, '10 am – 2 pm',
+      'You cooked two pots of green chile stew for the coat drive.',
+      'I can stir the stew on Saturday from 10 am to 2 pm. I’ll keep a mild pot going too.'),
+    neighbor(30, 'Miles', 'Hawk', 'help', false, 3, '7 am – 9 am',
+      'You listed setup help and laid out tables for the seed exchange.',
+      'I can set up vendor tables Saturday from 7 to 9 am and put the right number on each one.', { optIn: false }),
+
+    neighbor(31, 'Zoe', 'Clover', 'paint', true, 2, '9 am – 11 am',
+      'You stenciled chile peppers on the pantry donation bins.',
+      'I can stencil red and green chiles on the stall signs Saturday from 9 to 11 am.', { optIn: false }),
+    neighbor(32, 'Andres', 'Acorn', 'wood', false, 9, '8 am – 1 pm',
+      'You listed carpentry and made the folding concert benches.',
+      'I can build a bench for the shade tent Saturday from 8 am to 1 pm. I’ll round off the corners.'),
+    neighbor(33, 'Bea', 'Moonflower', 'costume', true, 1, '2 pm – 4 pm',
+      'You shaped papier-mâché fruit for the school garden display.',
+      'I can make paper apple masks Saturday from 2 to 4 pm. One might have a very small worm.'),
+    neighbor(34, 'Ray', 'Wren', 'music', true, 4, '9 am – 11 am',
+      'You played accordion for the dancers at the orchard picnic.',
+      'I can play a few accordion waltzes Saturday from 9 to 11 am while the market gets going.'),
+    neighbor(35, 'Inez', 'Basil', 'food', false, 6, '11 am – 3 pm',
+      'You listed food prep and chopped vegetables for the soup kitchen.',
+      'I can make fresh salsa Saturday from 11 am to 3 pm. I’ll save a bowl for the cilantro skeptics.'),
+    neighbor(36, 'Ezra', 'Badger', 'help', true, 2, '1 pm – 5 pm',
+      'You took over the book table so the volunteers could eat.',
+      'I can cover breaks at the stalls Saturday from 1 to 5 pm so everyone gets lunch.', { available: false }),
+    neighbor(37, 'Maya', 'Rainbow', 'paint', true, 2, '10 am – noon',
+      'You mixed colors and painted tiny tiles for the courtyard mosaic.',
+      'I can paint wooden prize ribbons Saturday from 10 am to noon. Is there a prize for the curliest squash?'),
+    neighbor(38, 'Cal', 'Piñon', 'wood', false, 4, '3 pm – 6 pm',
+      'You listed carpentry and repaired the puppet theater frame.',
+      'I can take down the wooden stage panels Saturday from 3 to 6 pm and label them for next year.', { optIn: false }),
+    neighbor(39, 'Della', 'Fern', 'costume', false, 8, '8 am – 11 am',
+      'You listed tailoring and altered aprons for the kitchen crew.',
+      'I can hem skirts and shorten capes Saturday from 8 to 11 am. Let’s keep those dancing feet free.'),
+    neighbor(40, 'Luis', 'Kestrel', 'music', false, 2, '4 pm – 6 pm',
+      'You listed trumpet and played the closing tune at the summer fair.',
+      'I can play trumpet for the closing parade Saturday from 4 to 6 pm. I’ll bring extra sheet music.'),
+
+    neighbor(41, 'Ruth', 'Apple', 'food', true, 3, '7 am – 10 am',
+      'You pressed a crate of windfall apples for the orchard crew.',
+      'I can pour hot cider Saturday from 7 to 10 am. I’ll bring cinnamon sticks and a ladle.'),
+    neighbor(42, 'Omar', 'Hummingbird', 'help', false, 5, '9 am – 2 pm',
+      'You listed festival support and kept the water stations stocked.',
+      'I can make the rounds with water Saturday from 9 am to 2 pm, starting with the folks out in the sun.'),
+    neighbor(43, 'Greta', 'Coral', 'paint', false, 0, '1 pm – 3 pm',
+      'You listed lettering and offered to paint the tasting menu.',
+      'I can letter the menu boards Saturday from 1 to 3 pm and leave space for late arrivals.', { available: false }),
+    neighbor(44, 'Kai', 'Spruce', 'wood', true, 1, '10 am – 1 pm',
+      'You cut and sanded wooden blocks for the playroom.',
+      'I can smooth the edges on the game boards Saturday from 10 am to 1 pm. I’ve got plenty of sandpaper.'),
+    neighbor(45, 'Clara', 'Thistle', 'costume', true, 4, '11 am – 2 pm',
+      'You braided yarn manes for the toy library’s stick horses.',
+      'I can braid yarn tails for the parade ponies Saturday from 11 am to 2 pm. Purple is always popular.'),
+    neighbor(46, 'Dev', 'Breeze', 'music', true, 1, '2 pm – 4 pm',
+      'You brought a ukulele and led songs at story hour.',
+      'I can play ukulele Saturday from 2 to 4 pm and lead a singalong for the little ones.'),
+    neighbor(47, 'Josephine', 'Rosemary', 'food', false, 7, '8 am – noon',
+      'You listed baking and made biscochitos for the winter market.',
+      'I can bake star-shaped biscochitos Saturday from 8 am to noon.', { optIn: false }),
+    neighbor(48, 'Max', 'Jackrabbit', 'help', true, 3, 'noon – 4 pm',
+      'You tracked down the owners of several lost hats at the fun run.',
+      'I can look after lost and found Saturday from noon to 4 pm. I’m especially good at reuniting mittens.'),
+    neighbor(49, 'Ada', 'Sunbeam', 'paint', false, 4, '7 am – 10 am',
+      'You listed scenic painting and finished the school play backdrop.',
+      'I can paint the mountains behind the puppet stage Saturday from 7 to 10 am. I’ll bring a wide brush.'),
+    neighbor(50, 'Vic', 'Sycamore', 'wood', false, 6, '9 am – 2 pm',
+      'You listed carpentry and built the garden’s wooden trellis.',
+      'I can build a wooden arch for the entrance Saturday from 9 am to 2 pm. Who’s bringing the corn stalks?')
+  ];
+
+  if (typeof window !== 'undefined') window.FestivalPeople = people;
+  if (typeof module !== 'undefined' && module.exports) module.exports = people;
+})();
+
+</script>
+<script>
+// Local role-play only. All fictional profiles live together in this page.
+// These view boundaries demonstrate consent. They provide no actual secrecy,
+// authentication, cryptographic proof, wallet connection or network service.
+;(function () {
+  'use strict';
+
+  const roles = ['wood', 'paint', 'costume', 'music', 'food', 'help'];
+  const contactFields = ['name', 'email', 'phone'];
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const yes = message => ({ ok: true, message });
+  const no = message => ({ ok: false, message });
+  const validText = (text, max) =>
+    typeof text === 'string' && text.length <= max && text.trim().length > 0;
+  const freshIntro = () => ({
+    stage: 'none', channel:'app', host: null, guest: null, hostOK: false, guestOK: false, shared: null
+  });
+  const select = (contact, fields) =>
+    Object.fromEntries(fields.map(field => [field, contact[field]]));
+
+  // This simulated boundary uses simple local checks in place of private
+  // matching, a proof of prior participation and two-party permission.
+  const SimulatedMidnight = Object.freeze({
+    match(person, festival) {
+      if (!festival) return 'waiting';
+      if (!person.optIn) return 'off';
+      if (!person.available) return 'unavailable';
+      if (person.inferred && person.suggestions === false) return 'hidden';
+      if (!(festival.needs[person.skill] > 0)) return 'unneeded';
+      return 'invited';
+    },
+
+    canProveParticipation(person) {
+      return Number.isInteger(person.receipts) && person.receipts >= 1;
+    },
+
+    consent(intro, command, host, guest) {
+      const { type, by, fields } = command;
+      if (by !== 'host' && by !== 'guest') return no('Choose a participant.');
+      if (intro.stage === 'shared') return no('This introduction is complete.');
+      if (type === 'cancel') {
+        if (intro.stage === 'none') return no('There is no introduction to cancel.');
+        Object.assign(intro, freshIntro());
+        return yes('Introduction canceled. You can still chat here.');
+      }
+      if (type === 'offer') {
+        if (!Array.isArray(fields) || !fields.length || fields.length > contactFields.length)
+          return no('Choose at least one contact field.');
+        const chosen = contactFields.filter(field => fields.includes(field));
+        if (chosen.length !== fields.length) return no('Choose valid contact fields only once.');
+        if (intro[by] && chosen.join() === intro[by].join())
+          return no('Those fields are already selected.');
+        intro[by] = chosen;
+        intro.channel = 'app';
+        // A vote covers both selections together. Editing either invalidates both votes.
+        intro.hostOK = intro.guestOK = false;
+        intro.stage = intro.host && intro.guest ? 'review' : 'choosing';
+        return yes(intro.stage === 'review'
+          ? 'Review both selections before approving.'
+          : 'Waiting for the other person to choose what to share.');
+      }
+      if (type === 'channel') {
+        if(intro.stage!=='review')return no('Choose both offers first.');
+        const channel=command.channel;
+        const offered=[...intro.host,...intro.guest];
+        if(!['app','email','call','text'].includes(channel))return no('Choose a contact method.');
+        if(channel==='email'&&!offered.includes('email'))return no('An email address must be offered.');
+        if(['call','text'].includes(channel)&&!offered.includes('phone'))return no('A phone number must be offered.');
+        if(channel===intro.channel)return no('That method is already selected.');
+        intro.channel=channel;
+        intro.hostOK=intro.guestOK=false;
+        return yes('Contact method changed. Both people must approve the new plan.');
+      }
+      if (type !== 'approve' || intro.stage !== 'review')
+        return no('Both people must choose their fields first.');
+      if (intro[by + 'OK']) return no('You already approved this selection.');
+      if (intro[by === 'host' ? 'guestOK' : 'hostOK']) {
+        const shared = { host: select(host, intro.host), guest: select(guest, intro.guest) };
+        Object.assign(intro, { hostOK: true, guestOK: true, shared, stage: 'shared' });
+        return yes('Both approved. Only the selected details were exchanged.');
+      }
+      intro[by + 'OK'] = true;
+      return yes('Approved. Waiting for the other person.');
+    }
+  });
+
+  const reasons = {
+    waiting: 'The festival has yet to be announced.',
+    off: 'You turned off invitations.',
+    unavailable: 'You marked yourself unavailable.',
+    hidden: 'Suggestions based on past activities are off.',
+    unneeded: 'The festival has no request for your skill.',
+    invited: 'You opted in, are available and have a requested skill.',
+    ignored: 'You set this invitation aside privately.',
+    passed: 'You passed privately.',
+    replied: 'You opened a conversation with Lantern.'
+  };
+
+  function create(people) {
+    const contact = { name: 'Clara', email: 'clara@example.invalid', phone: '505-555-0199' };
+    const neighbors = new Map(copy(people).map(person => [person.id, {
+      person: { suggestions: true, ...person }, choice: null, manual: false, thread: null
+    }]));
+    const conversations = new Map();
+    const log = [];
+    let festival = null;
+
+    const statusOf = entry => entry.thread ? 'replied'
+      : entry.choice || SimulatedMidnight.match(entry.person, festival);
+    const view = entry => {
+      const status = statusOf(entry);
+      return { festival, person: entry.person, status, reason: reasons[status], thread: entry.thread };
+    };
+    // Never put user-entered content or contact data in the observer's log.
+    function record(action, detail, entry) {
+      log.unshift(entry ? { action, detail, id: entry.person.id } : { action, detail });
+    }
+    function publish({ title, details = '', needs }) {
+      if (festival) return no('The festival is already published.');
+      if (!validText(title, 80)) return no('Enter a title of up to 80 characters.');
+      if (typeof details !== 'string' || details.length > 450)
+        return no('Keep the details within 450 characters.');
+      if (!needs || typeof needs !== 'object' || Array.isArray(needs) ||
+          Object.keys(needs).some(role => !roles.includes(role)))
+        return no('Choose festival roles.');
+      const counts = {};
+      for (const role of roles) {
+        const value = Object.prototype.hasOwnProperty.call(needs, role) ? needs[role] : 0;
+        if (!Number.isInteger(value) || value < 0 || value > 10)
+          return no('Enter a whole number from 0 to 10 for each role.');
+        counts[role] = value;
+      }
+      if (!Object.values(counts).some(Boolean)) return no('Request at least one volunteer.');
+      festival = { title: title.trim(), details: details.trim(), needs: counts };
+      record('Published', 'Lantern posted the festival. Neighbors checked the request privately.');
+      return yes('Festival published. Neighbors can reply if they choose.');
+    }
+
+    function reply(entry, text) {
+      if (statusOf(entry) !== 'invited') return no('A current invitation is required to reply.');
+      if (!validText(text, 500)) return no('Enter a message of up to 500 characters.');
+      // A local conversation label, independent of the profile ID. This is not a security token.
+      let key = 'chat-' + Math.random().toString(36).slice(2);
+      while (conversations.has(key)) key += 'x';
+      const { alias, skill } = entry.person;
+      entry.thread = {
+        key, alias, skill, messages: [{ by: 'guest', text: text.trim() }],
+        proof: false, confirmed: false, intro: freshIntro()
+      };
+      conversations.set(key, entry);
+      record('Replied', 'A neighbor opened a conversation using an alias.', entry);
+      return { ...yes('Reply sent under your alias.'), thread: key };
+    }
+
+    function respond(command) {
+      const entry = neighbors.get(command.id);
+      if (!entry) return no('Choose a neighbor.');
+      const { type, optIn, available, suggestions = entry.person.suggestions, text } = command;
+      if(type==='play'){
+        // Once someone is role-playing a neighbor, the simulation never answers for them.
+        entry.manual=true;
+        return yes('Manual replies only.');
+      }
+      if (type === 'preference') {
+        if (![optIn, available, suggestions].every(value => typeof value === 'boolean'))
+          return no('Check the invitation preferences.');
+        Object.assign(entry.person, { optIn, available, suggestions });
+        entry.manual = true;
+        record('Preferences', 'A neighbor updated private invitation settings.', entry);
+        return yes('Your preferences are saved for this simulation.');
+      }
+      if (type === 'reply') return reply(entry, text);
+      if (type === 'reopen') {
+        if (!entry.choice) return no('There is no private decision to undo.');
+        entry.choice = null;
+        record('Reopened', 'A neighbor checked the request again privately.', entry);
+        return yes('Invitation checked against your current preferences.');
+      }
+      if (statusOf(entry) !== 'invited') return no('A current invitation is required.');
+      entry.manual = true;
+      entry.choice = type === 'ignore' ? 'ignored' : 'passed';
+      record(type === 'ignore' ? 'Ignored' : 'Passed', 'Lantern receives no notification.', entry);
+      return yes(reasons[entry.choice]);
+    }
+
+    function wave() {
+      if (!festival) return no('Publish the festival first.');
+      let sent = 0;
+      for (const entry of neighbors.values()) {
+        if (entry.person.id === 'p01' || entry.manual || statusOf(entry) !== 'invited') continue;
+        if (reply(entry, entry.person.pitch).ok && ++sent === 3) break;
+      }
+      if (!sent) return no('No new replies this time.');
+      return yes(sent === 1 ? 'One new reply.' : sent + ' new replies.');
+    }
+
+    function converse(command) {
+      const { type, key, by, text, value } = command;
+      const entry = conversations.get(key);
+      if (!entry) return no('Choose an existing conversation.');
+      const thread = entry.thread;
+      if (type === 'confirm') {
+        if (typeof value !== 'boolean') return no('Choose whether to count this volunteer.');
+        if (thread.confirmed === value) return no('The roster already reflects that choice.');
+        if (value) {
+          const filled = [...conversations.values()].filter(other =>
+            other.thread.skill === thread.skill && other.thread.confirmed).length;
+          if (filled >= festival.needs[thread.skill]) return no('All places for this role are filled.');
+        }
+        thread.confirmed = value;
+        record(value ? 'Confirmed' : 'Removed', 'Lantern updated the volunteer roster.', entry);
+        return yes(value ? 'Volunteer confirmed.' : 'Volunteer removed from the roster.');
+      }
+      if (by !== 'host' && by !== 'guest') return no('Choose a participant.');
+      if (type === 'send') {
+        if (!validText(text, 500)) return no('Enter a message of up to 500 characters.');
+        thread.messages.push({ by, text: text.trim() });
+        record('Message', by === 'host' ? 'Lantern sent a message.' : 'A neighbor sent a message.', entry);
+        return yes('Message sent.');
+      }
+      if (type === 'proof') {
+        if (by !== 'guest') return no('Only the neighbor can volunteer a proof.');
+        if (thread.proof) return no('Proof already shared.');
+        if (!SimulatedMidnight.canProveParticipation(entry.person))
+          return no('No past participation to demonstrate.');
+        thread.proof = true;
+        record('Simulated proof', 'A neighbor showed prior participation without a project list.', entry);
+        return yes('Simulated proof shared. Your project count and history stay private.');
+      }
+      const result = SimulatedMidnight.consent(thread.intro, command, contact, entry.person);
+      if (result.ok) record('Introduction', result.message, entry);
+      return result;
+    }
+
+    function act(command) {
+      try {
+        if (!command || typeof command !== 'object') return no('Choose an action.');
+        switch (command.type) {
+          case 'publish': return publish(command);
+          case 'wave': return wave();
+          case 'play': case 'preference': case 'ignore': case 'pass': case 'reopen': case 'reply':
+            return respond(command);
+          case 'send': case 'proof': case 'confirm': case 'offer': case 'channel': case 'approve': case 'cancel':
+            return converse(command);
+          default: return no('Unknown action.');
+        }
+      } catch {
+        return no('Invalid action.');
+      }
+    }
+
+    return {
+      act,
+      organizer: () => copy({
+        festival, contact, threads: Array.from(conversations.values(), entry => entry.thread)
+      }),
+      neighbor: id => neighbors.has(id) ? copy(view(neighbors.get(id))) : null,
+      observe: () => copy({ festival, neighbors: Array.from(neighbors.values(), view), log })
+    };
+  }
+
+  const api = { create, SimulatedMidnight };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (typeof window !== 'undefined') window.FestivalEngine = api;
+})();
+
+</script>
+<script>
+// Independent examples in empty copies of the village.
+(function(){
+'use strict';
+function festivalChecks(E,people){
+ const rows=[];
+ function run(title,test){
+  const s=E.create(people);
+  const id='p01',who=()=>s.neighbor(id),act=(type,data={})=>s.act({type,...data});
+  const host=()=>s.organizer(),chat=()=>host().threads[0];
+  const action=(type,by,data={})=>act(type,{key:chat()?.key,by,...data});
+  const offer=()=>action('offer','host',{fields:['email']}).ok&&action('offer','guest',{fields:['name']}).ok;
+  const reply=()=>act('reply',{id,text:'I can paint.'}).ok;
+  try{
+   act('publish',{title:'Practice',details:'Saturday in the plaza',needs:{paint:2,wood:3}});
+   rows.push({title,ok:!!test({act,who,host,chat,action,offer,reply,s,id})});
+  }catch{rows.push({title,ok:false});}
+ }
+ run('All 50 neighbors have separate vaults.',({s})=>new Set(s.observe().neighbors.map(n=>n.person.id)).size===50);
+ run('A painting invitation can come from past activity.',({who})=>who().person.inferred&&who().status==='invited');
+ run('Turning off suggestions hides that invitation.',({act,id,who})=>act('preference',{id,available:true,optIn:true,suggestions:false}).ok&&who().status==='hidden');
+ run('Opting out stops matching.',({act,id,who})=>act('preference',{id,available:true,optIn:false}).ok&&who().status==='off');
+ run('Busy neighbors can take a break.',({act,id,who})=>act('preference',{id,available:false,optIn:true}).ok&&who().status==='unavailable');
+ for(const type of ['pass','ignore'])run('A private '+(type==='pass'?'pass':'decision to ignore')+' leaves the organizer’s view unchanged.',({act,id,host,reply})=>{
+   const before=JSON.stringify(host());return act(type,{id}).ok&&!reply()&&JSON.stringify(host())===before;
+ });
+ run('Only the alias and chosen message open a conversation.',({reply,chat,host,who})=>reply()&&chat().alias==='Sparrow'&&!JSON.stringify(host()).includes(who().person.name));
+ run('Both participants can ask questions under aliases.',({reply,action,chat})=>reply()&&action('send','host',{text:'At nine?'}).ok&&action('send','guest',{text:'By the tent?'}).ok&&chat().messages.length===3);
+ run('Proof shares no project count or work history.',({reply,action,chat,who})=>reply()&&action('proof','guest').ok&&chat().proof&&!('receipts'in chat())&&!JSON.stringify(chat()).includes(who().person.clue));
+ run('One approval reveals no contact details.',({reply,offer,action,chat})=>reply()&&offer()&&action('approve','host').ok&&!chat().intro.shared);
+ run('Changing an offer clears earlier approval.',({reply,offer,action,chat})=>reply()&&offer()&&action('approve','guest').ok&&action('offer','host',{fields:['phone']}).ok&&!chat().intro.guestOK);
+ run('Canceling an introduction leaves chat open.',({reply,offer,action,chat})=>reply()&&offer()&&action('cancel','guest').ok&&action('send','host',{text:'Let’s chat here.'}).ok&&chat().intro.stage==='none');
+ run('Two approvals release only the agreed fields.',({reply,offer,action,chat})=>{
+  if(!reply()||!offer()||!action('approve','guest').ok||!action('approve','host').ok)return false;
+  const out=chat().intro.shared;return Object.keys(out.host).join()==='email'&&Object.keys(out.guest).join()==='name'&&out.guest.name==='Ivy';
+ });
+ return rows;
+}
+if(typeof window!=='undefined')window.festivalChecks=festivalChecks;
+if(typeof module!=='undefined')module.exports=festivalChecks;
+})();
+
+</script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const marks={
+ home:'M3 10l9-7 9 7v10H3z M9 20v-7h6v7',
+ book:'M4 4a2 2 0 0 1 2-2h13v19H6a2 2 0 0 1-2-2z M4 19c0-2 1-3 3-3h12M9 2v14M12 6h4M12 9h3',
+ qr:'M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4M14 20h2M21 14v.2M6.4 6.5h.2M17.4 6.5h.2M6.4 17.5h.2',
+ write:'M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M17 3l4 4M8 16l4-1L22 5l-3-3L9 12z',
+ spark:'M10.5 3c1.2 6.9 2.3 8 9 9.5-6.7 1.2-8 2.6-9 9-1.1-6.6-2.4-7.9-9-9 6.8-1.5 7.8-2.6 9-9.5ZM19 2v5m-2.5-2.5h5M19 18v4m-2-2h4',
+ search:'M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0ZM16 16l5 5',
+ heart:'M12 21 3.5 12C-2 5 6-1 12 6c6-7 14-1 8.5 6Z',
+ pin:'M5 3q0-1 1-1h12q1 0 1 1v18l-7-5-7 5Z',
+ help:'M2 15h4l3-2h5c2 0 2 3 0 3h-3M2 19h3l6 2 10-5c2-1.5.1-4-2-3l-4 2M12 10 8 6c-2-3 1.5-5 4-2.5C14.5 1 18 3 16 6Z',
+ goods:'M2 8h20L19 3H5ZM3 8v2a3 3 0 0 0 6 0V8v2a3 3 0 0 0 6 0V8v2a3 3 0 0 0 6 0V8M4 13v8h16v-8M9 21v-5h6v5',
+ learn:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8q2-.4 4 .8M15 9q2-1 4-1M5 12q2-.4 4 .7',
+ kind:'M12 20 4 13C-2 7 6 1 12 7c6-6 14 0 8 6ZM12 1v2M2 2l2 2M20 4l2-2',
+ sun:'M3 17h18M5 20h14M7 14a5 5 0 0 1 10 0M12 2v3M3.5 5.5l2 2M18.5 7.5l2-2M1 13h2M21 13h2',
+ close:'M5 5l14 14M19 5 5 19',check:'M4 12l5 5L20 6'
+};
+const ic=k=>k?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+marks[k]+'"/></svg>':'';
+const logo='<svg viewBox="0 0 42 46" aria-hidden="true" fill="currentColor"><path d="M6 44Q22 34 22 9M17 32 9 19M20 25Q24 21 35 17M19 30l12-1" stroke="currentColor" stroke-width="2" fill="none"/><path d="M22 15Q9 6 25 0q7 11-3 15M16 28Q1 28 3 12q15 2 13 16M22 23Q23 9 40 10 38 24 22 23M20 30Q28 22 38 34q-10 7-18-4M11 39Q1 39 0 29q10-1 11 10"/></svg>';
+Object.assign(marks,{
+  moon:'M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11ZM17 2v6m-3-3h6M21 8v3m-1.5-1.5h3',
+  day:'M3 7h18v13H3zM3 7V4h18v3M7 2v4M17 2v4M8 12h3M14 12h2M8 16h3',
+  reset:'M3 4v6h6M3.5 10a9 9 0 1 1 1.6 8',
+  arrow:'M4 12h16M14 6l6 6-6 6',
+  plus:'M12 5v14M5 12h14',
+  next:'M4 5v14l9-7zM14 5l8 7-8 7',
+  eye:'M2 12Q12-3 22 12Q12 27 2 12ZM15.4 12a3.4 3.4 0 1 1-6.8 0 3.4 3.4 0 1 1 6.8 0',
+  host:'M12 2c3 2 6 3 9 3v6c0 6-4 9-9 11-5-2-9-5-9-11V5c3 0 6-1 9-3ZM8 12l3 3 5-6',
+  lab:'M2 6h8m4 0h8M2 18h12m4 0h4M2 12h3m4 0h13M10 4h4v4h-4zM5 10h4v4H5zM14 16h4v4h-4z',
+  tests:'M3 6l2 2 4-5M12 6h9M3 13l2 2 4-5M12 13h9M3 20l2 2 4-5M12 20h9',
+  down:'M6 9l6 6 6-6',
+  time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 6v6l4 2',
+  music:'M9 16V5l12-3v12M9 9l12-3M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0ZM21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0Z',
+  alert:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 4v.2',
+  lock:'M4 10h16v11H4zM8 10V6a4 4 0 1 1 8 0v4M12 14v3',
+  dash:'M6 12h12'
+});
+
+Object.assign(marks,{
+ people:'M10 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M1 20v-2a6 6 0 0 1 12 0v2M15 4a3 3 0 0 1 0 6M16 12q6 0 6 6v2',
+ flag:'M5 21V3m0 1c6-5 8 4 15 0v10c-7 4-9-5-15 0',
+ question:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9 9a3 3 0 1 1 5 2c-2 1-2 1-2 3m0 3v.1',
+ letter:'M2 5h20v14H2zM3 6l9 7 9-7',chat:'M3 4h18v12H10l-7 5zM7 9h10M7 12h5',
+ swap:'M3 8h17l-5-5M21 16H4l5 5',paint:'M10 13 20 2q3-1 2 2L12 16M11 14q-4-3-6 2t-3 5q13 1 9-7ZM14 9l2 2',
+ wood:'M4 20l10-11 3 3L7 23zM10 5l4-4 5 5 1 3 3 2-4 4-2-3-3-1zM9 6q-4 1-6 5 0-5 6-8',
+ costume:'M5 3l4-1q3 5 6 0l4 1 4 6-4 3-2-2v11H7V10l-2 2-4-3zM10 10h4M12 8v4',
+ food:'M2 12h20q-1 8-10 8T2 12ZM8 21h8M7 9q-2-2 0-4M12 8q-2-2 0-6M17 9q-2-2 0-4',
+ send:'M21 3 2 11l8 3 3 8 8-19ZM10 14 21 3',
+ note:'M5 3h14v18H5zM8 7h8M8 11h8M8 15h4',back:'M20 12H4m7-7-7 7 7 7',
+ list:'M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13',
+ ring:'M16 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM22 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z'
+});
+
+</script>
+<script>
+/* Three perspectives, one local practice village. */
+(() => {
+'use strict';
+const $=q=>document.querySelector(q), stage=$('#stage'), dialog=$('#dialog');
+const E=window.FestivalEngine, people=window.FestivalPeople;
+const roles={wood:'Carpenters',paint:'Painters',costume:'Costume designers',music:'Musicians',food:'Refreshments',help:'General helpers'};
+const singular={wood:'Carpentry',paint:'Painting',costume:'Costume design',music:'Music',food:'Refreshments',help:'General help'};
+const questions={
+  wood:'Could you help us set up the stalls near the plaza entrance?',
+  paint:'Could you help paint the backdrop, too? We can supply the brushes.',
+  costume:'Could you help the parade group with a few last-minute fittings?',
+  music:'Would a covered spot by the fountain work for you?',
+  food:'Would you like us to set up a shaded serving table?',
+  help:'Could you meet us at the welcome tent when you arrive?'
+};
+const fields={name:'First name',email:'Email',phone:'Phone number'};
+const channels={app:'Bon Ivy chat',email:'Email',text:'Text message',call:'Phone call'};
+function contactPlan(x){
+ const offered=[...x.guest,...x.host];
+ const choices={app:channels.app};
+ if(offered.includes('email'))choices.email=channels.email;
+ if(offered.includes('phone'))Object.assign(choices,{text:channels.text,call:channels.call});
+ return `<label class="method">How will you keep in touch?<select id="method">${options(choices,x.channel)}</select></label>
+ <small>Offer an email or phone number for more options. Changes clear both approvals.</small>`;
+}
+const statuses={waiting:'Waiting',invited:'Invited privately',off:'Opted out',unavailable:'Unavailable',unneeded:'Role not requested',hidden:'Suggestions off',passed:'Passed',ignored:'Ignored',replied:'Replied'};
+const other=by=>by==='guest'?'host':'guest';
+const mark=(key,label)=>`<span class="badge ${key}">${esc(label)}</span>`;
+const button=(action,label,icon='',style='primary',extra='')=>`<button type="button" data-do="${esc(action)}" class="${style}" ${extra}>${ic(icon)}${label}</button>`;
+const closeBtn=()=>button('close','','close','quiet iconOnly','aria-label="Close dialog"');
+const tip=(text,icon='lock')=>`<div class="tip">${ic(icon)}<span>${text}</span></div>`;
+const h=(icon,label)=>`<div class="eyebrow">${ic(icon)}${label}</div>`;
+const options=(data,k)=>Object.entries(data).map(([v,label])=>`<option value="${esc(v)}" ${k===v?'selected':''}>${esc(label)}</option>`).join('');
+const symbol=key=>`<div class="symbol ${key}">${ic(key)}</div>`;
+const count=needs=>Object.values(needs).reduce((a,b)=>a+b,0);
+const plural=(n,word)=>n+' '+word+(n===1?'':'s');
+const aliasFor=(t,side)=>side==='guest'?t.alias:'Lantern';
+const okText=(s)=>s?'Approved':'Waiting';
+const dataRow=(key,value)=>`<div class="dataRow"><span>${esc(key)}</span><b>${esc(value)}</b></div>`;
+const contactRows=contact=>Object.entries(contact).map(([k,v])=>dataRow(fields[k],v)).join('');
+const selectedFields=selection=>selection?selection.map(k=>fields[k]).join(' + '):'Undecided';
+const allSkills=Object.keys(roles);
+const write=(text,id='message',rows=3)=>`<textarea id="${id}" maxlength="500" rows="${rows}" placeholder="Write a message…">${esc(text)}</textarea>`;
+const anonymizeTip='Use made-up details. You can read both sides of this practice chat.';
+let sim,view,festivalDraft,guestId,observing,activeKey,drafts,filters;
+const host=()=>sim.organizer();
+const guest=()=>sim.neighbor(guestId);
+const side=()=>view==='org'?'host':'guest';
+const thread=()=>view==='org'?host().threads.find(t=>t.key===activeKey):guest().thread;
+const draftKey=()=>thread()?side()+'-'+thread().key:'start-'+guestId;
+const describe=key=>({org:'Organizer',guest:'Neighbor',observer:'Observer'})[key];
+function reset(){
+  sim=E.create(people);view='org';guestId=observing='p01';activeKey=null;
+  drafts=new Map();filters={status:'',q:''};
+  festivalDraft={title:'Santa Fe Harvest Fair',details:'Help turn the plaza into a harvest fair this Saturday. We’ll build stalls, paint signs, dress the parade, play music and share food. Even an hour helps.',needs:{wood:3,paint:2,costume:1,music:3,food:2,help:4}};
+  paint();
+}
+function mount(){
+  $('#mast').innerHTML=`<div class="brand">${logo}Bon Ivy</div><span class="edition">Festival simulation</span>
+    <div class="row tools">${button('guide','<span>How to play</span>','question','quiet','aria-label="How to play"')}${button('reset','<span>Reset</span>','reset','quiet','aria-label="Reset simulation"')}</div>`;
+}
+function paint(msg='',scroll=true){
+  if(view==='guest')sim.act({type:'play',id:guestId});
+  const start=view==='org'&&!host().festival;
+  $('#cover').hidden=!start;
+  $('#roles').innerHTML=[['org','flag'],['guest','people'],['observer','eye']].map(([v,i])=>button('view:'+v,describe(v),i,'tab',`aria-pressed="${view===v}"`)).join('');
+  stage.innerHTML=(msg?`<div class="notice">${ic('check')}<span>${esc(msg)}</span>${button('dismiss','','close','iconOnly quiet','aria-label="Dismiss message"')}</div>`:'')+
+    (view==='org'?organizer():view==='guest'?neighbor():observer());
+  if(view==='observer')fillRoster();
+  $('#live').textContent=msg||describe(view)+' view';
+  if(scroll){window.scrollTo(0,0);stage.focus({preventScroll:true});}
+  const chat=$('.history'); if(chat)chat.scrollTop=chat.scrollHeight;
+}
+function open(title,body,eyebrow='Village Festival'){
+  dialog.innerHTML=`<section class="dialogIn"><div class="between"><div class="eyebrow accent">${esc(eyebrow)}</div>${closeBtn()}</div><h2 id="dialogTitle" tabindex="-1">${esc(title)}</h2>${body}<div id="dialogError" role="alert"></div></section>`;
+  if(!dialog.open)dialog.showModal();
+  $('#dialogTitle').focus({preventScroll:true});dialog.scrollTop=0;
+}
+function close(){if(dialog.open)dialog.close();dialog.innerHTML='';}
+function error(message){
+  if(dialog.open){$('#dialogError').textContent=message;$('#dialogError').scrollIntoView({block:'nearest'});}
+  else open('One more thing',`<p>${esc(message)}</p>${button('close','Go back')}`,'Practice village');
+}
+function update(action,refresh=true){
+  const result=sim.act(action);
+  if(!result.ok){error(result.message);return false;}
+  close(); if(refresh)paint(result.message);return result;
+}
+function changeView(v){
+  close();
+  if(v==='observer')observing=view==='guest'?guestId:currentReplyId()||observing;
+  if(view==='guest'&&guest().thread)activeKey=guest().thread.key;
+  view=v;paint();
+}
+// The simulation switch is the only way out of an alias-only conversation into its owner's view.
+function currentReplyId(){
+  return activeKey?sim.observe().neighbors.find(n=>n.thread?.key===activeKey)?.person.id:null;
+}
+function swap(){
+  if(view==='org'){const id=currentReplyId();if(!id)return;guestId=id;view='guest';}
+  else {activeKey=guest().thread?.key||null;view='org';}
+  close();paint();
+}
+function showGuide(){
+  open('Try both sides of a hello',`<ol class="guide">
+    <li><b>Organizer</b><p>Choose your helpers and send the practice invitation as Lantern. Simulate replies adds up to three volunteers at a time. It skips neighbors you’ve played.</p></li>
+    <li><b>Neighbor</b><p>Try Ivy’s private suggestion. Edit her message and reply as Sparrow. You can also pass quietly.</p></li>
+    <li><b>Switch sides</b><p>Answer as Lantern. You can keep talking here or propose an introduction. Each side picks what to share. Agree on a contact method. Both must then approve the same plan.</p></li>
+    <li><b>Observer</b><p>Inspect all 50 fictional profiles and compare what each side sees. Try changing a neighbor’s preferences.</p></li></ol>
+    ${tip('AI matching and Midnight proofs are simulated with local rules. Every role is accessible on this device. Nothing is sent or saved.','moon')}
+    <div class="row">${button('close','Got it','check')}${button('checks','Run practice checks','tests','quiet')}</div>`,'How to play');
+}
+function noticeText(f){
+  return `<h2>${esc(f.title)}</h2><p class="prose">${esc(f.details)}</p>`;
+}
+function organizer(){
+  const {festival:f,threads}=host();
+  if(!f)return setup();
+  const t=threads.find(t=>t.key===activeKey);
+  const fulfilled=threads.filter(t=>t.confirmed).length,needed=count(f.needs);
+  const roleCounts=allSkills.filter(k=>f.needs[k]>0).map(k=>{
+    const filled=threads.filter(t=>t.confirmed&&t.skill===k).length;
+    return `<div class="slot ${filled===f.needs[k]?'full':''}">${ic(k)}<span>${roles[k]}</span><b>${filled} / ${f.needs[k]}</b></div>`;
+  }).join('');
+  return `<div class="titleRow between"><div>${h('flag','Organizer &nbsp;·&nbsp; You are Lantern')}<h2>${esc(f.title)}</h2></div>
+    <div class="row">${button('notice','Invitation','letter','outline')}${button('wave','Simulate replies','next')}</div></div>
+    <details class="totals" ${!threads.length?'open':''}><summary>${fulfilled===needed?'Team complete!':fulfilled+' of '+needed+' volunteers confirmed'} <span>View roles</span></summary><div class="slotGrid">${roleCounts}</div></details>
+    ${!threads.length?`<div class="blank panel"><div class="seal">${ic('letter')}</div><h2>Your invitation is out</h2><p>Only people who choose to reply will appear here. Step into a neighbor’s shoes or simulate a few replies.</p>
+      <div class="row">${button('view:guest','See a private invitation '+ic('arrow'))}${button('view:observer','Look behind the scenes','eye','quiet')}</div></div>`:
+    `<div class="cols chatCols"><aside class="panel inbox"><div class="between"><h3>Replies (${threads.length})</h3>${ic('letter')}</div>
+    <div class="threads">${threads.slice().reverse().map(c=>button('select:'+c.key,`${symbol(c.skill)}<span><b>${esc(c.alias)} ${c.confirmed?'✓':''}</b><small>${singular[c.skill]}</small></span>${c.intro.stage==='review'||c.intro.stage==='choosing'?ic('ring'):''}`,'','thread',`aria-pressed="${c.key===activeKey}"`)).join('')}</div>
+    ${tip('Passes, ignored invitations and private matches never appear here.')}</aside>
+    ${t?conversation(t,'host'):`<section class="panel"><h2>Open a reply</h2><p>Choose a neighbor’s alias to start a conversation.</p></section>`}</div>`}`;
+}
+function setup(){
+ const f=festivalDraft;
+ return `<div class="setup">
+  <section class="inviteCard">
+    <div class="between">${h('letter','Your invitation')}${button('edit','Edit','write','quiet tiny')}</div>
+    ${noticeText(f)}
+    <div class="row sendRow">${button('publish','Send invitation '+ic('arrow'),'','primary major')}<span class="muted" id="total">${plural(count(f.needs),'helper')} needed</span></div>
+  </section>
+  <section class="needs"><div class="between"><h3>Who can lend a hand?</h3><span class="muted">Adjust the numbers</span></div>
+    <div class="roleGrid">${allSkills.map(k=>`<div class="need">${symbol(k)}<span>${roles[k]}</span><div class="stepper">${button('minus:'+k,'','dash','step',`aria-label="Fewer ${roles[k].toLowerCase()}"`)}<b id="n-${k}">${f.needs[k]}</b>${button('plus:'+k,'','plus','step',`aria-label="More ${roles[k].toLowerCase()}"`)}</div></div>`).join('')}</div>
+    ${tip('Practice only. You’ll see replies, never a list of who was invited.')}
+  </section></div>`;
+}
+function edit(){
+ open('Write your invitation',`<div class="form"><label>Festival name<input id="title" value="${esc(festivalDraft.title)}" maxlength="80"></label>
+ <label>What’s happening on Saturday?<textarea id="details" rows="5" maxlength="450">${esc(festivalDraft.details)}</textarea></label>
+ ${tip('Guests see your invitation under the name Lantern. Use made-up details only.')}
+ ${button('save','Save invitation','check')}</div>`,'Organizer · Santa Fe');
+}
+function step(k,n){
+ const needs=festivalDraft.needs;
+ needs[k]=Math.min(10,Math.max(0,needs[k]+n));
+ $('#n-'+k).textContent=needs[k];$('#total').textContent=plural(count(needs),'helper')+' needed';
+ $('#live').textContent=roles[k]+' '+needs[k];
+}
+function privatePanel(entry){
+  const p=entry.person;
+  const toggle=(key,label)=>`<label class="toggle"><input type="checkbox" id="${key}" ${p[key]?'checked':''}><span>${label}</span></label>`;
+  return `<section class="panel vault">
+    ${h('lock','Private vault')}<h3>${esc(p.name)}’s preferences</h3>
+    <div class="fields">${toggle('optIn','Show me volunteer opportunities')}${toggle('available','I’m free this Saturday')}${toggle('suggestions','Consider skills from my past activities')}</div>
+    <small>Changes apply right away. They never close an existing chat.</small>
+    <hr>${dataRow('Skill',singular[p.skill])}${dataRow('Time',p.hours)}${dataRow('Past projects',p.receipts)}
+    <details><summary>My fictional contact details</summary>${contactRows({name:p.name,email:p.email,phone:p.phone})}</details></section>`;
+}
+function neighbor(){
+  const n=guest(),p=n.person,f=n.festival;
+  const select=`<label class="choose">Play as <select id="person">${options(Object.fromEntries(people.map(x=>[x.id,x.name+' · '+singular[x.skill]])),guestId)}</select></label>`;
+  const heading=`<div class="titleRow between"><div>${h('people','Neighbor · Private view')}<h2>Welcome, ${esc(p.name)}</h2></div>${select}</div>`;
+  let main='';
+  if(n.thread)main=conversation(n.thread,'guest');
+  else if(n.status==='invited'){
+    main=`<section class="panel">
+      <div class="between">${h('spark','A suggestion just for you')}${mark('soft',singular[p.skill])}</div>
+      <h2>${esc(f.title)}</h2><p class="prose">${esc(f.details)}</p>
+      <div class="insight"><b>Why this came your way</b><p>${esc(p.clue)} ${p.inferred?'That sounds like a good fit for '+singular[p.skill].toLowerCase()+'.':''} You’re free Saturday, ${esc(p.hours)}.</p><small>Only you see this suggestion.</small></div>
+      <label>Reply to Lantern as ${esc(p.alias)}${write(drafts.get(draftKey())??p.pitch,'message',4)}</label>
+      ${tip('Your draft is private until you send it. '+anonymizeTip)}
+      <div class="row">${button('reply','Send as '+esc(p.alias),'send')}${button('ignore','Ignore','','outline')}${button('pass','Pass','','quiet')}</div>
+      <small class="hint">Ignoring or passing sends nothing and has no effect on your reputation.</small>
+    </section>`;
+  }else{
+    const skipped=['passed','ignored'].includes(n.status);
+    main=`<section class="panel blank"><div class="seal">${ic('lock')}</div><h2>${skipped?'Your choice stays private':f?'No invitation right now':'A quiet inbox'}</h2>
+      <p>${esc(n.reason)} ${skipped?'The organizer will never see this decision.':f?'You can change your preferences or try a different neighbor.':'Choose your settings here, then send an invitation as the organizer.'}</p>
+      <div class="row">${skipped?button('reopen','Reconsider','reset'):!f?button('view:org','Plan the fair','flag'):button('prefs','Check preferences','lab','outline')}${button('view:observer','Trace this decision','eye','quiet')}</div>
+    </section>`;
+  }
+  return heading+`<div class="cols guestCols">${main}${privatePanel(n)}</div>`;
+}
+
+function introduction(t,by){
+  const x=t.intro,them=other(by),peer=aliasFor(t,them);
+  if(x.stage==='none')return `<div class="between introLine"><span>${ic('ring')} Keep chatting here or choose to meet.</span>${button('offer','Start an introduction','','outline tiny')}</div>`;
+  if(x.stage==='shared')return `<div class="agreement"><h3>${ic('ring')} Both agreed</h3>
+    <p>${esc(peer)} chose to share</p>${contactRows(x.shared[them])}
+    <details><summary>What you shared</summary>${contactRows(x.shared[by])}</details>
+    ${dataRow('Agreed contact method',channels[x.channel])}<small>Fictional details only. You can keep talking here.</small></div>`;
+  const review=x.stage==='review';
+  return `<div class="agreement"><h3>${review?'Review together':'An introduction is open'}</h3>
+    ${dataRow('You offer',selectedFields(x[by]))}${dataRow(peer+' offers',selectedFields(x[them]))}
+    ${review?contactPlan(x):''}
+    ${review?`<p>${x[by+'OK']?'You approved. Switch sides to review the other choice.':x[them+'OK']?esc(peer)+' approved. You decide whether to finish.':'Both people must approve this exact exchange.'}</p>`:
+      `<p>${x[by]?'Waiting for '+esc(peer)+' to choose. Switch sides to continue.':'Choose which details you would like to offer.'}</p>`}
+    <div class="row">${review&&!x[by+'OK']?button('review','Review &amp; approve','check','primary tiny'):''}
+    ${button('offer',x[by]?'Edit my offer':'Choose details','',x[by]?'outline tiny':'primary tiny')}
+    ${button('cancel','Stay in app','','quiet tiny')}</div>
+    <small>No contact details have been exchanged.</small></div>`;
+}
+function conversation(t,by){
+  const peer=aliasFor(t,other(by)),me=aliasFor(t,by),isGuest=by==='guest';
+  const proof=t.proof?mark('good','Prior project verified · simulated'):'';
+  const canProve=isGuest&&!t.proof&&guest().person.receipts>0;
+  const suggested=t.messages.at(-1).by!==by&&!drafts.has(draftKey());
+  return `<section class="panel conversation" id="thread">
+    <div class="between"><div>${h('chat',singular[t.skill])}<h3>Chat with ${esc(peer)}</h3></div>
+    ${button('swap','Switch sides','swap','outline tiny')}</div>
+    <div class="chatMeta">You’re ${esc(me)} · ${t.intro.stage==='shared'?'Introduction complete':'Using aliases'} ${t.confirmed?' · On the team':''}</div>
+    ${proof}
+    <div class="history" role="log" aria-label="Messages" tabindex="0">${t.messages.map(m=>`<div class="bubble ${m.by===by?'mine':''}"><b>${m.by===by?'You':esc(peer)}</b><div class="prose">${esc(m.text)}</div></div>`).join('')}</div>
+    ${write(drafts.get(draftKey())||'','message',2).replace('<textarea','<textarea aria-label="Message to '+esc(peer)+'"')}
+    <div class="between send"><small>Use fictional details only.</small><div class="row">${suggested?button('suggest','Suggest a reply','spark','quiet tiny'):''}${button('send','Send','send','primary tiny')}</div></div>
+    ${introduction(t,by)}
+    ${canProve?button('proof','Show past participation','moon','quiet tiny'):''}
+    ${!isGuest?button('confirm',t.confirmed?'Remove from team':'Count as a volunteer',t.confirmed?'dash':'check','quiet tiny'):''}
+  </section>`;
+}
+function offerDialog(){
+  const t=thread(),x=t.intro,by=side(),me=by==='guest'?guest().person:host().contact;
+  open('What would you share?',`<p>Choose your own details. ${esc(aliasFor(t,other(by)))} will see only the categories until you both approve.</p>
+    <div class="offers">${Object.entries(fields).map(([k,label])=>`<label class="toggle"><input type="checkbox" class="offer" value="${k}" ${x[by]?.includes(k)?'checked':''}><span>${label}<small>${esc(me[k])}</small></span></label>`).join('')}</div>
+    ${tip('Changing either offer clears both approvals. Changing an offer also resets the contact method to Bon Ivy chat.')}
+    <div class="row">${button('choose','Offer selected details','ring')}${button('close','Back','','quiet')}</div>`,'Playing as '+aliasFor(t,by));
+}
+function reviewDialog(){
+ const t=thread(),x=t.intro,by=side(),them=other(by),me=by==='guest'?guest().person:host().contact;
+ open('Review the introduction',`<p>You would share these details with ${esc(aliasFor(t,them))}.</p>
+  ${x[by].map(k=>dataRow(fields[k],me[k])).join('')}
+  <p>They would share <b>${selectedFields(x[them])}</b>.</p>
+  ${dataRow('Agreed contact method',channels[x.channel])}
+  ${tip(x[them+'OK']?'They already approved. Your approval will reveal both choices now. You cannot take the details back.':'Your approval alone reveals no details. Both sides must agree.')}
+  <div class="row">${button('approve',x[them+'OK']?'Approve &amp; exchange':'Approve my side','check')}${button('cancel','Stay in app','','quiet')}</div>`,'Playing as '+aliasFor(t,by));
+}
+function observer(){
+ const data=sim.observe(),n=data.neighbors.find(v=>v.person.id===observing),p=n.person,t=n.thread,x=t?.intro;
+ const num=s=>data.neighbors.filter(v=>s.includes(v.status)).length;
+ const labels={invited:'Invitations waiting',replied:'Conversations',passed:'Passed or ignored',other:'No invitation'};
+ const stats=[num(['invited']),num(['replied']),num(['passed','ignored']),num(['off','waiting','unavailable','hidden','unneeded'])];
+ const log=data.log.filter(row=>!row.id||row.id===p.id);
+ const privateReason=p.inferred&&!p.suggestions?'Suggested skills are off. This activity is excluded from matching.':p.clue;
+ return `<div class="between titleRow"><div>${h('eye','Observer · All fictional data')}<h2>Behind the scenes</h2></div>${button('checks','Run checks','tests','outline')}</div>
+ <div class="labNote">${ic('moon')}<span>Only this practice view shows the whole village. Matching and Midnight checks use local rules. No real identities are verified.</span></div>
+ <div class="stats">${Object.values(labels).map((label,i)=>`<div><b>${stats[i]}</b>${label}</div>`).join('')}</div>
+ <div class="cols observerCols">
+   <section class="panel directory"><div class="between"><h3>Neighbors</h3><small id="found"></small></div>
+     <input type="search" id="search" aria-label="Search neighbors" placeholder="Name, alias or skill" value="${esc(filters.q)}">
+     <select aria-label="Filter by status" id="filter">${options({'':'All decisions',...statuses},filters.status)}</select>
+     <div id="roster"></div></section>
+   <section class="panel" id="inspection">
+    <div class="between"><div>${h('lock','Private profile')}<h2>${esc(p.name)}</h2></div>${button('be:'+p.id,'Play as '+esc(p.name),'people','outline tiny')}</div>
+    <div class="decision">${mark('soft',statuses[n.status])}<p>${esc(n.reason)}</p></div>
+    <div class="facts">${dataRow('Skill',singular[p.skill])}${dataRow('Source',p.inferred?'Past activity':'Listed skill')}${dataRow('Free Saturday',p.available?p.hours:'Unavailable')}${dataRow('Invitations',p.optIn?'On':'Off')}${dataRow('Activity suggestions',p.suggestions?'On':'Off')}${dataRow('Past projects',p.receipts)}</div>
+    <p class="muted">${esc(privateReason)}</p>
+    <div class="shared"><h3>What Lantern can see</h3>
+      ${!t?'<p>Nothing about this neighbor. Even a private pass leaves the organizer’s inbox unchanged.</p>':`
+        ${dataRow('Alias',t.alias)}${dataRow('Role',singular[t.skill])}${dataRow('Participation proof',t.proof?'At least one project':'Not shared')}
+        <details><summary>Read ${plural(t.messages.length,'message')}</summary>${t.messages.map(m=>`<p class="prose"><b>${esc(aliasFor(t,m.by))}</b> · ${esc(m.text)}</p>`).join('')}</details>
+        ${x.stage==='shared'?contactRows(x.shared.guest):'<p>No contact fields released.</p>'}`}
+    </div>
+    ${t?`<details ${x.stage!=='none'?'open':''}><summary>Mutual introduction · ${x.stage}</summary>
+      ${['host','guest'].map(b=>dataRow(aliasFor(t,b),selectedFields(x[b])+' · '+okText(x[b+'OK']))).join('')}
+      ${dataRow('Contact method',channels[x.channel])}
+      ${x.shared?`<b>What ${esc(t.alias)} received</b>${contactRows(x.shared.host)}`:'<p>Both sides can keep talking privately.</p>'}</details>`:''}
+    <details open><summary>Decision history</summary>${log.map(l=>`<div class="logItem"><b>${esc(l.action)}</b><span>${esc(l.detail)}</span></div>`).join('')||'<p>Nothing has happened yet.</p>'}</details>
+   </section>
+ </div>`;
+}
+function fillRoster(){
+ const q=filters.q.toLowerCase().trim();
+ const list=sim.observe().neighbors.filter(n=>(!filters.status||filters.status===n.status)&&
+  [n.person.name,n.person.alias,singular[n.person.skill],roles[n.person.skill]].some(v=>v.toLowerCase().includes(q)));
+ $('#found').textContent=list.length+' of '+people.length;
+ $('#roster').innerHTML=list.map(({person:p,status})=>button('inspect:'+p.id,`${symbol(p.skill)}<span><b>${esc(p.name)}</b><small>${statuses[status]}</small></span>${ic('arrow')}`,'','thread',`aria-pressed="${p.id===observing}"`)).join('')||'<p>No matching neighbors.</p>';
+}
+function checks(){
+ const results=window.festivalChecks(E,people);
+ open(results.filter(r=>r.ok).length+' of '+results.length+' checks passed',
+ `<p>Each test uses a separate practice village. Your festival stays as it was.</p>${results.map(r=>`<div class="testRow ${r.ok?'':'failed'}">${ic(r.ok?'check':'alert')}${esc(r.title)}</div>`).join('')}`,'Simulation checks');
+}
+
+function risky(text){
+  // An illustrative reminder. Free text can still reveal identifying details.
+  return /\S+@\S+\.\S+|(?:\d[\s().+-]*){7,}|\b(?:my name is|my address is|call me at)\b/i.test(text);
+}
+function focusThread(){
+  if($('#thread')&&window.innerWidth<=800)$('#thread').scrollIntoView({block:'start'});
+}
+function handle(command){
+ const [act,k]=command.split(':');
+ switch(act){
+  case 'close':close();break;
+  case 'dismiss':$('.notice')?.remove();break;
+  case 'guide':showGuide();break;
+  case 'checks':checks();break;
+  case 'reset':open('Start a new festival?',`<p>This clears practice messages, introductions and preferences on this page.</p><div class="row">${button('restart','Start over','reset')}${button('close','Keep playing','','quiet')}</div>`);break;
+  case 'restart':close();reset();break;
+  case 'view':changeView(k);break;
+  case 'edit':edit();break;
+  case 'save':{
+   const title=$('#title').value.trim(),details=$('#details').value.trim();
+   if(!title||!details)return error('Please enter a name and an invitation.');
+   if(risky(title+' '+details))return error('This may contain personal details. Please leave them out of the invitation.');
+   Object.assign(festivalDraft,{title,details});close();paint('',false);break;
+  }
+  case 'minus':case 'plus':step(k,act==='minus'?-1:1);break;
+  case 'publish':{
+    if(!update({type:'publish',...festivalDraft},false))return;
+    // Select a fitting neighbor for the practice switch, never expose this choice to the organizer.
+    guestId=sim.observe().neighbors.find(n=>n.status==='invited')?.person.id||guestId;
+    paint();break;
+  }
+  case 'notice':open(host().festival.title,`<p class="prose">${esc(host().festival.details)}</p>${Object.entries(host().festival.needs).filter(([,v])=>v).map(([r,v])=>dataRow(roles[r],v)).join('')}`,'Saturday · Santa Fe');break;
+  case 'wave':{
+    const r=sim.act({type:'wave'});
+    activeKey=host().threads.at(-1)?.key||activeKey;
+    paint(r.message);break;
+  }
+  case 'prefs':$('#optIn').focus();break;
+  case 'select':activeKey=k;paint();focusThread();break;
+  case 'swap':swap();focusThread();break;
+  case 'pass':case 'ignore':case 'reopen':update({type:act,id:guestId});break;
+  case 'reply':case 'send':{
+    const text=$('#message').value.trim();
+    if(risky(text))return error('That looks like it might include a name, email or phone number. Leave it out of the message and use the introduction option instead.');
+    const old=draftKey();
+    const r=update(act==='reply'?{type:act,id:guestId,text}:{type:act,key:thread().key,by:side(),text},false);
+    if(!r)return;
+    drafts.delete(old);if(r.thread)activeKey=r.thread;
+    paint(r.message);focusThread();break;
+  }
+  case 'suggest':{
+   const t=thread(),box=$('#message');
+   box.value=side()==='host'?questions[t.skill]:'That could work for me. Can we go over the details here first?';
+   drafts.set(draftKey(),box.value);box.focus();break;
+  }
+  case 'confirm':{
+    const t=thread();update({type:'confirm',key:t.key,value:!t.confirmed});focusThread();break;
+  }
+  case 'proof':open('Show previous experience?',`<p>Lantern will see that you’ve completed at least one project. Your project list and the exact number stay in your practice vault.</p>${tip('This is a simulated Midnight proof. It uses made-up records.','moon')}${button('doProof','Share practice proof','host')}`,'Optional · No identity required');break;
+  case 'doProof':update({type:'proof',key:thread().key,by:'guest'});break;
+  case 'offer':offerDialog();break;
+  case 'choose':{
+   const selected=Array.from(dialog.querySelectorAll('input.offer:checked'),el=>el.value);
+   if(update({type:'offer',key:thread().key,by:side(),fields:selected}))focusThread();
+   break;
+  }
+  case 'review':reviewDialog();break;
+  case 'approve':case 'cancel':if(update({type:act,key:thread().key,by:side()}))focusThread();break;
+  case 'be':guestId=k;view='guest';paint();break;
+  case 'inspect':{
+   const old=$('#roster').scrollTop;
+   observing=k;paint('',false);$('#roster').scrollTop=old;
+   if(window.innerWidth<=800)$('#inspection').scrollIntoView({block:'start'});
+   break;
+  }
+ }
+}
+document.addEventListener('click',e=>{
+ const item=e.target.closest('[data-do]');if(item)handle(item.dataset.do);
+});
+stage.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='message')drafts.set(draftKey(),el.value);
+ if(el.id==='search'){filters.q=el.value;fillRoster();}
+});
+stage.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.id==='method'){
+  const result=sim.act({type:'channel',key:thread().key,by:side(),channel:el.value});
+  if(!result.ok)return error(result.message);
+  paint(result.message,false);$('#method').focus({preventScroll:true});$('#method').scrollIntoView({block:'nearest'});
+ }
+ if(el.id==='filter'){filters.status=el.value;fillRoster();}
+ if(el.id==='person'){guestId=el.value;paint();}
+ if(['optIn','available','suggestions'].includes(el.id)){
+  const r=sim.act({type:'preference',id:guestId,optIn:$('#optIn').checked,available:$('#available').checked,suggestions:$('#suggestions').checked});
+  paint(r.message,false);
+  if(window.innerWidth<=800)$('#stage').scrollIntoView({block:'start'});
+ }
+});
+mount();reset();
+})();
+
+</script>
+</body>
+</html>

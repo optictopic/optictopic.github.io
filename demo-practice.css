@@ -1,0 +1,14 @@
+/* The shared typefaces are distributed with dm-sans-OFL.txt and fraunces-OFL.txt at the site root. */
+@font-face{font-family:DM;font-style:normal;font-weight:400;font-display:swap;src:url(DMSans_400Regular.ttf) format("truetype")}
+@font-face{font-family:DM;font-style:normal;font-weight:700;font-display:swap;src:url(DMSans_700Bold.ttf) format("truetype")}
+@font-face{font-family:Fraunces;font-style:normal;font-weight:700;font-display:swap;src:url(Fraunces_700Bold.ttf) format("truetype")}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:400;font-display:swap;src:url(Fraunces_400Regular_Italic.ttf) format("truetype")}
+.site-return{color:#583d25;background:#f1e4cd;border-bottom:1px solid #cdb795;font:700 14px/1.3 DM,Arial,sans-serif}
+.site-return>div{display:flex;align-items:center;justify-content:space-between;gap:6px;width:min(1150px,92%);margin:auto;min-height:43px;padding:3px 0}
+.site-return a{color:#743816;text-underline-offset:3px;text-decoration-thickness:1px;display:inline-flex;align-items:center;gap:7px;min-height:38px;flex-shrink:0}
+.site-return a:focus-visible{outline:3px solid #743816;outline-offset:2px}
+.site-return span{text-align:right}
+@media(max-width:540px){.site-return{font-size:13px}.site-return span{font-size:12px;max-width:130px}}
+@media(max-width:330px){.site-return{font-size:12px}.site-return span{font-size:11px}}
+@media print{.site-return{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

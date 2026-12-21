@@ -1,0 +1,453 @@
+---
+layout: null
+permalink: /demos/village/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<title>Bon Ivy · The Village Square</title>
+<meta name="theme-color" content="#fcf7eb">
+<link rel="stylesheet" href="../../demo-practice.css">
+<style>
+:root{--ink:#33291e;--ink2:#625441;--paper:#fcf7eb;--sheet:#fffdf5;--pine:#225346;--leaf:#366353;--clay:#9c4628;--rule:#cdbea3;--gold:#975f15;--serif:Fraunces,Georgia,serif;--sans:DM,Arial,sans-serif;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.45}
+*{box-sizing:border-box}body,p,h1,h2,h3,figure{margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 15% 20%,#fffaf0 0%,transparent 68%)}button,a,input,select,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;line-height:1.25;transition:background .13s,color .13s,border-color .13s;min-height:42px}
+button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b46621;outline-offset:3px}button svg,.ico{display:block;width:21px;height:21px;flex:none}
+h1,h2,h3,.brand{font-family:var(--serif);font-weight:700;line-height:1.09;letter-spacing:-.038em;text-wrap:balance}h2{font-size:clamp(1.8rem,3vw,2.45rem)}h3{font-size:1.47rem}p{overflow-wrap:anywhere}
+.page{width:min(1180px,91%);margin:auto}header{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:85px;border-bottom:3px double #8d806a}
+.brand{font-size:2.27rem;color:var(--pine);gap:8px;white-space:nowrap;letter-spacing:-.06em}
+.brand svg{width:38px;height:44px}nav,.row,.actions,.between,.strap,.writer{display:flex;align-items:center}nav{gap:25px}
+nav button{font-size:1rem;white-space:nowrap;color:var(--ink2);position:relative;gap:7px}
+nav button[aria-current]{color:var(--pine)}nav button[aria-current]:after{content:'';height:2px;background:var(--pine);position:absolute;bottom:0;left:0;right:0}
+.btn{padding:12px 20px;min-height:49px;border-radius:9px;border:1.4px solid var(--pine);background:var(--pine);color:white;text-decoration:none;text-align:center}
+.btn:not(:disabled):hover{background:#143e33}
+.light{background:transparent;color:var(--pine)}.light:not(:disabled):hover{background:#e6ecd9}
+.mini{padding:9px 13px;min-height:42px;font-size:.95rem}
+.text{color:var(--pine);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.icon{width:42px;height:42px;border-radius:50%;flex:none}.icon:hover{background:#efead9}
+.between{justify-content:space-between;gap:12px}.actions{gap:11px;flex-wrap:wrap}.row{gap:10px}.row.wrap{flex-wrap:wrap}
+.strap{font-weight:700;color:var(--clay);text-transform:uppercase;font-size:.79rem;letter-spacing:.135em;gap:8px}
+.strap .ico{width:18px;height:18px}.hero{display:grid;grid-template-columns:49% 51%;align-items:center;position:relative;isolation:isolate}
+.hero .words{padding:38px 0 41px}.hero .art{width:104%;height:100%;position:absolute;left:-4%;inset-block:0;object-fit:cover;object-position:50% 56%;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,black 13%,black 90%,transparent),linear-gradient(0deg,transparent,black 8%,black 93%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,black 13%,black 90%,transparent),linear-gradient(0deg,transparent,black 8%,black 93%,transparent);-webkit-mask-composite:source-in}
+.preview{position:relative;height:100%;z-index:-1;mix-blend-mode:multiply}
+h1{font-size:clamp(3rem,5.1vw,4.65rem);line-height:1.015;letter-spacing:-.055em}
+h1 em{color:var(--pine);font-weight:400}
+.hero h1{margin:15px 0 17px}
+.hero p{font-size:1.16rem;max-width:475px;line-height:1.5;color:#534531}
+.hero .actions{margin-top:22px}.hero .btn{min-height:51px;padding-inline:23px}
+.board{padding:26px 0 42px;border-top:1px solid #b4a583}
+.board .between{margin-bottom:16px}
+.search{display:flex;align-items:center;gap:9px;border:1px solid var(--rule);border-radius:30px;padding:0 14px;background:#fffcf4;width:252px;color:var(--ink2)}
+.search input{width:100%;border:none;background:none;min-width:0;padding:11px 0;outline:none;font-size:1rem}.search:focus-within{outline:2px solid var(--pine)}input::placeholder,textarea::placeholder{color:#766850}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 21px}.chip{border:1px solid var(--rule);border-radius:22px;padding:8px 16px;background:transparent;color:#504635;font-size:.95rem;min-height:41px}
+.chip:hover{background:#f2ebda}.chip[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
+.chip svg{width:18px;height:18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.card{display:flex;flex-direction:column;position:relative;background:var(--sheet);border:1px solid #cec1a8;border-radius:13px;padding:19px 21px 16px;box-shadow:0 2px 0 #7050340c;min-width:0;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.card:hover{box-shadow:0 4px 14px #70503414;border-color:var(--tone)}
+.card:focus-within{border-color:var(--pine)}
+.card .between{margin:0}.card h3{margin:12px 0 8px}.card h3 button{font:inherit;letter-spacing:inherit;text-align:left;justify-content:flex-start;line-height:1.13;min-height:0;max-width:100%;overflow-wrap:anywhere}
+.card:hover h3 button{color:var(--tone)}.card h3 button:after{position:absolute;inset:0;content:'';border-radius:13px}
+.card p{margin-bottom:18px;color:#554b3b;line-height:1.5}
+.pin{position:relative;z-index:1;margin:-7px -10px -7px 0;color:#756b55}.pin[aria-pressed=true]{color:var(--pine)}.pin[aria-pressed=true] svg{fill:#c2d7c2}
+.cat{display:flex;gap:7px;align-items:center;color:var(--tone);font-size:.93rem;font-weight:700}.cat svg{height:22px;width:22px}
+.card .meta{margin-top:auto;border-top:1px solid #e6dec9;padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.writer{gap:9px;font-size:.95rem}.writer span{display:block}.avatar{display:grid;place-items:center;height:35px;width:35px;flex-shrink:0;border-radius:50%;background:var(--tint);color:var(--tone);font-family:var(--serif);font-size:1.12rem;font-weight:700}
+.writer small,.small{display:block;font-size:.89rem;color:var(--ink2);line-height:1.4}
+.terms{color:var(--tone);font-size:.9rem;font-weight:700;max-width:40%;text-align:right;overflow-wrap:anywhere}
+.help{--tone:#904827;--tint:#f4dfcc}.goods{--tone:#285b46;--tint:#dce9d9}.learn{--tone:#435779;--tint:#e2e6f0}.kind{--tone:#904157;--tint:#f4dbe0}
+.foot{border-top:3px double #9d9074;padding:18px 0 32px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--ink2);flex-wrap:wrap}.foot button{font-size:.92rem}
+.blank{grid-column:1/-1;padding:32px;border:1px dashed var(--rule);border-radius:12px;text-align:center}.blank p{margin:10px auto;max-width:560px}
+.titleline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:33px 0 12px}.titleline h1{font-size:clamp(2.5rem,4vw,3.6rem)}
+.notebox{background:#f4eddc;border-radius:10px;padding:12px 18px;margin:16px 0;color:var(--ink2);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.noteRow{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.noteRow>div:first-child{flex:1;min-width:min(100%,250px);overflow-wrap:anywhere}.noteRow h3{font-size:1.28rem;margin:5px 0 7px;text-wrap:wrap}.noteRow p{white-space:pre-line;margin:6px 0}
+.book{min-height:68vh;padding-bottom:40px}.book h2{font-size:1.75rem;margin:28px 0 14px}
+dialog{color:inherit;background:var(--sheet);border:1px solid #b09e7e;border-radius:17px;padding:0;width:min(538px,94%);max-height:92vh;max-height:92dvh;box-shadow:0 12px 65px #271c163d;overscroll-behavior:contain}
+dialog::backdrop{background:#251d14a3}body:has(dialog[open]){overflow:hidden}.top{position:sticky;top:0;z-index:2;background:var(--sheet);padding:11px 15px 9px 25px;border-bottom:1px solid #e1d7c3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.inside{padding:21px 25px 25px}.inside h2{font-size:1.93rem;margin:0 0 13px;overflow-wrap:anywhere}.inside p{margin:10px 0}.inside .writer{margin-bottom:14px}.inside .actions{margin-top:20px}
+.label{font-weight:700;margin:16px 0 6px;display:block}input.field,select,textarea{width:100%;padding:11px 12px;border:1px solid #aa9e85;border-radius:8px;font-size:1rem;background:#fffefb;display:block}textarea{resize:vertical;min-height:94px}
+select{appearance:none;padding-right:35px;background-image:linear-gradient(45deg,transparent 50%,#645641 50%),linear-gradient(135deg,#645641 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.box{padding:13px 16px;background:#f4eedf;border-radius:8px;margin:15px 0;color:#463b2a;overflow-wrap:anywhere}.box p:first-child{margin-top:0}.box p:last-child{margin-bottom:0}
+.tint{background:#e8efdf;color:#274b3b}.box h3{line-height:1.18;margin:8px 0}
+.wide{width:100%}.sep{height:1px;background:var(--rule);margin:19px 0}.qr{width:min(285px,100%);margin:8px auto;background:white;line-height:0}.qr svg{width:100%;height:auto;display:block}
+.payload{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:1rem}
+.status{font-size:.94rem;color:var(--clay);font-weight:700}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:8px;background:#233e32;color:white;z-index:20;text-align:center;box-shadow:0 3px 13px #0003;width:max-content;max-width:94%}
+[hidden]{display:none!important}.helptext{line-height:1.55}.helptext h3{margin-top:21px;font-size:1.24rem}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:clamp(2.6rem,5.9vw,3.6rem)}.hero .btn{padding-inline:14px}.hero p{font-size:1.07rem}.hero{grid-template-columns:52% 48%}.preview .art{object-fit:contain}.hero .words{padding-block:28px}nav{gap:16px}}
+@media(max-width:740px){header{min-height:65px;gap:5px}.brand{font-size:1.78rem;gap:2px}.brand svg{width:28px;height:36px}nav button{gap:4px;font-size:.9rem}nav{gap:10px}nav .mini{padding:7px 9px;min-height:39px}nav button:first-child svg{display:none}.hero{grid-template-columns:1fr}.preview{height:auto;position:static;display:contents}.hero .art{position:absolute;top:0;left:49%;width:55%;height:clamp(132px,37vw,220px);object-fit:contain}.hero .strap{font-size:.7rem;letter-spacing:.085em;gap:5px}.hero .strap svg{display:none}
+.hero h1{font-size:clamp(2rem,6.6vw,3.1rem);width:54%;margin:10px 0 0}.hero .words{padding:22px 0 21px}.hero p{margin:16px 0 0;font-size:1.02rem;max-width:100%}.hero .actions{margin-top:16px;flex-wrap:nowrap;gap:9px}.hero .btn{font-size:1rem;flex:1;padding:10px 7px;min-height:48px;gap:6px}
+.board{padding-top:20px}.board .between{flex-wrap:wrap;margin-bottom:12px}.board .card .between{margin:0}.chips{gap:6px;margin-bottom:15px}.chip{padding:7px 12px;font-size:.9rem;min-height:37px;gap:5px}.chip svg{width:16px;height:16px}.foot{gap:5px}.foot .small{width:100%}
+}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px 18px}.card h3{margin-top:10px}.board .search{width:100%;background:var(--sheet);border-radius:8px}.inside{padding:17px}.top{padding:7px 9px 7px 17px}nav button .navword{display:none}nav button:first-child svg{display:block}nav button:first-child,nav button:nth-child(2){width:37px}.titleline{flex-wrap:wrap}.noteRow{gap:8px}nav{gap:5px}.hero h1{font-size:clamp(1.9rem,7vw,2.5rem)}.preview .art{height:clamp(128px,38vw,186px)}.btn{padding:11px 14px}.hero .strap{font-size:.67rem}.hero h1 br{display:none}.hero h1 em{display:block}.hero .words{padding-top:18px}.hero .btn{font-size:.95rem}.board h2{font-size:1.74rem}.hero h1{width:50%}}
+@media(max-width:370px){.hero .btn svg{display:none}nav .mini{font-size:.8rem}.brand{font-size:1.52rem}.hero h1{font-size:1.74rem}.hero .strap{font-size:.61rem}.chip{padding-inline:9px}.hero .words p{font-size:.96rem}nav .mini svg{width:17px}}
+@media(max-width:740px){.hero .city{display:none}.hero .strap{font-size:.76rem}.preview .art{height:clamp(124px,35vw,162px);top:5px}.hero h1{width:51%;min-height:calc(clamp(124px,35vw,162px) - 39px)}.hero h1 br{display:none}.hero h1 em{display:block}.hero .words{padding-bottom:24px}.hero p{margin-top:19px}}
+@media(max-width:374px){.hero .strap{font-size:.68rem}.page{width:92%}nav button:first-child,nav button:nth-child(2){width:31px}nav{gap:3px}.brand{font-size:1.43rem}.brand svg{width:24px}.chip{font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.printAd{text-align:center;border:4px double #734f2f;padding:13px;background:#f9eed6;color:#74381e;line-height:1.2;margin:10px auto;overflow:hidden}
+.printAd strong{display:block;font:700 2rem/1 var(--serif);margin:9px 0 0;letter-spacing:-.05em}
+.printAd em{display:block;font:italic 1.1rem var(--serif);margin:0 0 12px}.printAd span{font-size:.9rem;font-weight:bold}
+.printAd img,.posterPic{width:100%;height:auto;max-height:60vh;display:block;object-fit:contain;margin:8px auto}.printAd img{mix-blend-mode:multiply}
+.eventThumb{pointer-events:none}.eventThumb .printAd{padding:4px}.eventThumb .printAd img{max-height:148px}.eventThumb .printAd strong{font-size:1.6rem}.eventThumb .printAd span,.eventThumb .printAd em{display:none}.eventThumb .posterPic{max-height:240px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0;cursor:pointer}.consent input{width:22px;height:22px;flex-shrink:0;accent-color:var(--pine)}
+#posterForm input{max-width:100%;min-width:0}#posterForm .printAd{max-width:260px}#posterForm .printAd strong{font-size:1.55rem}
+.venue{background:#f0ebd8;border:1px solid var(--rule);border-radius:12px;padding:20px;margin:15px 0 20px}.wrapBoard{flex-wrap:wrap;margin-top:9px}.venue p{margin:13px 0}.venue p:last-child{margin-bottom:0}.venue h2{font-size:1.8rem}.venue .chip{background:var(--sheet)}.venue .chip[aria-pressed=true]{background:var(--pine)}.inside h2{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="site-return"><div><a href="../../village-square/"><span aria-hidden="true">←</span> Village Square</a><span>Practice only · Use made-up details</span></div></div>
+<div class="page"><header id="head"></header><main id="main"></main><footer class="foot"><span class="small">Bon Ivy · Practice only. The neighbors on this board are fictional.</span><div class="row"><button class="text" data-a="about">How this works</button><button class="text" data-a="clear">Reset</button></div></footer></div>
+<dialog id="modal" aria-labelledby="heading"></dialog><div id="toast" hidden role="status" class="toast"></div>
+<script src="../../demo-qr.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), main=$('#main'),modal=$('#modal');
+const esc=s=>String(s??'').replace(/[&<>"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
+const marks={
+ home:'M3 10l9-7 9 7v10H3z M9 20v-7h6v7',
+ book:'M4 4a2 2 0 0 1 2-2h13v19H6a2 2 0 0 1-2-2z M4 19c0-2 1-3 3-3h12M9 2v14M12 6h4M12 9h3',
+ qr:'M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4M14 20h2M21 14v.2M6.4 6.5h.2M17.4 6.5h.2M6.4 17.5h.2',
+ write:'M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6M17 3l4 4M8 16l4-1L22 5l-3-3L9 12z',
+ spark:'M10.5 3c1.2 6.9 2.3 8 9 9.5-6.7 1.2-8 2.6-9 9-1.1-6.6-2.4-7.9-9-9 6.8-1.5 7.8-2.6 9-9.5ZM19 2v5m-2.5-2.5h5M19 18v4m-2-2h4',
+ search:'M17.5 10.5a7 7 0 1 0-14 0 7 7 0 1 0 14 0ZM16 16l5 5',
+ heart:'M12 21 3.5 12C-2 5 6-1 12 6c6-7 14-1 8.5 6Z',
+ pin:'M5 3q0-1 1-1h12q1 0 1 1v18l-7-5-7 5Z',
+ help:'M2 15h4l3-2h5c2 0 2 3 0 3h-3M2 19h3l6 2 10-5c2-1.5.1-4-2-3l-4 2M12 10 8 6c-2-3 1.5-5 4-2.5C14.5 1 18 3 16 6Z',
+ goods:'M2 8h20L19 3H5ZM3 8v2a3 3 0 0 0 6 0V8v2a3 3 0 0 0 6 0V8v2a3 3 0 0 0 6 0V8M4 13v8h16v-8M9 21v-5h6v5',
+ learn:'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8q2-.4 4 .8M15 9q2-1 4-1M5 12q2-.4 4 .7',
+ kind:'M12 20 4 13C-2 7 6 1 12 7c6-6 14 0 8 6ZM12 1v2M2 2l2 2M20 4l2-2',
+ sun:'M3 17h18M5 20h14M7 14a5 5 0 0 1 10 0M12 2v3M3.5 5.5l2 2M18.5 7.5l2-2M1 13h2M21 13h2',
+ close:'M5 5l14 14M19 5 5 19',check:'M4 12l5 5L20 6'
+};
+const ic=k=>k?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+marks[k]+'"/></svg>':'';
+const logo='<svg viewBox="0 0 42 46" aria-hidden="true" fill="currentColor"><path d="M6 44Q22 34 22 9M17 32 9 19M20 25Q24 21 35 17M19 30l12-1" stroke="currentColor" stroke-width="2" fill="none"/><path d="M22 15Q9 6 25 0q7 11-3 15M16 28Q1 28 3 12q15 2 13 16M22 23Q23 9 40 10 38 24 22 23M20 30Q28 22 38 34q-10 7-18-4M11 39Q1 39 0 29q10-1 11 10"/></svg>';
+const btn=(a,l,i='',cls='btn',attr='')=>'<button type="button" class="'+cls+'" data-a="'+esc(a)+'" '+attr+'>'+ic(i)+l+'</button>';
+const cats={all:'All notes',flyer:'Café boards',help:'Help',goods:'Buy & trade',learn:'Learn & teach',kind:'Neighbor news'};
+const posts=[
+ ['ivy','help','Ivy','','Needs a hand','Could you feed my cat?','Just one visit on Saturday. Churro will tell you he hasn’t eaten in a week. He’s lying.','15 min',15,'pets','Offer to help','I can help on Saturday. Let’s talk about what Churro needs.','I’d love that. Churro has already asked for a second opinion on portion sizes.'],
+ ['mateo','learn','Mateo','Ivy','Can teach','Fix a wobbly chair','Bring a chair to the repair table. I’ll show you how to fix a loose joint and let you do the work.','Free · 1 hour',60,'skills','Ask Ivy for an introduction','I’d love to learn how to fix my own chair. Would you introduce us?','I asked Mateo and he’s happy to meet at the repair table. He’ll bring the clamps.'],
+ ['bones','goods','Bones','','For trade','Tomatoes for a tune','I’ve got three extra tomato plants. Trade you one for a short harmonica lesson. The dog has earplugs.','Trade',30,'garden','Propose a trade','I can teach you a tune in exchange for one plant.','Deal. The dog wants to know if you take requests.'],
+ ['rosa','kind','Rosa','Bones','Sharing news','My first open mic','I’m playing my first open mic on Friday. So far my only audience has been the dog. He’s heard the song 47 times.','Friday',0,'news','Reply through Bones','If Rosa is open to a note, please tell her I’m rooting for her on Friday!','Thank you! I’ll save you a seat. The dog has other plans.'],
+ ['luis','goods','Luis','Ivy','For sale','A sturdy garden stool','A little paint on the seat, plenty of life left. Pick it up at the garden club’s swap table.','$15',15,'garden','Ask about the stool','Is the stool still available for $15? Could I look at it at the swap table?','Yes. I’ll bring it to the table so you can try it first.'],
+ ['nell','help','Nell','','Paid help wanted','A second pair of hands','Could you help sort donated books for an hour at the community hall? I can pay $20 for your time.','$20 · 1 hour',60,'time','Offer an hour','I could give you an hour. Would you like help sorting or packing?','Sorting, please! I’m still trying to decide where the mystery cookbooks go.'],
+ ['tomas','goods','Tomás','','Free loan','Borrow my drill','You can borrow my cordless drill and return it at the next tool swap. I have two batteries.','Loan',15,'tools','Ask to borrow','Could I borrow the drill and return it at the next swap?','That works. I’ll bring the charger too.'],
+ ['bea','learn','Bea','Nell','Wants to learn','Show me how to mend','I have a worn-out cuff and a sewing kit. Could we fix it together at the community craft table?','30 min',30,'skills','Offer to teach','I can show you a simple stitch and we can practice together.','Thank you! I’ll bring my sewing kit. I’d like to teach my sister next.'],
+ ['june','kind','June','','Giving thanks','Every book found a home','To everyone who sorted, packed and delivered books, thank you. One little boy left with a stack taller than he was.','Book drive',0,'news','Reply to June','I loved hearing about that little reader. Thanks for bringing everyone together, June.','I wish you could have seen him trying to peek over the top!']
+].map(([id,cat,name,via,label,title,body,terms,mins,topic,cta,line,echo])=>({id,cat,name,via,label,title,body,terms,mins,topic,cta,line,echo}));
+const post=id=>posts.find(p=>p.id===id);
+const modes=['Ask for help','Offer a hand','Sell something','Ask to buy or borrow','Trade','Lend or give','Teach a skill','Ask to learn','Share an update','Thank you','Reply'];
+// Keep notes and QR cards from the first preview readable.
+const readableModes = new Set([...modes,'Encouragement']);
+const draftDefaults=['Could someone help me with…','I have a little time to help with…','I’m selling… Include a price and condition.','I’m looking for…','I can trade… for…','I can lend or give…','I could show someone how to…','Can someone teach me to…','Something I’d like to share with my neighbors…','Here’s what your help meant to me…','Type your reply…'];
+const initial=()=>({pins:[],demo:{},notes:[]});
+let S=initial(),view='square',filter='all',q='',draft={},pending={},suggest=[],suggestIndex=0,prefs=['any','30','near'],toastTimer;
+const bytes=t=>new TextEncoder().encode(t).length;
+const clean=s=>String(s).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim();
+function payload(o){return 'Bon Ivy · Neighbor note\n'+o.mode+'\n'+o.body+(o.name?'\nFrom: '+o.name:'')}
+function parse(t){
+ t=t.replace(/\r\n?/g,'\n').trim();
+ if(bytes(t)>512)return;
+ const lines=t.split('\n');
+ if(lines[0]!=='Bon Ivy · Neighbor note'||!readableModes.has(lines[1])||lines.length<3||lines.length>4||!clean(lines[2])||lines[2].length>250||(lines[3]&&(!lines[3].startsWith('From: ')||lines[3].length>36)))return;
+ let o={mode:lines[1],body:clean(lines[2]),name:clean((lines[3]||'').slice(6))};
+ return payload(o)===t?o:undefined;
+}
+function notify(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3500)}
+function close(){draftPost=false;modal.close();modal.innerHTML=''}
+function pop(label,h,body){delete modal.dataset.event;modal.innerHTML='<div class="top"><span class="strap">'+esc(label)+'</span>'+btn('close','','close','icon','aria-label="Close"')+'</div><div class="inside"><h2 id="heading" tabindex="-1">'+esc(h)+'</h2>'+body+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0;$('#heading').focus({preventScroll:true})}
+function header(){
+ $('#head').innerHTML=btn('square',logo+'Bon Ivy','','brand','aria-label="Bon Ivy home"')+'<nav aria-label="Main">'+btn('square','<span class="navword">The square</span>','home','','aria-label="The square" '+(view==='square'?'aria-current="page"':''))+btn('book','<span class="navword">My notebook</span>','book','','aria-label="My notebook" '+(view==='book'?'aria-current="page"':''))+btn('read','Try a note','qr','btn mini light')+'</nav>'
+}
+function pin(p){const on=S.pins.includes(p.id);return btn('pin:'+p.id,'','pin','icon pin','aria-pressed="'+on+'" aria-label="'+(on?'Unsave':'Save')+' note from '+esc(p.name)+'"')}
+function writer(p){return '<div class="writer"><div class="avatar" aria-hidden="true">'+p.name[0]+'</div><div><strong>'+p.name+'</strong><small>'+(p.via?'Through '+p.via:'In your circle')+'</small></div></div>'}
+function card(p){return '<article class="card '+p.cat+'"><div class="between"><div class="cat">'+ic(p.cat)+p.label+'</div>'+pin(p)+'</div><h3>'+btn('post:'+p.id,p.title,'','headline')+'</h3><p>'+p.body+'</p><div class="meta">'+writer(p)+'<span class="terms">'+(S.demo[p.id]?(S.demo[p.id].done?'Completed':'Replied'):p.terms)+'</span></div></article>'}
+function blank(msg){return '<div class="blank"><h3>'+msg+'</h3>'+btn('all','Show all notes','','text')+'</div>'}
+function fillGrid(){
+ const results=posts.filter(p=>(filter==='all'||p.cat===filter)&&[p.name,p.label,p.body,p.title,p.terms,cats[p.cat]].join(' ').toLowerCase().includes(q.toLowerCase().trim()));
+ const tiles=results.map(card);
+ $('#venues').innerHTML=filter==='flyer'?venuePanel():'';
+ if((filter==='all'||(filter==='flyer'&&shop===0))&&[eventNote.title,eventNote.place,eventNote.details,'flyers'].join(' ').toLowerCase().includes(q.trim().toLowerCase()))tiles.splice(filter==='all'?1:0,0,eventCard());
+ if(filter==='flyer')localAds.forEach((a,i)=>{if(a.shops.includes(shop)&&[a.title,a.details,a.place,a.source].join(' ').toLowerCase().includes(q.trim().toLowerCase()))tiles.push(boardAd(a,i))});
+ $('#results').innerHTML=tiles.join('')||blank('No notes match yet.');
+ document.querySelectorAll('[data-a^="cat:"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a==='cat:'+filter)))
+}
+function render(){
+ header();
+ if(view==='book')return book();
+ main.innerHTML='<section class="hero"><div class="words"><div class="strap">'+ic('sun')+'<span class="city">Santa Fe &nbsp;·&nbsp;</span> Practice village</div><h1>What brings<br> you <em>here today?</em></h1><p>Ask a neighbor for a hand, trade something you have, or pass along a skill.</p><div class="actions">'+btn('compose','Write a note','write')+btn('match','Find a match','spark','btn light')+'</div></div><div class="preview"><img class="art" alt="Bones gives Ivy a tomato plant at the village fair. Their tiny dog supervises." src="../../neighbors.webp"></div></section>'+
+ '<section class="board"><div class="between"><h2>Around the square</h2><label class="search">'+ic('search')+'<input type="search" id="search" aria-label="Search notes" placeholder="Search notes" value="'+esc(q)+'"></label></div><div class="chips" role="group" aria-label="Filter by topic">'+Object.entries(cats).map(([c,t])=>btn('cat:'+c,t,c==='all'?'':c==='flyer'?'sun':c,'chip')).join('')+'</div><div id="venues"></div><div id="results" class="grid" aria-live="polite"></div></section>';
+ $('#search').oninput=e=>{q=e.target.value;fillGrid()};fillGrid()
+}
+function go(where){if(modal.open)close();view=where;render();window.scrollTo(0,0)}
+function book(){
+ let notes=S.notes.map((n,i)=>'<div class="noteRow"><div><div class="strap">'+(n.incoming?'Received':'You wrote')+(n.name?' · '+esc(n.name):'')+'</div><h3>'+esc(n.mode)+'</h3><p>'+esc(n.body)+'</p></div><div class="actions">'+btn('note:'+i,n.incoming?'Read & reply':'Show QR',n.incoming?'book':'qr','btn mini light')+btn('remove:'+i,'Remove','','text')+'</div></div>').join('');
+ let demos=posts.filter(p=>S.demo[p.id]).map(p=>'<div class="noteRow"><div><h3>'+p.name+' · '+p.title+'</h3><p class="small">'+(S.demo[p.id].thanks?'Thanked':S.demo[p.id].done?'Completed':'Replied')+' · Fictional exchange</p></div>'+btn('post:'+p.id,'Open','','btn light mini')+'</div>').join('');
+ main.innerHTML='<section class="book"><div class="titleline"><h1>My notebook</h1>'+btn('compose','Write a note','write','btn mini')+'</div><div class="notebox"><div><b>Practice notes</b><div class="small">Reloading or closing the tab clears this notebook.</div></div></div><h2>My QR notes</h2>'+(notes||'<p>Notes you write or choose to keep from a QR code will appear here.</p>')+'<h2>Practice conversations</h2>'+(demos||'<p>Reply to a fictional neighbor to try a conversation.</p>')+'<h2>Saved from the square</h2><div class="grid">'+(S.pins.length?S.pins.map(k=>card(post(k))).join(''):blank('Save a note with the bookmark.'))+'</div></section>'
+}
+function opts(pairs,v){return pairs.map(([k,t])=>'<option value="'+esc(k)+'" '+(String(k)===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('')}
+function select(id,label,pairs,v){return '<label class="label" for="'+id+'">'+label+'</label><select id="'+id+'">'+opts(pairs,v)+'</select>'}
+const summary=p=>'<div class="box '+p.cat+'"><div class="cat">'+ic(p.cat)+p.label+' · '+p.terms+'</div><p>'+p.body+'</p></div>';
+function detail(id){
+ const p=post(id),d=S.demo[id];
+ if(d)return conversation(p);
+ pop('Practice · fictional neighbor',p.title,'<div class="between '+p.cat+'">'+writer(p)+pin(p)+'</div>'+summary(p)+(p.id==='rosa'?'<p>You can ask Bones to pass along a note if Rosa is open to it.</p>':p.via?'<p><b>'+p.via+' knows '+p.name+'.</b> You can ask '+p.via+' to check if you both want to meet before exchanging details.</p>':'')+'<p class="small">This is a rehearsal. Your reply stays here. No one will be contacted.</p><div class="actions">'+btn('reply:'+id,p.cta,'write')+btn('close',p.cat==='kind'?'Back to the square':'Maybe later','','text')+'</div>')
+}
+function reply(id){
+ const p=post(id);
+ pop('Rehearse a conversation',p.id==='rosa'?'Write to Bones':p.via?'Ask '+p.via+' to introduce you':'Reply to '+p.name,'<form id="respond">'+
+ '<p>'+(p.id==='rosa'?'Bones can check with Rosa before passing along your words.':p.via?'Practice asking a mutual friend first. '+p.name+' gets a choice too.':'Here’s a starting point. Make it sound like you.')+'</p><label class="label" for="line">Your words</label><textarea id="line" maxlength="240" required>'+esc(p.line)+'</textarea><p class="small">Only the simulation will see this. No real details needed.</p><div class="actions"><button class="btn">Try this reply</button>'+btn('post:'+id,'Back','','text')+'</div></form>');
+ $('#respond').onsubmit=e=>{e.preventDefault();const line=clean($('#line').value);if(!line){$('#line').focus();return}S.demo[id]={line};render();conversation(p)}
+}
+function conversation(p){
+ let d=S.demo[p.id],who=p.id==='mateo'?'Ivy':p.name;
+ pop('Practice · fictional replies',d.thanks?'Pass it on':d.done?'How did it go?':p.title,
+ '<div class="box tint"><b>You'+(p.via?' to '+p.via:'')+'</b><p>'+esc(d.line)+'</p></div>'+
+ (p.id==='rosa'?'<p class="small">In this example, Rosa says yes and Bones passes your note along.</p>':p.via&&p.id!=='mateo'?'<p class="small">'+p.via+' asks first. In this example, '+p.name+' agrees to talk.</p>':'')+
+ '<div class="box"><b>'+who+'</b><p>'+esc(p.echo)+'</p></div>'+
+ (p.cat==='kind'&&!d.done?'<div class="actions">'+btn('close','Back to the square')+btn('undo:'+p.id,'Withdraw reply','','text')+'</div>':!d.done?'<p class="small">Imagine you followed through. Only mark this practice exchange done once you’re ready.</p><div class="actions">'+btn('done:'+p.id,'Mark practice done','check')+btn('undo:'+p.id,'Withdraw reply','','text')+'</div>':
+ d.thanks?'<p><b>Your thanks to '+p.name+'</b></p><p>'+esc(d.thanks)+'</p><div class="sep"></div><h3>Who else could benefit?</h3><p>Write your own note for someone else. You’ll decide if you want to share it.</p><div class="actions">'+btn('pass:'+p.id,p.cat==='learn'?'Offer a lesson':'Pass it on','write')+btn('book','My notebook','','text')+'</div>':
+ '<form id="thanks"><label class="label" for="gratitude">What would you like to thank '+p.name+' for?</label><textarea maxlength="240" id="gratitude" required>'+esc(p.id==='mateo'?'Thank you for letting me try. Now I can fix the next chair myself.':'Thank you, '+p.name+'. I’m glad we connected.')+'</textarea><div class="actions"><button class="btn">'+ic('heart')+'Save a practice thank-you</button>'+btn('book','Later','','text')+'</div></form>'));
+ if($('#thanks'))$('#thanks').onsubmit=e=>{e.preventDefault();const s=clean($('#gratitude').value);if(s){d.thanks=s;render();conversation(p)}}
+}
+const topics=[['any','Surprise me'],['pets','Pets'],['skills','Teaching or learning a skill'],['garden','Gardening or a trade'],['tools','Borrowing tools'],['time','Hands-on help']];
+function match(){
+ pop('Optional helper','Find one good connection','<p>Choose what fits today. I’ll look through the fictional notes on this device.</p><form id="find">'+select('topic','What interests you?',topics,prefs[0])+select('time','How much time do you have?',[[15,'Up to 15 minutes'],[30,'Up to 30 minutes'],[60,'Up to an hour']],prefs[1])+select('reach','Who would you like to meet?',[['near','People I already know'],['more','Also friends of friends']],prefs[2])+'<p class="small">Simple rules pick one note at a time. No contacts, messages or outside AI services are used.</p><div class="actions"><button class="btn">'+ic('spark')+'Show one match</button></div></form>');
+ $('#find').onsubmit=e=>{e.preventDefault();prefs=[$('#topic').value,$('#time').value,$('#reach').value];
+ const candidates=posts.filter(p=>p.cat!=='kind'&&!S.demo[p.id]&&(prefs[0]==='any'||prefs[0]===p.topic)&&p.mins<=Number(prefs[1])&&(prefs[2]==='more'||!p.via));
+ suggest=candidates.sort((a,b)=>Number(!!a.via)-Number(!!b.via));suggestIndex=0;recommend()}
+}
+function recommend(){
+ const p=suggest[suggestIndex];
+ if(!p)return pop('Your helper','No match within those limits','<p>We kept your time and circle as you chose them. Try a different skill or save an offer of your own.</p><div class="actions">'+btn('match','Change choices')+btn('compose:1','Offer help','','btn light')+'</div>');
+ pop('One suggestion',p.title,'<div class="'+p.cat+'">'+writer(p)+'</div>'+summary(p)+'<p><b>Why this one?</b> '+(p.via?p.via+' can introduce you to '+p.name+'.':p.name+' is already in your circle.')+' It fits your '+prefs[1]+' minutes'+(prefs[0]!=='any'?' and your interest in '+topics.find(a=>a[0]===prefs[0])[1].toLowerCase():'')+'.</p><div class="actions">'+btn('reply:'+p.id,p.cta)+
+ (suggestIndex+1<suggest.length?btn('next','Another idea','','btn light'):'')+btn('match','Change choices','','text')+'</div>')
+}
+function compose(index=0,body='',name=''){
+ pop('Private draft','Write a neighbor note','<p>Use a made-up request, like asking for help at the fair. This note stays off the public board.</p><form id="write">'+select('purpose','What would you like to do?',modes.map((v,i)=>[i,v]),index)+
+ '<label for="body" class="label">Your note</label><textarea id="body" maxlength="250" required placeholder="'+esc(draftDefaults[index])+'">'+esc(body)+'</textarea><label for="name" class="label">Made-up nickname <span class="small" style="display:inline">(optional)</span></label><input class="field" id="name" autocomplete="off" maxlength="28" value="'+esc(name)+'"><p class="small">Leave out addresses, phone numbers and details about when you’ll be away.</p><div class="status" id="warn" role="alert"></div><div class="actions"><button class="btn">Review my note</button>'+btn('close','Cancel','','text')+'</div></form>');
+ $('#purpose').onchange=e=>$('#body').placeholder=draftDefaults[e.target.value];
+ $('#write').onsubmit=e=>{e.preventDefault();draft={mode:modes[Number($('#purpose').value)],body:clean($('#body').value),name:clean($('#name').value)};
+ if(!draft.body){$('#warn').textContent='Write a few words first.';return}
+ if(bytes(payload(draft))>512){$('#warn').textContent='This note is too long for a card. Shorten it a little.';return}review()}
+}
+const message=o=>'<div class="box payload" dir="auto">'+esc(payload(o))+'</div>';
+function review(){
+ pop('Check before sharing','Only these words go in the code',message(draft)+'<p>Anyone who sees the QR can read and copy it. No location, contact list or inventory is added.</p><p class="small">Making a code saves this note in your notebook. It clears when this tab closes or reloads.</p><div class="actions">'+btn('create','Make my QR','qr')+btn('edit','Edit note','','btn light')+btn('close','Cancel','','text')+'</div>')
+}
+function insert(o){let n=S.notes.findIndex(x=>payload(o)===payload(x)&&!!o.incoming===!!x.incoming);if(n<0){S.notes.unshift({...o});n=0;render()}return n}
+function showNote(i){
+ const n=S.notes[i];if(!n)return;
+ if(n.incoming)return received(n,true);
+ pop('Offline card','Show this to one person','<p>This sample QR contains the text below. Keep real names and addresses out of the practice card.</p><div class="qr">'+IvyQR.svg(payload(n))+'</div>'+message(n)+'<p class="small">Anyone with a copy can read it. It contains text only. Nothing has been sent.</p><div class="actions">'+btn('copy:'+i,'Copy text','','btn light')+btn('book','My notebook','book')+'</div><div id="copyinfo" role="status" class="small"></div>')
+}
+async function copyText(i){
+ const s=payload(S.notes[i]),el=$('#copyinfo');
+ try{await navigator.clipboard.writeText(s);el.textContent='Copied. If your clipboard is empty, select the words above.'}
+ catch(e){const area=document.createElement('textarea');area.value=s;area.readOnly=true;el.textContent='Select and copy this text.';el.appendChild(area);area.focus();area.select()}
+}
+function read(){
+ pop('Practice inbox','Read a sample note','<p>Try this made-up note or enter a sample board code.</p><form id="import"><label class="label" for="raw">Practice note or board code</label><textarea id="raw" rows="5" maxlength="800" required>Bon Ivy · Neighbor note\nOffer a hand\nI can help set up chairs at the fair.\nFrom: Bones</textarea><p role="alert" class="status" id="problem"></p><div class="actions"><button class="btn">Check note</button>'+btn('close','Cancel','','text')+'</div></form>');
+ const prob=$('#problem');
+ function check(raw){if(prob!==$('#problem'))return;const k=codes.indexOf(raw.trim());if(k>=0)return setShop(k);const o=parse(raw);if(!o){prob.textContent='That isn’t a complete Bon Ivy neighbor note. Nothing was added or opened.';return}received(o,false)}
+ $('#import').onsubmit=e=>{e.preventDefault();check($('#raw').value)};
+
+}
+function received(o,kept){
+ pending={...o,incoming:true};
+ pop('Received · unverified',kept?'Note from your notebook':'Would you like to keep this?',message(pending)+'<p class="small">The sender’s identity hasn’t been checked. This note grants no access to your belongings. A reply makes a new QR for you to show in person.</p><div class="actions">'+(kept?'':btn('keep','Keep in notebook','book'))+btn('answer','Write a reply','write','btn light')+btn('close',kept?'Close':'Discard','','text')+'</div>')
+}
+function about(){
+ pop('Bon Ivy · Village Square','A place to practice','<div class="helptext"><p>Here you can offer help, trade, teach or learn. When neighbors share news, you can choose to send them a kind word. There’s no account, fee or required wallet.</p><h3>Try the square</h3><p>Bones, Ivy and their neighbors are fictional. Their replies are written examples. Your helper filters these notes locally. A saved thank-you stays in your notebook.</p><h3>Try a sample note</h3><p>Choose Try a note to read a message from Bones. To make your own practice QR card, write a short note using made-up details. Check the words before you make the code.</p><h3>What stays here</h3><p>Reloading clears the notebook. Your notes stay in this tab. Anyone who sees a code can read its text.</p><p>Practice only. No payments, bookings, public directory or identity checks.</p></div>'+btn('close','Back to Bon Ivy','','btn wide'))
+}
+function ask(title,msg,a,label){pop('My notebook',title,'<p>'+msg+'</p><div class="actions">'+btn(a,label)+btn('close','Cancel','','text')+'</div>')}
+const timeText=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+const dateInput=t=>new Date(t-new Date(t).getTimezoneOffset()*60000).toISOString().slice(0,16);
+function sampleEvent(){
+ const when=new Date();when.setDate(when.getDate()+6);when.setHours(14,0,0,0);
+ return {title:'The Great Tomato Swap',place:'Village garden · Santa Fe',start:+when,end:+when+7200000,details:'Free entry. Bring a plant or take one home.',art:null}
+}
+let eventNote=sampleEvent(),expiryTimer;
+function activeArt(n,now=Date.now()){return !!(n.art&&now<n.end&&n.art.until===n.end)}
+function eventFacts(n){return '<p><b>'+esc(timeText(n.start))+'</b><br>'+esc(n.place)+'</p><p>'+esc(n.details)+'</p>'}
+function eventCard(){
+ const n=eventNote,live=activeArt(n),past=Date.now()>=n.end;
+ return '<article class="card goods"><div class="cat">'+ic('sun')+(past?'Past event':live?'Full flyer':'Community flyer · Text only')+'</div><h3>'+btn('event-open',esc(n.title),'','headline')+'</h3>'+(live?'<div class="eventThumb">'+poster(n)+'</div>':eventFacts(n))+'<div class="meta"><span class="small">Practice board</span><span class="terms">'+(past?'Past events':live?'View flyer':'View details')+'</span></div></article>'
+}
+function poster(n){
+ if(n.art.src)return '<img class="posterPic" alt="Flyer for '+esc(n.title)+'" src="'+esc(n.art.src)+'">';
+ return '<div class="printAd"><span>✦ &nbsp; SANTA FE &nbsp; ✦</span><strong>The Great<br>Tomato Swap</strong><img alt="Ivy and Bones exchanging a tomato plant" src="'+$('.art').src+'"><em>Bring a plant. Leave with a friend.</em><span>'+esc(timeText(n.start))+'<br>Village garden · Free entry</span></div>'
+}
+function eventShow(past=false){
+ const n=eventNote,ended=Date.now()>=n.end,archive=ended||past,live=!archive&&activeArt(n);
+ pop(archive?'Past events · Text only':live?'Full flyer · Local preview':'Community board · Text only',n.title,
+ (live?poster(n)+'<div class="box tint"><b>From the poster</b><p>'+esc(n.art.intro)+'</p></div>':'')+
+ eventFacts(n)+'<p class="small">Ends '+esc(timeText(n.end))+' · device time</p>'+
+ (archive?'<div class="box">The event has ended. Only the event details remain.</div>'+(ended?btn('event-reset','Try a new sample','','btn light'):btn('event-open','Return to current view','','btn light')):
+ '<p class="small">'+(live?'The artwork and introduction disappear when this event ends.':'Only the basic event details appear until the poster confirms permission to share the artwork.')+'</p><div class="actions">'+
+ (live?btn('event-withdraw','Remove my flyer','','btn light'):btn('compare','Compare views','','btn light')+btn('event-edit','I’m posting this flyer','write'))+btn('event-past','Preview after event','','text')+'</div>')+
+ '<p class="small">Offline practice only. Changes last in this tab. Nothing is published or sent.</p>');
+ modal.dataset.event='show'
+}
+function eventEdit(direct=false){
+ const n=direct?{...sampleEvent(),title:'',place:'',details:''}:eventNote;
+ if(Date.now()>=n.end)return eventShow();
+ const field=(id,label,val,max=80,type='text')=>'<label class="label" for="'+id+'">'+label+'</label><input class="field" id="'+id+'" type="'+type+'" required maxlength="'+max+'" value="'+esc(val)+'">';
+ pop('Poster · Local preview',direct?'Place a digital flyer':'Show the original flyer','<form id="posterForm">'+(direct?'<b>Where should this appear?</b>'+shops.map((v,i)=>'<label class="consent"><input name="boards" type="checkbox" value="'+i+'" '+(i===shop?'checked':'')+'>'+v+'</label>').join('')+'<p class="small">Use made-up event details for this text-only preview.</p>':'<p>Try Ivy’s sample artwork. See how her permission changes what visitors can see.</p>')+
+ '<div id="artCheck"></div>'+
+ '<div id="factsForm" hidden>'+field('eventTitle','Event',n.title)+field('place','Venue',n.place)+field('details','Short event details',n.details,150)+field('begins','Starts on this device',dateInput(n.start),20,'datetime-local')+'</div>'+
+ field('ends','Remove artwork when the event ends',dateInput(n.end),20,'datetime-local')+
+ '<div id="artConsent"><label class="label" for="intro">A quick introduction</label><textarea id="intro" required maxlength="180" placeholder="I’m Ivy. I drew this flyer for our garden club."></textarea>'+
+ '<label class="consent"><input id="permission" required type="checkbox"><span>In this example, Ivy has permission to share this flyer and agrees to show it until the event ends.</span></label></div>'+
+ '<p class="status" role="alert" id="adWarn"></p><button class="btn wide" id="testAd">Show full flyer in preview</button><p class="small">This is a local test. No upload or public posting.</p></form>');
+ modal.dataset.event='edit';
+ let src='',seq=0;
+ const art=$('#artCheck'),warn=$('#adWarn'),apply=$('#testAd'),form=$('#posterForm');
+ const needArt=needed=>{$('#artConsent').hidden=!needed;$('#permission').required=needed;$('#intro').required=needed};
+ if(direct){apply.textContent='Review placement';$('#factsForm').hidden=false}
+ const sample=()=>{if(direct){needArt(false);art.innerHTML='';apply.disabled=false;return}art.innerHTML=poster({...n,art:{src:''}});apply.disabled=false;$('#factsForm').hidden=true;$('#factsForm').querySelectorAll('input').forEach(x=>x.disabled=true)};
+ sample();
+ form.onsubmit=e=>{e.preventDefault();if(apply.disabled||((src||!direct)&&!$('#permission').checked))return;
+ const end=Date.parse($('#ends').value),start=(src||direct)?Date.parse($('#begins').value):n.start,intro=clean($('#intro').value);
+ const facts=(src||direct)?{title:clean($('#eventTitle').value),place:clean($('#place').value),details:clean($('#details').value)}:n;
+ if(((!direct||src)&&!intro)||!facts.title||!facts.place||!facts.details){warn.textContent='Please complete the introduction and event details.';return}
+ if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end<=Date.now()){warn.textContent='Choose a future end time after the start of the event.';return}
+ if(direct){
+  const selected=Array.from(form.querySelectorAll('input[name=boards]:checked')).map(x=>Number(x.value));
+  if(!selected.length){warn.textContent='Choose at least one board.';return}
+  return reviewAd({...facts,start,end,art:src?{src,intro,until:end,confirmedAt:Date.now()}:null,source:'Digital only',shops:selected,owner:true})
+ }
+ shop=0;eventNote={...facts,start,end,art:{src,intro,until:end,confirmedAt:Date.now()}};
+ q='';$('#search').value='';filter='flyer';fillGrid();eventShow();watchEnd()
+ }
+}
+function watchEnd(){
+ clearTimeout(expiryTimer);
+ const now=Date.now(),all=[eventNote,...localAds],future=all.filter(n=>n.end>now);
+ all.forEach(n=>{if(n.end<=now)n.art=null});
+ if(future.length)expiryTimer=setTimeout(watchEnd,Math.min(86400000,Math.min(...future.map(n=>n.end))-now+5));
+ if(view==='square'&&$('#results'))fillGrid();
+ if(modal.open&&modal.dataset.event==='show'&&eventNote.end<=now)eventShow();
+ if(modal.open&&modal.dataset.event==='ad'&&localAds[+modal.dataset.ad]?.end<=now)showAd(+modal.dataset.ad)
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)watchEnd()});
+window.addEventListener('pageshow',watchEnd);
+
+const shops=['Piñon Cup Café','Juniper Bookshop'];
+const codes=['bonivy:board:pinon','bonivy:board:juniper'];
+const shopSlugs=['pinon','juniper'];
+let shop=0, localAds=[], draftPost=false;
+function fixture(shop,title,days,place,details,source){
+ const d=new Date();d.setDate(d.getDate()+days);d.setHours(18,0,0,0);
+ return {shops:[shop],title,place,details,source,start:+d,end:+d+7200000}
+}
+function sampleAds(){
+ return [fixture(0,'Porch songs at six',3,'Piñon Cup patio','Acoustic set with Rosa. Free admission.','Digital only'),
+ fixture(0,'Mend a favorite jacket',5,'Library craft room','Bring a jacket and a patch. Thread provided.','Seen here earlier'),
+ fixture(1,'Poetry after hours',2,'Juniper reading room','Read an original poem or come to listen.','Digital only'),
+ fixture(1,'Bookbinding for beginners',7,'Studio courtyard','Make a small notebook. Materials included.','On the board'),
+ fixture(1,'The neighborhood book drive',-3,'Community hall','Donations of children’s books.','Seen here earlier')];
+}
+localAds=sampleAds();
+function venuePanel(){
+ return '<div class="venue"><div class="strap">'+ic('goods')+'Practice · Fictional venues</div><div class="between wrapBoard"><h2>'+shops[shop]+'</h2>'+btn('board-code','Board QR','qr','btn light mini')+'</div><div class="actions">'+shops.map((v,i)=>btn('shop:'+i,v,'','chip','aria-pressed="'+(shop===i)+'"')).join('')+'</div><p>See notices from the wall, earlier visits and digital posts. The host chooses which submissions appear.</p><div class="actions">'+btn('direct','Post to a board','write','btn mini')+btn('invitation','Try an organizer invite','','text')+'</div><p class="small">Practice only. No messages or uploads. Board changes last until you reload.</p></div>'
+}
+function boardAd(a,i){
+ const past=Date.now()>=a.end;
+ return '<article class="card learn"><div class="cat">'+ic('sun')+esc(past?'Past event':a.source)+'</div><h3>'+btn('ad:'+i,esc(a.title),'','headline')+'</h3>'+(activeArt(a)?'<div class="eventThumb">'+poster(a)+'</div>':eventFacts(a))+'<div class="meta"><span class="small">'+esc(shops[shop])+'</span><span class="terms">View details</span></div></article>'
+}
+function setShop(i){
+ if(!shops[i])return;
+ if(modal.open)close();filter='flyer';shop=i;q='';
+ if(view!=='square')go('square');else{$('#search').value='';fillGrid()}
+ $('.board').scrollIntoView({block:'start'})
+}
+function showCode(){
+ pop('Board QR · Offline test',shops[shop],'<div class="qr">'+IvyQR.svg(codes[shop])+'</div><p>Tap <b>Try a note</b> and replace the sample text with this board code.</p><div class="box">'+codes[shop]+'</div><p class="small">This selects the sample board. It does not sync posts or open a public website.</p>'+btn('shop:'+shop,'Open this board','goods','btn wide'))
+}
+function invite(){
+ pop('Opted-in organizer · Sample message','A note from Bon Ivy','<div class="box"><p>We spotted <b>The Great Tomato Swap</b> on the board at Piñon Cup Café. Your listing shows just the event details. See how your original artwork would look, or keep the text version.</p>'+btn('compare','Preview my listing','','text')+'</div><p class="small">Try the link above. This is a simulated invitation for an organizer who requested notifications. No text has been sent.</p>')
+}
+function compare(){
+ const n=eventNote;
+ if(Date.now()>=n.end)return eventShow();
+ pop('Private comparison · Piñon Cup Café','Your listing, two ways','<h3>Text only</h3><div class="box"><b>'+esc(n.title)+'</b>'+eventFacts(n)+'</div><h3>With your artwork</h3>'+poster({...n,art:n.art||{src:''}})+'<p class="small">Artwork ends '+esc(timeText(n.end))+'.</p><div class="actions">'+(activeArt(n)?btn('event-withdraw','Use text only'):btn('event-edit','Approve artwork…','write')+btn('close','Keep text only','','text'))+'</div>');
+ modal.dataset.event='show'
+}
+function showAd(i){
+ const a=localAds[i];if(!a)return;
+ pop(Date.now()>=a.end?'Past event':a.source,a.title,(activeArt(a)?poster(a)+'<p>'+esc(a.art.intro)+'</p>':'')+eventFacts(a)+'<p class="small">Ends '+esc(timeText(a.end))+' · device time</p><div class="box"><b>Listed at</b><p>'+a.shops.map(j=>shops[j]).join(' and ')+'</p></div>'+
+ (a.owner?btn('unlist:'+i,'Withdraw from all boards','','btn light'):'')+'<p class="small">Fictional board. Confirm details with the organizer before making plans.</p>');
+ modal.dataset.event='ad';modal.dataset.ad=String(i)
+}
+function reviewAd(n){
+ draftPost=n;
+ pop('Private preview · No upload','Check your digital post','<b>'+esc(n.title)+'</b>'+eventFacts(n)+(n.art?poster(n)+'<p>'+esc(n.art.intro)+'</p>':'')+'<div class="box">Selected boards<br><b>'+n.shops.map(i=>shops[i]).join(' and ')+'</b></div><p>Ends '+esc(timeText(n.end))+'. This test simulates host approval on this device only.</p><div class="actions">'+btn('place','Try approved placement')+btn('close','Cancel','','text')+'</div>');
+ modal.dataset.event='review'
+}
+function boardRoute(){
+ const k=location.hash.slice(1),i=shopSlugs.indexOf(k);
+ if(i>=0)setShop(i);
+ if(k==='swap-preview'){setShop(0);compare()}
+}
+window.addEventListener('hashchange',boardRoute);
+
+function act(a){
+ const [k,id]=a.split(':'),ix=Number(id);
+ switch(k){
+ case 'board-code':return showCode();
+ case 'shop':return setShop(ix);
+ case 'compare':return compare();
+ case 'invitation':return invite();
+ case 'direct':return eventEdit(true);
+ case 'place':if(!draftPost||draftPost.end<=Date.now()){close();return notify('This event has ended.')}localAds.unshift(draftPost);const first=draftPost.shops.includes(shop)?shop:draftPost.shops[0];draftPost=false;setShop(first);watchEnd();return;
+ case 'ad':return showAd(ix);
+ case 'unlist':localAds.splice(ix,1);watchEnd();close();fillGrid();return;
+ case 'event-open':return eventShow();
+ case 'event-past':return eventShow(true);
+ case 'event-edit':return eventEdit();
+ case 'event-withdraw':eventNote.art=null;fillGrid();return eventShow();
+ case 'event-reset':eventNote=sampleEvent();watchEnd();fillGrid();return eventShow();
+ case 'close':return close();
+ case 'square':filter='all';q='';return go('square');
+ case 'book':return go('book');
+ case 'all':filter='all';q='';go('square');$('.board').scrollIntoView();return;
+ case 'cat':filter=id;return fillGrid();
+ case 'pin':{const on=S.pins.includes(id);S.pins=on?S.pins.filter(x=>x!==id):[id,...S.pins];
+ document.querySelectorAll('[data-a="pin:'+id+'"]').forEach(el=>{el.setAttribute('aria-pressed',String(!on));el.setAttribute('aria-label',(on?'Save':'Unsave')+' note from '+post(id).name)});
+ if(view==='book')book();if(!modal.open)notify(on?'Removed from saved notes':'Saved in My notebook');return}
+ case 'post':return detail(id);
+ case 'reply':return reply(id);
+ case 'done':S.demo[id].done=true;render();return detail(id);
+ case 'undo':delete S.demo[id];render();close();notify('Practice reply withdrawn.');return;
+ case 'pass':return id==='mateo'?compose(6,'I just learned to fix a wobbly chair. I’d be happy to practice with someone else at the repair table.'):post(id).cat==='learn'?compose(6):compose(1);
+ case 'match':return match();
+ case 'next':suggestIndex++;return recommend();
+ case 'compose':return compose(ix||0);
+ case 'edit':return compose(modes.indexOf(draft.mode),draft.body,draft.name);
+ case 'create':{const n=insert(draft);draft={};return showNote(n)}
+ case 'copy':return copyText(ix);
+ case 'read':return read();
+ case 'keep':insert(pending);pending={};go('book');notify('Note kept on this device.');return;
+ case 'answer':return compose(10,pending.name?'Hi '+pending.name+', ':'');
+ case 'note':return showNote(ix);
+ case 'remove':return ask('Remove this note?','Only your copy will be removed. Anyone who copied the code can still read it.','delete:'+ix,'Remove');
+ case 'delete':S.notes.splice(ix,1);close();return render();
+ case 'about':return about();
+ case 'clear':return ask('Reset this preview?','Remove all your notes, practice conversations, saved choices and preferences from this preview. Copies on other devices stay there.','reset','Reset preview');
+ case 'reset':localAds=sampleAds();shop=0;draftPost=false;eventNote=sampleEvent();watchEnd();S=initial();draft={};pending={};suggest=[];prefs=['any','30','near'];return act('square')
+ }
+}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el)act(el.dataset.a)});
+modal.oncancel=e=>{e.preventDefault();close()};
+render();
+
+boardRoute();
+
+</script>
+</body>
+</html>

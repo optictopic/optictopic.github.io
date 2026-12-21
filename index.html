@@ -1,23 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff9ed">
-<meta name="description" content="Meet Bones and Ivy in a Bonivy story, read why we’re building it and try sharing a lamp in the Private Vault demo.">
-<title>Bonivy by SafeNetwork · A little more freedom for everyone</title>
-<link rel="icon" href="oak.svg">
-<link rel="preload" as="image" href="neighbors.webp">
-<link rel="preload" as="font" type="font/ttf" href="Fraunces_400Regular.ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=bones1">
-<script defer src="home.js?v=bones1"></script>
-<link rel="stylesheet" href="practice.css?v=rose2">
-<script defer src="practice.js?v=rose2"></script>
-<link rel="stylesheet" href="storybook.css">
-<script defer src="globe.js"></script>
-</head>
-<body>
-<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<html lang="en" class="nojs"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon Ivy · A little more neighborly | SafeNetwork</title><meta name="description" content="Meet Bones and Ivy in a Santa Fe neighborhood. Try a fictional estate sale, plan a festival, keep a private inventory, or trade with a neighbor.">
+<meta name="theme-color" content="#fff8ea"><link rel="canonical" href="https://safenetwork.com/">
+<link rel="icon" href="./oak.svg">
+<script>document.documentElement.classList.remove('nojs');try{if(localStorage.getItem('sn-reading')==='plain')document.documentElement.classList.add('plain')}catch{}</script>
+<link rel="stylesheet" href="./paper.css?v=1"><script defer src="./village.js?v=1"></script>
+</head><body class="home">
+<a href="#main" class="skip">Skip to content</a><svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.6q0-2.1 1.8-1l12 7.3q1.9 1.1 0 2.2l-12 7.3Q6 21.5 6 19.4Z" stroke="none" fill="currentColor"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
@@ -25,151 +15,33 @@
 <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 1 1 10 0v3m-5 5v2"/></symbol>
 <symbol id="leaf" viewBox="0 0 24 24"><path d="M20 3C15 6 9 3 5 9a7 7 0 1 0 12 8c3-4 3-9 3-14ZM2 22l12-12"/></symbol>
 <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.6v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8 0-.8 0-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.7 1.4 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.2-3.2 0 0 1-.3 3.3 1a11 11 0 0 1 6 0c2.2-1.3 3.2-1 3.2-1 .8 1.6.3 2.8.2 3.2.8.8 1.3 1.9 1.3 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/></symbol>
-</svg>
-<a class="skip" href="#main">Skip to content</a>
-<header id="home">
- <div class="wrap navrow">
-  <a href="#home" class="brand"><img src="oak.svg" alt="" width="49" height="49">SafeNetwork</a>
-  <a class="pill join" href="#help"><svg class="icon"><use href="#heart"/></svg>Help us test</a>
-  <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="links"><span></span><span></span></button>
-  <nav aria-label="Main" id="links"><a href="#vision">Our vision</a><a href="#founders">Founders</a><a href="#vault">Private Vault</a><a href="/site2-estate-sales/">Estate sales</a><a href="#questions">FAQ</a></nav>
- </div>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 18V6l12-3v13M9 10l12-3"/><ellipse cx="5.8" cy="18.3" rx="3.2" ry="2.5"/><ellipse cx="17.8" cy="16" rx="3.2" ry="2.5"/></symbol>
+<symbol id="type" viewBox="0 0 24 24"><path d="m2 18 5-13 5 13M4 14h6m5-4q6-3 6 2v6m0-5q-7-1-6 3 1 4 6 0"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="qr" viewBox="0 0 24 24"><path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM15 15h3v3h4v4m-7-1h2M21 15h1M5.5 5.5h.1M18 5.5h.1M5.5 18.5h.1"/></symbol>
+<symbol id="sprig" viewBox="0 0 65 24"><path d="M0 16q32 2 58-7Q40 19 0 16M12 16Q5 14 2 8q10 1 10 8m13-1Q16 12 15 5q9 2 10 10m12-2Q31 10 30 2q9 3 7 11m9-2Q50 1 63 2q-4 8-17 9M18 17q-6 7-14 5 4-5 14-5m14-1q-6 8-14 7 6-7 14-7m10-3q4 3 13 3-5 5-13-3"/></symbol></svg>
+<header class="mast wrap" id="home"><a class="brand" href="./" aria-label="SafeNetwork home"><img src="./oak.svg" alt="" width="42" height="42"><span>Safe<span>Network</span></span></a>
+<nav id="links" aria-label="Main" class="main-links"><a href="./estate-sales/">Estate Sales</a><a href="./event-planning/">Event Planning</a><a href="./my-private-vault/">My Private Vault</a><a href="./village-square/">Village Square</a><a href="./trust/">Trust</a></nav>
+<div class="options js"><button class="tiny" id="view"><svg class="icon" aria-hidden="true"><use href="#type"/></svg><span>Text only</span></button>
+<button class="tiny audio" title="Play music"><svg class="icon" aria-hidden="true"><use href="#music"/></svg><span>Play music</span></button></div>
+<button class="menu js" aria-controls="links" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg><span>Menu</span></button>
 </header>
-<main id="main">
-<section class="hero" aria-labelledby="welcome">
- <div class="sky">
-   <div class="island"><img fetchpriority="high" src="neighbors.webp" width="1536" height="1024" alt="Bones offers Ivy a tomato plant at the garden fair. His tiny dog wears polka dots just like Ivy."><div class="glints"></div></div>
-   <div class="haze"></div>
-   <div class="flock"><i></i><i></i><i></i></div>
-   <div class="butterfly"><i></i><i></i></div>
- </div>
- <div class="wrap intro">
-  <div class="bookline"><span>Introducing Bonivy</span></div>
-  <h1 id="welcome">A little more <br>freedom for<br><em>everyone.<svg aria-hidden="true" viewBox="0 0 430 32" preserveAspectRatio="none"><path d="M4 26 Q161 -8 398 9 Q414 10 425 14 Q180 5 10 30Z"/><path d="M107 22 Q292 3 392 24 Q277 12 107 23Z"/></svg></em></h1>
-  <p>Sell a chair, lend a lamp or ask a neighbor for help. We’re building Bonivy so you can choose what to share and who to meet.</p>
-  <div class="actions"><a class="pill solid" href="#vision"><span class="wide">Explore our vision</span><span class="compact">Our vision</span></a><button class="watch" id="watch" aria-haspopup="dialog" aria-label="Watch our story, Bones and Ivy, 90 seconds"><span><svg class="icon"><use href="#play"/></svg></span>Watch our story</button></div>
- </div>
- <div class="hero-bottom wrap">
-  <a class="scroll" href="#vision"><span class="mouse"></span>Scroll to explore</a>
-  <div class="music-home">
-   <button class="audio" type="button"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Play music</span></button>
-  </div>
- </div>
-</section>
-<section class="wrap vision section" id="vision" aria-labelledby="why">
- <figure class="garden appear">
-  <button type="button" class="print" id="watch-again" aria-haspopup="dialog" aria-label="Play Three Blocks Apart, a 90-second Bonivy story"><img src="counter.webp" loading="lazy" width="768" height="512" alt="Ivy brings her pickup number to the clerk, who checks the matching tag on the rocking chair."></button>
-  <figcaption><button type="button" class="print-link" id="caption-play" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Bones &amp; Ivy <span>·</span> Three Blocks Apart</button><span>1:30</span></figcaption>
- </figure>
- <div class="text appear">
-  <span class="kicker">Our vision</span>
-  <h2 id="why">It starts with <em>each other.</em></h2>
-  <p>Bones has a chair to sell. Ivy would love to buy it. Neither wants to share a home address or meet a stranger alone.</p>
-  <p>In our story, Bones leaves the chair with a clerk at the neighborhood Exchange. Ivy picks it up later. They can keep trading this way for as long as they like.</p>
-  <p>That’s our hope for Bonivy. Everyone can earn a little, lend a hand or ask for help, on their own terms.</p>
-  <p class="project-note">The Exchange is a proposal. This demo has no real drop-off locations or payments.</p>
-  <a class="letter-link" href="/site2-estate-sales/">Watch Bones &amp; Ivy run an estate sale</a>
- </div>
-</section>
-<section class="founders" id="founders" aria-labelledby="people">
- <div class="wrap section cols">
-  <div class="text appear">
-   <span class="kicker">From the founders</span>
-   <h2 id="people">Why we’re building <em>Bonivy.</em></h2>
-   <p>Could you sell a chair from your living room without inviting a stranger into your home? That’s the question we kept asking.</p>
-   <p>If you’ve had a frightening experience, you deserve to set your own limits. If you’re looking for a second chance, you deserve to be known for the work you do today.</p>
-   <p>We want you to be able to show someone the chair you fixed, keep your address private and choose whether to meet. You don’t owe anyone your life story.</p>
-   <button class="letter-link" data-feedback>What would help you feel comfortable?</button>
-  </div>
-  <figure class="founder-portrait appear">
-    <img src="founders.webp" alt="Two fictional founders at a kitchen table sketch the rocking chair and a phone." width="1536" height="1024" loading="lazy">
-    <figcaption>Founder mock-up · Fictional portrait and draft message</figcaption>
-  </figure>
- </div>
-</section>
-<section class="vault section" id="vault" aria-labelledby="private">
- <div class="wrap cols">
-  <div class="text appear">
-   <span class="kicker">Private Vault</span>
-   <h2 id="private">Your things.<br><em>Your choice.</em></h2>
-   <p>Keep a private list of what you own, room by room. You choose what to share and who can see it.</p>
-   <p>In <strong>Bonivy</strong>, our practice app, you can sell a lamp and also offer to lend it. A friend might borrow it for free. Someone else might only see the price.</p>
-   <div class="prompt"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg><div><strong>Try it with Rose’s lamp.</strong><p>Take a pretend photo and follow Rose’s choices or make your own. No real camera, account or money needed.</p></div></div>
-   <div class="actions demo-links"><a class="pill solid" href="#sample" id="try">Try it</a><button type="button" class="walk" id="walkthrough" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch Rose’s demo</button></div>
-  </div>
-  <div class="stage appear">
-   <div class="phone" id="sample" tabindex="-1" role="region" aria-label="Bonivy practice app">
-    <div class="phonehead"><span><img src="oak.svg" width="29" height="29" alt="">Bonivy</span><span class="badge">Practice</span></div>
-    <div id="practice"></div>
-    <noscript>Enable JavaScript to try the lamp example.</noscript>
-   </div>
-  </div>
- </div>
-</section>
-<section class="world section" id="network" aria-labelledby="connected">
- <div class="wrap cols">
-  <div class="planet appear"><canvas id="globe" aria-hidden="true"></canvas></div>
-  <div class="text appear">
-   <span class="kicker">The network</span>
-   <h2 id="connected">Many communities.<br><em>One open door.</em></h2>
-   <p>Imagine posting the lamp once. A buyer finds it on a different site, run by their own community. You can still talk and agree on a price.</p>
-   <p>We’re building a way for independent sites to work together so no one company gets to decide who can take part.</p>
-   <details><summary>Who controls my reputation?</summary><p>You should be able to take proof of a good trade with you. Our goal is a circle of trust you build from real experiences. No single score should follow you around or decide your future.</p></details>
-   <details><summary>Could I lend something or ask for help?</summary><p>That’s part of the plan. Lend a drill for a day, offer a reward for moving a table, or help a neighbor sell a box of tools. You both choose the terms and keep your own copy of the agreement.</p></details>
-   <details><summary>Could my AI help me?</summary><p>Yes, if you choose. We want an assistant to sort a pile of photos, hide a busy background, or find a match by talking to another person’s assistant. You set its limits. You can also do it all yourself.</p></details>
-  </div>
- </div>
-</section>
-<section class="wrap section questions" id="questions" aria-labelledby="faq">
- <div class="text appear"><span class="kicker">Questions</span><h2 id="faq">A few things <br>you might <em>ask.</em></h2><img class="last-panel" loading="lazy" src="cuddle.webp" width="768" height="512" alt="Ivy’s enormous cat makes room for Bones’s tiny dog in the rocker."></div>
- <div class="answers appear">
-  <details><summary>Would I have to meet a stranger?</summary><p>Our plan is to give both people a choice. A staffed Exchange could hold the item between drop-off and pickup. You could choose separate times and keep your address private from the other person. We’re still exploring how a shop would check who can pick up each item.</p></details>
-  <details><summary>Can I use Private Vault today?</summary><p>You can try the Bonivy lamp example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
-  <details><summary>Do I need to prove who I am?</summary><p>Keeping your own list should never need an ID. For sales, we’re exploring ways to let you prove who you are without showing your legal name on the listing. You may also choose to have AI check the listing itself.</p></details>
-  <details><summary>Where will my pictures go?</summary><p>The plan is to keep originals on your device. You’ll review a separate copy before sharing it. We want to remove location details and give you a way to crop the picture or hide the background. Sending photos to an outside AI should always take your permission.</p></details>
-  <details><summary>What happens if I lose my phone?</summary><p>A list kept only on a phone can be lost with it. We’re working toward backups you control, with a way to restore your list on a new device. We’re interested in <a href="https://autonomi.com/" rel="noreferrer">Autonomi</a> as one possible storage option.</p></details>
-  <details><summary>Do I need special software or digital money?</summary><p>Our goal is as simple as scanning a QR code or opening a link on your phone. You should be able to take part without an AI assistant, a crypto wallet, or a social media account.</p></details>
-  <details id="code"><summary>How can I help with the code?</summary><p>Private Vault’s code is still private. Once we open it on GitHub, we’ll invite you to fork it, build your own version, and help different versions work together.</p><a href="https://docs.github.com/en/get-started/quickstart/fork-a-repo" rel="noreferrer">Learn about forks on GitHub</a></details>
- </div>
-</section>
-<section class="help" id="help" aria-labelledby="together">
- <div class="night" aria-hidden="true"><img src="evening.webp" loading="lazy" alt=""><div class="glints"></div></div>
- <div class="wrap invite appear">
-  <span class="kicker">Help us test</span>
-  <h2 id="together">Make it work <em>for everyone.</em></h2>
-  <p>Try selling or lending the lamp. Was a button hard to find? Did a step feel confusing? Tell us what would make it easier. Anyone can help.</p>
-  <div class="actions"><a class="pill gold" href="#sample">Try the example</a><button class="pill outlined" data-feedback>Write feedback</button></div>
- </div>
-</section>
-</main>
-<footer><div class="wrap footerrow"><a href="#home" class="brand"><img src="oak.svg" alt="" width="45" height="45">SafeNetwork</a><div class="footlinks"><a href="#vision">Our vision</a><a href="#founders">Founders</a><a href="#vault">Private Vault</a><a href="#network">The network</a><a href="/site2-estate-sales/">Estate sales</a><a href="#code" class="code"><svg class="icon"><use href="#github"/></svg>Help with code</a><button class="motion">Pause animations</button></div></div>
-<div class="wrap purpose">
-  <h2>Free software. Open participation.</h2>
-  <p>SafeNetwork is an independent, community-driven project. Our goal is to make Private Vault free for everyone to use and share.</p>
-  <p>This site explains the project, lets you try a demo, and invites you to help improve it. All items, prices, and offers here are fictional. Nothing is for sale, and this site handles no payments or real transactions.</p>
-</div>
-</footer>
-<dialog class="film" aria-labelledby="storytitle">
- <div class="storyhead">
-  <strong id="storytitle">Bones &amp; Ivy</strong>
-  <span id="scene"></span>
-  <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button>
- </div>
- <video id="bones" controls playsinline preload="none" aria-label="Bones and Ivy. Three Blocks Apart, a Bonivy story." poster="story-title.webp" src="story.mp4?v=ivy2">
-  <track kind="captions" label="English" srclang="en" src="story.vtt">
- </video>
- <video id="rose" hidden controls playsinline preload="none" aria-label="How Rose lists a lamp in Bonivy" src="Bonivi-Village.mp4?v=rose2"></video>
- <div class="storynav"><button id="previous">Back</button><button id="video-try">Let me try</button><button id="next">Next</button></div>
- <a id="direct" hidden href="story.mp4?v=ivy2">Open the video directly</a>
-</dialog>
-<dialog class="feedback" aria-labelledby="feedbacktitle">
- <button class="round exit" aria-label="Close feedback"><svg class="icon"><use href="#close"/></svg></button>
+<main class="wrap" id="main"><section class="lead"><div class="intro"><div class="kicker"><svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>Welcome to Bon Ivy</div><h1>A little more<br><em>neighborly.</em></h1><p>Find a new home for a chair, plan a village fair, or keep a private list of your things. You decide what to share.</p><div class="actions"><a class="solid" href="#explore">Explore Bon Ivy<svg class="icon" aria-hidden="true"><use href="#down"/></svg></a><button class="watch js" id="watch" data-film="bones" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span>Watch our story<small>1 min 30 sec</small></span></button></div></div><figure class="etched "><img src="./neighbors.webp" alt="Bones offers Ivy a tomato plant at the garden fair. His Chihuahua wears matching polka dots." fetchpriority="high"></figure></section><section id="explore"><h2 class="divider">Around the village</h2><div class="columns"><article class="story"><a href="estate-sales/"><figure class="panel crop bones "><img src="./ivy-inventory.webp" alt="Bones studies a list that rolls across the floor. “We have to list ALL this?”" loading="lazy"></figure><h3>Estate Sales<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Sort a house room by room. Keep the family treasures and price the rest.</p></a></article><article class="story"><a href="event-planning/"><figure class="etched wide"><img src="./ivy-door.webp" alt="Bones carries folding chairs while Ivy checks the guest list. The dog has already found a seat." loading="lazy"><figcaption>“Did anybody count the dog?”</figcaption></figure><h3>Event Planning<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Count RSVPs, plan for food and chairs, and find a few extra hands.</p></a></article><article class="story"><a href="my-private-vault/"><figure class="panel crop camera "><img src="./ivy-inventory.webp" alt="Ivy takes a picture of an armchair. Her sleeping cat gets in the shot." loading="lazy"></figure><h3>My Private Vault<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></h3><p>Try adding a lamp. Keep it private, lend it to a friend, or offer it for sale.</p></a></article></div></section><section class="split " id="square"><figure class="etched "><img src="./ivy-noticeboard.webp" alt="Ivy pins a tomato flyer to the village board. A Chihuahua delivers a letter." loading="lazy"></figure><div class="words"><div class="kicker"><svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>Village Square</div><h2>Tomatoes for <em>a tune.</em></h2><p>Bones has three extra tomato plants. He’d trade one for a harmonica lesson. His dog has earplugs.</p><p>Look through the neighborhood notes, offer a hand, or put up a flyer at the café.</p><a class="pLink" href="village-square/">Visit the square<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></section><section class="split flip" id="vision"><figure class="panel "><img src="./counter.webp" alt="Ivy and the clerk compare number 27 on her phone with the tag on the chair." loading="lazy"></figure><div class="words"><div class="kicker"><svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>The Exchange</div><h2>Three blocks apart. <em>No rush to meet.</em></h2><p>Bones drops off a rocking chair at the neighborhood shop. Ivy picks it up later. They never have to trade home addresses.</p><p>That’s the idea behind the Exchange. Try being the clerk when someone shows up with the wrong pickup code.</p><a class="pLink" href="exchange/">Try a pickup<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></section><section class="split " ><figure class="panel "><img src="./ivy-tea.webp" alt="Bones and Ivy enjoy tea on the porch a few weeks after the garden fair." loading="lazy"></figure><div class="words"><div class="kicker"><svg class="sprig" aria-hidden="true"><use href="#sprig"/></svg>Trust & privacy</div><h2>Tea was <em>their choice.</em></h2><p>After a dozen trades, Bones and Ivy decide to meet at the garden fair. They could have kept using the shop for every exchange.</p><p>A good trade is something you can choose to share. A missed event shouldn’t get in the way of borrowing a drill.</p><a class="pLink" href="trust/">How trust works here<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></section><section class="block"><h2 class="divider">What’s new in Bon Ivy</h2><div class="note"><p>Try the winter fair from both sides. Count chairs as the host, then switch to Ivy and fix a missed check-in. On the café board, see what happens when a host takes down a flyer and its owner asks for another look.</p><p>Every exercise uses made-up neighbors. You can start over at any time.</p><a class="pLink" href="about/">Read about the project<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div></section></main>
+<footer id="help"><div class="wrap"><div class="footline"><a class="brand" href="./" aria-label="SafeNetwork home"><img src="./oak.svg" alt="" width="42" height="42"><span>Safe<span>Network</span></span></a>
+<nav class="footlinks" aria-label="More pages"><a href="./" aria-current="page">Home</a><a href="./about/">About Bon Ivy</a><a href="./exchange/">The Exchange</a><a href="./trust/">Trust</a><a href="./about/#questions">Questions</a><button class="tiny js" data-dialog="feedback">Give feedback</button></nav></div>
+<div class="last"><p>SafeNetwork is an independent community project. We’re building Bon Ivy as free software. These stories and demos are for learning. All listings, events, names and prices are made up. No real sales, messages or payments take place here.</p>
+<button class="tiny js linkqr" data-dialog="sharepage"><svg class="icon" aria-hidden="true"><use href="#qr"/></svg>Show this page’s QR code</button></div></div></footer>
+<dialog id="sharepage" aria-labelledby="qrheading"><button type="button" class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button><div class="qr"><h2 id="qrheading">Bon Ivy</h2><p>Scan to open this page on a phone.</p><svg role="img" aria-label="QR code for https://safenetwork.com/" viewBox="0 0 33 33" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM17 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM4 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM28 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM28 16h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM4 19h1v1h-1zM9 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM23 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM28 19h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM18 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM25 28h1v1h-1zM28 28h1v1h-1z"/></svg><p><a href="https://safenetwork.com/">https://safenetwork.com/</a></p></div></dialog>
+<dialog class="feedback" id="feedback" aria-labelledby="feedbacktitle">
+ <button class="close" aria-label="Close feedback"><svg class="icon"><use href="#close"/></svg></button>
  <span class="kicker">Help us test</span><h2 id="feedbacktitle">What did you notice?</h2>
  <p>Copy or share your note with the person who invited you. Please leave out personal details.</p>
  <form><label for="note">What worked or felt confusing?</label>
  <textarea rows="4" id="note" required maxlength="1500" placeholder="I expected the Sell button to…"></textarea>
  <div class="actions"><button class="pill solid" id="copy" type="submit">Copy note</button><button class="pill soft" id="share" hidden type="button">Share note</button><button class="pill soft" id="save" type="button">Save note</button></div>
  <p id="result" role="status">This page keeps your note here until you choose where to send it.</p></form>
-</dialog>
-</body>
-</html>
+</dialog><dialog id="movie" class="movie" aria-labelledby="movie-title"><div class="moviehead"><strong id="movie-title">Bones &amp; Ivy</strong><a id="direct" href="./story.mp4">Open video</a><button type="button" class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><video hidden controls playsinline preload="none" id="bones" aria-label="Three Blocks Apart" data-times="0,3.5,6.75,9.5,13.5,17.5,20.5,23,26.5,30,33,36.5,40,43,46.75,50,53.5,55.75,58,60.75,63,65.5,68.25,71.5,74.5,78,82,86" poster="./story-title.webp" src="./story.mp4"><track kind="captions" label="English" srclang="en" src="./story.vtt"></video><div class="movienav"><button id="previous">Back</button><span id="scene"></span><button id="next">Next</button></div></dialog>
+<audio id="song" preload="none" loop src="./morning-in-the-village-square.mp3"></audio>
+</body></html>
