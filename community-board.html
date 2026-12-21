@@ -9,7 +9,8 @@ permalink: /community-board/
 <meta name="theme-color" content="#fff8ea"><link rel="canonical" href="https://safenetwork.com/community-board/">
 <link rel="icon" href="../oak.svg">
 <script>document.documentElement.classList.remove('nojs');try{if(localStorage.getItem('sn-reading')==='plain')document.documentElement.classList.add('plain')}catch{}</script>
-<link rel="stylesheet" href="../cafes.css?v=2"><script defer src="../cafes.js?v=2"></script><link rel="stylesheet" href="../paper.css?v=2"><script defer src="../village.js?v=2"></script>
+<link rel="stylesheet" href="../finder.css?v=1"><script src="../finder.js?v=1"></script>
+<link rel="stylesheet" href="../cafes.css?v=3"><script defer src="../cafes.js?v=3"></script><link rel="stylesheet" href="../paper.css?v=2"><script defer src="../village.js?v=2"></script>
 </head><body class="community-board">
 <a href="#main" class="skip">Skip to content</a><svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C10 19 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-8 11-10 13Z"/></symbol>
@@ -38,6 +39,9 @@ permalink: /community-board/
 <div id="places" role="group" aria-label="Choose a board" class="js"></div></div>
 <noscript><p>Turn on JavaScript to browse the posters. You can still read <a href="../trust/">how trust works</a> and <a href="../event-planning/">how to plan a gathering</a>.</p></noscript>
 <div class="js">
+<div id="board-finder"></div>
+<div id="board-hits" hidden></div>
+<div id="board-home">
 <div class="board-tools"><div role="group" aria-label="Board view" id="editions">
 <button type="button" id="onwall" aria-pressed="true" aria-controls="display-area">Physical board</button>
 <button type="button" id="digital" aria-pressed="false" aria-controls="display-area">Digital community board <span>+4</span></button></div>
@@ -50,6 +54,7 @@ permalink: /community-board/
 </div>
 <aside id="current-note" aria-label="Flyer preview"></aside></div>
 <div id="schedule"><h2 class="divider">Coming up</h2><div id="calendar"></div><p class="fine privacy-brief">People choose which posts to link across boards. A nickname can carry a history without revealing a real name. Unsigned flyers show “Unknown.” <a href="../trust/">About trust and privacy</a></p></div>
+</div>
 </div>
 <div id="quick-actions" role="group" hidden></div>
 <dialog id="open-flyer" aria-labelledby="event-name"><div class="flyer-bar"><button type="button" id="back-note" hidden>Back</button><button type="button" class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div><div id="flyer-content"></div></dialog>

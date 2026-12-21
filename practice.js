@@ -326,16 +326,58 @@
       (listed ? '' : button('Write feedback',() => phone.dispatchEvent(new Event('bonivi-feedback')))), () => details(item));
   }
 
-  function inventory() {
+  // Keep the search in this screen. No inventory text leaves the practice phone.
+  function searchItems(entries, room, query = '') {
+    const all = room == null;
+    const input = app.querySelector('#b-search');
+    const count = app.querySelector('#b-search-status');
+    const result = app.querySelector('#b-found');
+    const initial = app.querySelector('#b-browse');
+    const update = () => {
+      const text = input.value.trim();
+      const matches = text ? entries.filter(({item}) =>
+        BonSearch.matches(text, item.name, item.description, rooms[item.room],
+          status(item), ...item.active.map(key => methods[key]))) : [];
+      initial.hidden = !!text;
+      result.hidden = !text || !matches.length;
+      count.textContent = !text ? '' : matches.length ?
+        matches.length + (matches.length === 1 ? ' item' : ' items') :
+        (all ? 'No matches. Try another item or room.' : 'No matches in this room.');
+      result.innerHTML = matches.map(entry => entry.row).join('');
+    };
+    input.addEventListener('input', update);
+    if (query) {
+      input.value = query;
+      update();
+    }
+  }
+  function searchRows(members, room) {
+    return members.map(item => {
+      const caption = room == null ? rooms[item.room] + ' · ' + status(item) : status(item);
+      const row = button(summary(item, caption), () => {
+        const query = app.querySelector('#b-search').value;
+        details(item, () => room == null ? inventory(query) : roomView(room, query));
+      }, 'row b-item');
+      return {item, row};
+    });
+  }
+  const searchPanel = all => BonSearch.field('b-search',
+    all ? 'Search all rooms' : 'Search this room',
+    all ? 'Item, room or status' : 'Item or status') +
+    '<div id="b-found" class="b-stack" hidden></div>';
+  function inventory(query = '') {
+    const entries = searchRows(items, null);
     const list = rooms.map((room, i) => {
       const count = items.filter(item => item.room === i && !item.closed).length;
       const current = latest?.room === i;
       return button('<span>' + room + '<small>' + count + (count === 1 ? ' item' : ' items') + '</small></span>',
         () => roomView(i),current ? 'row b-current' : 'row');
     }).join('');
-    screen('My belongings', picture('4','b-hero','Rose’s house with the rooms open to view.') +
+    screen('My belongings', searchPanel(true) + '<div id="b-browse" class="b-body">' +
+      picture('4','b-short','Rose’s house with the rooms open to view.') +
       (latest ? note((latest.closed ? 'See the note for ' : 'Find ') + '<strong>' + escape(latest.name) + '</strong> in ' + rooms[latest.room] + '.') : hint('Pick a room to look inside.')) +
-      grid(list) + primary('＋ Add something', () => camera(0)),home);
+      grid(list) + '</div>' + primary('＋ Add something', () => camera(0)),home);
+    searchItems(entries, null, query);
   }
   // One fictional response per offer, from a person who can see that offer.
   function requests(item) {
@@ -345,9 +387,10 @@
       return [{key,name:people[person]}];
     });
   }
-  function roomView(room) {
+  function roomView(room, query = '') {
     const members = items.filter(item => item.room === room);
     if (members.includes(latest)) members.unshift(members.splice(members.indexOf(latest),1)[0]);
+    const entries = searchRows(members, room);
     const rows = entries => entries.map(item => button(summary(item), () => details(item), 'row b-item')).join('');
     const current = members.filter(item => !item.closed);
     const past = members.filter(item => item.closed);
@@ -359,12 +402,15 @@
         'See ' + offer.name + '’s request to ' + verbs[offer.key] + ' it';
       return button(text, () => requestView(first,offer,() => roomView(room)),i ? 'row' : 'primary');
     }).join('');
-    screen(rooms[room], picture(room === 1 ? '5' : '4','b-short') + (cards || hint('Nothing in here yet.')) +
-      (replies ? hint('For ' + escape(first.name)) + replies : button('My belongings', inventory)),inventory);
+    screen(rooms[room], (members.length ? searchPanel(false) : '') +
+      '<div id="b-browse" class="b-body">' + picture(room === 1 ? '5' : '4','b-short') +
+      (cards || hint('Nothing in here yet.')) + (replies ? hint('For ' + escape(first.name)) + replies : '') +
+      '</div>' + button('My belongings', inventory), inventory);
+    if (members.length) searchItems(entries, room, query);
   }
-  function details(item) {
-    if (item.deal) return agreement(item);
-    if (item.closed) return finish(item);
+  function details(item, back = () => roomView(item.room)) {
+    if (item.deal) return agreement(item, back);
+    if (item.closed) return finish(item, back);
     const interested = requests(item);
     const replies = interested.map(req => button('<span>' + req.name + ' asks to ' + verbs[req.key] +
       ' it<small>' + describe(req.key,item.terms[req.key]) + '</small></span>', () => requestView(item,req,() => details(item)))).join('');
@@ -377,7 +423,7 @@
       primary(item.active.length ? 'Change sharing' : 'Choose how to share',() => sharing(item)) +
       button('Edit item or room',() => edit(copy(item),item,() => details(item))) +
       (listing ? link('Take down listing', () => confirmChoice('Make it private?', 'This also clears the practice requests.',
-        'Yes, make private','Keep it listed', () => publish(item,{...item,active:[]}))) : ''), () => roomView(item.room));
+        'Yes, make private','Keep it listed', () => publish(item,{...item,active:[]}))) : ''), back);
   }
   function requestView(item,req,back) {
     const {key,name} = req, term = item.terms[key];
@@ -406,7 +452,7 @@
           primary('See my listing',() => details(item)) + button('My belongings',inventory), () => details(item));
       }),back);
   }
-  function agreement(item) {
+  function agreement(item, back = () => roomView(item.room)) {
     const {key,name,out} = item.deal;
     const returns = key === 'lend' || key === 'rent';
     const label = {sell:'Mark as sold',trade:'Mark as traded',give:'Mark as given away',lend:'Hand it to ' + name,rent:'Hand it to ' + name};
@@ -434,9 +480,9 @@
       (out ? '' : button('Cancel agreement',() => {
         item.deal = null;
         details(item);
-      })) + button('My belongings',inventory), () => roomView(item.room));
+      })) + button('My belongings',inventory), back);
   }
-  function finish(item) {
+  function finish(item, back = () => roomView(item.room)) {
     const {name,key} = item.receipt;
     const happy = item.art === 'lamp' && /lamp/i.test(item.name) && name === 'Ben' && key === 'sell';
     const result = results[key];
@@ -450,7 +496,7 @@
       note('Practice complete. Nothing was posted or exchanged for real.') +
       primary('My belongings', inventory) +
       (item.closed ? '' : button('Offer it again',() => sharing(item))) +
-      button('Write feedback',() => phone.dispatchEvent(new Event('bonivi-feedback'))),() => roomView(item.room));
+      button('Write feedback',() => phone.dispatchEvent(new Event('bonivi-feedback'))),back);
   }
   actions = [];
   reset();

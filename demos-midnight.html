@@ -12,6 +12,7 @@ permalink: /demos/midnight/
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Bon Ivy · Midnight Lab</title>
+<link rel="stylesheet" href="../../finder.css?v=1"><script src="../../finder.js?v=1"></script>
 <link rel="stylesheet" href="../../demo-practice.css">
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -94,6 +95,32 @@ dialog::backdrop{background:#12261eb0}.modalBody{padding:15px 26px 26px}
  .bubble{width:min(var(--size),47vw);height:min(var(--size),47vw)}.field .bubble{width:calc(var(--size)*.76);height:calc(var(--size)*.76);font-size:12px}
  .field .neighbor:first-child{width:100%}.field .bubbles{justify-content:space-around}
  .field{padding:11px}.field .neighbor h3{margin-top:5px}.small{font-size:14px;padding:8px 10px}.miniRow{flex-wrap:wrap}
+}
+.searchRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.location .searchRow{margin-left:6px}
+.personDirectory{margin:14px 0 4px}
+.personDirectory .miniRow{align-items:flex-start;flex-wrap:wrap;gap:6px 12px}
+.personDirectory .miniRow>div{flex:1;min-width:min(100%,175px)}
+.personDirectory small,.boardAlias small{display:block;margin:3px 0}
+.personDirectory .miniRow .plain{font-size:15px;padding:4px 0;justify-content:flex-start;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.personDirectory .miniRow select{width:auto}
+.boardAlias .tag{white-space:nowrap}
+.personDirectory,.lookupRows{max-height:min(60vh,36rem);overflow:auto}
+.lookupRows button{width:100%;border-top:1px solid var(--line);justify-content:space-between;text-align:left;padding:12px 6px;flex-wrap:wrap}
+.lookupRows button[aria-pressed=true]{background:#e5e7d8}
+.lookupRows button small{font-weight:400}
+.filterBox{margin:12px 0}
+.boardSearch{max-width:540px;margin-bottom:10px}
+.boardSearch .bon-find{margin:0 0 .9rem}.boardSearch{min-width:0}
+.lab-notice{margin:16px 0 0;color:var(--rust);font-weight:bold}
+@media(max-width:650px){
+ .location .searchRow{width:100%;justify-content:space-between;margin:0}
+ .location .searchRow .plain{padding:4px 0}
+ .location .searchRow .plain span{display:inline}
+ .selectTitle{width:100%}.selectTitle select{padding-block:0}.selectTitle svg{top:5px}
+ .toolbar .searchRow{gap:2px 12px}.field .neighbor:first-child{width:auto}
+ .personDirectory .miniRow>div{min-width:min(100%,132px)}
+ .personDirectory .miniRow select{padding:8px}
 }
 </style>
 </head>
@@ -219,7 +246,7 @@ dialog::backdrop{background:#12261eb0}.modalBody{padding:15px 26px 26px}
         if(!groups.has(label))groups.set(label,{label,trusted:trusted.has(alias(person,board)),items:[]});
         groups.get(label).items.push(item);
       }
-      return [...groups.values()].sort((a,b)=>a.label.localeCompare(b.label));
+      return [...groups.values()].sort((a,b)=>b.items.length-a.items.length || a.label.localeCompare(b.label));
     }
     function hostBoard(board) {
       return posts.filter(p => p.board === board)
@@ -413,7 +440,11 @@ dialog::backdrop{background:#12261eb0}.modalBody{padding:15px 26px 26px}
       return outcome;
     }
 
-    return Object.freeze({ snapshot, alias, check, act, publicBoard, hostBoard, circles });
+    // Only the local simulation operator may compare names across boards.
+    // This lookup is intentionally absent from the visitor and host interface.
+    const circleLabel = (person, board) => own(labels,board) && own(labels[board],person)
+      ? labels[board][person] : null;
+    return Object.freeze({ snapshot, alias, check, act, publicBoard, hostBoard, circles, circleLabel });
   }
   return Object.freeze({ create, SimulatedMidnight });
 });
@@ -708,6 +739,7 @@ Object.assign(marks,{
 (() => {
 const $=q=>document.querySelector(q);
 const Engine=window.BonIvyLab, Boards=window.BonIvyBoards;
+const {field,matches}=window.BonSearch;
 const btn=(a,l,i='',c='btn',attrs='')=>`<button type="button" class="${c}" data-do="${esc(a)}" ${attrs}>${ic(i)}${l}</button>`;
 const option=(k,label,val)=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(label)}</option>`;
 const options=(items,val)=>Object.entries(items).map(([k,v])=>option(k,v.name||v,val)).join('');
@@ -725,10 +757,69 @@ const profile=()=>local().people[person];
 const draft=()=>drafts[person];
 const announce=msg=>{$('#announce').textContent=msg};
 const activeBan=()=>local().sanctions.find(row=>row.person===person&&row.board===board&&row.status!=='restored');
+const count=(n,noun)=>n+' '+noun+(n===1?'':'s');
+const terms=(...text)=>'data-terms="'+esc(text.join(' '))+'"';
+const findField=(id,label,example)=>'<div class="filterBox">'+field(id,label,example)+'</div>';
+function listen(id,apply,value=''){
+  const input=$('#'+id), status=$('#'+id+'-status');
+  if(!input)return;
+  input.oninput=()=>{status.textContent=apply(input.value.trim())};
+  input.value=value;
+  if(value)input.dispatchEvent(new Event('input',{bubbles:true}));
+  else input.oninput();
+}
+function filterRows(id,selector,noun,initial='',afterFilter){
+  const rows=[...document.querySelectorAll(selector)];
+  listen(id,q=>{
+    let visible=0;
+    for(const row of rows){
+      row.hidden=!matches(q,row.dataset.terms);
+      if(!row.hidden)visible++;
+    }
+    afterFilter?.();
+    return !q?'':visible?count(visible,noun)+' found':'No matches. Try another word.';
+  },initial);
+}
+function boardSearch(){
+  const choices=Object.entries(local().boards).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+  modal('Shop boards','Find a board',field('shopSearch','Search by shop name','Try Juniper')+
+    '<div class="lookupRows">'+choices.map(([key,v])=>btn('selectBoard:'+key,
+      esc(v.name)+(key===board?'<small>Current board</small>':''),'','plain',
+      terms(v.name)+' aria-pressed="'+(key===board)+'"')).join('')+'</div>');
+  filterRows('shopSearch','.lookupRows button','board');
+  $('#shopSearch').focus();
+}
+function selectBoard(key){
+  if(!Object.hasOwn(Boards.codes,key))return;
+  close();board=key;past=false;notice=null;render();$('#venue').focus();
+  announce('Selected '+local().boards[board].name);
+}
+function choosePerson(){
+  const s=local(),labView=role==='lab';
+  const choices=labView?operatorDirectory(s).map(p=>({
+    key:p.key,name:p.name,label:p.profiles.map(row=>row.label).join(' · '),
+    codes:p.profiles.map(row=>row.alias).join(' '),total:p.posts.length
+  })):personOptions(s);
+  modal('Practice only','Choose a neighbor',field('personSearch',labView?'Name, pseudonym or host code':'Name or local pseudonym','Try Sparrow')+
+    '<div class="lookupRows">'+choices.map(({key,name,label,codes='',total})=>
+      btn('selectPerson:'+key,esc(name)+' · '+esc(label)+'<small>'+count(total,'post')+(labView?'':' here')+'</small>','','plain',
+        terms(name,label,codes)+' aria-pressed="'+(key===person)+'"')).join('')+'</div>');
+  filterRows('personSearch','.lookupRows button','neighbor');
+  $('#personSearch').focus();
+}
+function personOptions(s){
+  const totals=new Map();
+  for(const past of [false,true])for(const g of here().circles(past))
+    totals.set(g.label,(totals.get(g.label)||0)+g.items.length);
+  return Object.entries(s.people).map(([key,p])=>{
+    const label=engine.circleLabel(key,board);
+    return {key,name:p.name,label,total:totals.get(label)||0};
+  }).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+}
 function begin(){
   engine=Engine.create();
   bridge=Boards.connect(engine);
-  role='visitor'; person='ivy'; board='cafe'; past=false; notice=null;
+  role='visitor'; person='ivy'; board='cafe'; past=false; notice=null;work.dataset.scope='';
   drafts={ivy:firstDraft(),bones:{...firstDraft(),title:'A spare garden stool',details:'Free to a good home. Collect it at the garden club swap table.'},rosa:{...firstDraft(),title:'Looking for a fiddle player',details:'Our trio needs a fourth. We rehearse at the community hall on Thursdays.'}};
   function seed(where,who,title,details,days,art='none',intro=''){
     const r=bridge.at(Boards.codes[where]).submit(who,{title,details,days,art,intro,consent:art!=='none'});
@@ -755,16 +846,37 @@ function begin(){
 }
 function render(){
   const s=local();
+  const scope=role+'-'+board+'-'+(role==='poster'?person:'');
+  const saved={};
+  if(work.dataset.scope===scope)for(const el of work.querySelectorAll('input[type="search"]'))saved[el.id]=el.value;
+  work.dataset.scope=scope;
   $('#top').innerHTML=`<div class="brand">${logo}Bon Ivy</div><span class="subbrand">${ic('moon')} Midnight Lab</span>
     <div class="clock">${btn('day','Day '+s.day,'day','plain','aria-label="Day '+s.day+', change practice time"')}${btn('advance:1','Next day','next','btn lineBtn small')}${btn('reset','<span>Reset</span>','reset','plain','aria-label="Reset lab"')}</div>`;
   $('#intro').hidden=role!=='visitor';
   $('#start').innerHTML=btn('tour:0','Try Ivy’s story '+ic('arrow'))+btn('examples','Run checks','tests','plain');
   $('#roles').innerHTML=roles.map(([k,label,i])=>btn('role:'+k,label,i,'tab',`aria-pressed="${role===k}"`)).join('');
   const msg=notice?`<div role="status" class="result ${notice.ok?'ok':'warn'}">${ic(notice.ok?'check':'alert')}<div>${esc(notice.message)}${notice.link||''}</div>${btn('dismiss','','close','plain','aria-label="Dismiss update"')}</div>`:'';
-  const loc=`<div class="location"><div class="selectTitle"><select id="venue" aria-label="Choose a board">${options(s.boards,board)}</select>${ic('down')}</div>${btn('qr','<span>Board QR</span>','qr','plain','aria-label="Board QR"')}</div>`;
-  const toolbar=role==='lab'?'':`<div class="between toolbar">${loc}${role==='visitor'?`<div class="row"><div class="switch">${['Current','Past'].map((v,i)=>btn('past:'+i,v,'','pick',`aria-pressed="${!!i===past}"`)).join('')}</div>${btn('role:poster','Post a notice','plus','btn small')}</div>`:role==='poster'?`<label class="row">Posting as <select id="person">${options(s.people,person)}</select></label>`:tag('Host view · aliases only','ink')}</div>`;
+  const loc=`<div class="location"><div class="selectTitle"><select id="venue" aria-label="Choose a board">${options(s.boards,board)}</select>${ic('down')}</div><div class="searchRow">${btn('findBoard','Find a board','search','plain')}${btn('qr','<span>Board QR</span>','qr','plain','aria-label="Board QR"')}</div></div>`;
+  const toolbar=role==='lab'?'':`<div class="between toolbar">${loc}${role==='visitor'?`<div class="row"><div class="switch">${['Current','Past'].map((v,i)=>btn('past:'+i,v,'','pick',`aria-pressed="${!!i===past}"`)).join('')}</div>${btn('role:poster','Post a notice','plus','btn small')}</div>`:role==='poster'?`<div class="searchRow"><label class="row">Posting as <select id="person">${personOptions(s).map(p=>option(p.key,p.name,person)).join('')}</select></label>${btn('findPerson','Find a neighbor','search','plain')}</div>`:tag('Host view · aliases only','ink')}</div>`;
   work.innerHTML=msg+toolbar+({visitor,poster,host,lab})[role](s);
-  if(role==='poster')refreshDraft();
+  if(role==='visitor'){
+    const groups=here().circles(past);
+    listen('visitorSearch',q=>filterVisitors(groups,q),saved.visitorSearch);
+  }else if(role==='poster'){
+    refreshDraft();
+    filterRows('mySearch','#ownPosts [data-terms]','notice',saved.mySearch);
+  }else if(role==='host'){
+    filterRows('hostSearch','#hostLists [data-terms]','result',saved.hostSearch,()=>{
+      for(const total of work.querySelectorAll('[data-host-count]')){
+        const group=total.closest('section');
+        total.textContent=group.querySelectorAll('article:not([hidden])').length;
+      }
+    });
+  }else if(role==='lab'){
+    filterRows('credentialSearch','.personDirectory [data-terms]','neighbor',saved.credentialSearch);
+    filterRows('codeSearch','.boardAlias','board',saved.codeSearch);
+    filterRows('logSearch','.event[data-terms]','action',saved.logSearch);
+  }
 }
 function show(view,info=null){
   notice=info; role=view; render();
@@ -793,26 +905,38 @@ function card(p,day,archived=false,clickable=true) {
 function bubbles(groups,story=false){
  return '<div class="bubbles">'+groups.map(g=>{
    const count=g.items.length,size=Math.min(214,86+13*Math.sqrt(count));
-   return `<div class="neighbor"><button class="bubble ${g.trusted?'trusted':''}" style="--size:${size}px" data-do="${story?'storyOpen':'open'}:${g.label}" aria-label="${g.label}, ${count} notices, ${g.trusted?'trusted':'unmarked'}"><b>${count}</b><span>${count===1?'notice':'notices'}</span></button><h3>${g.label}</h3><small>${g.trusted?'✓ Trusted here':'Unmarked'}</small></div>`;
+   return `<div class="neighbor"><button class="bubble ${g.trusted?'trusted':''}" style="--size:${size}px" data-do="${story?'storyOpen':'open'}:${g.label}" aria-label="${g.label}, ${count} ${count===1?'notice':'notices'}, ${g.trusted?'trusted':'unmarked'}"><b>${count}</b><span>${count===1?'notice':'notices'}</span></button><h3>${g.label}</h3><small>${g.trusted?'✓ Trusted here':'Unmarked'}</small></div>`;
  }).join('')+'</div>';
 }
-function visitor(s){
- const groups=here().circles(past);
- return `<section class="field"><div class="between"><b>${groups.length} ${groups.length===1?'neighbor':'neighbors'} · ${groups.reduce((n,g)=>n+g.items.length,0)} ${past?'past':'current'} notices</b><div class="smallText">Larger circles have more notices. Green means this host trusts the poster.</div></div>
- ${groups.length?bubbles(groups):'<p>No notices here yet.</p>'}</section>`;
+function visitor(){
+ return `<section class="field"><div class="boardSearch">${field('visitorSearch','Find a neighbor or notice','Pseudonym or keywords')}</div>
+ <div class="between"><b id="visitorTotals"></b><div class="smallText">Most notices first. Green means the host trusts this neighbor.</div></div>
+ <div id="visitorResults"></div></section>`;
 }
-let opened,storyGroup;
-function collection(g){
- opened=g;
- modal(g.trusted?'Trusted here':'Unmarked',g.label+' · '+g.items.length+' notices',
- `<label>Find a notice<input type="search" id="find" placeholder="Search these notices"></label><div id="matches"></div>`);
- filterGroup('');
+const noticeMatch=(q,label,p)=>matches(q,label,p.title,p.details,p.intro);
+function filterVisitors(groups,q){
+  // Only the current board's public labels and visible notices are searchable.
+  const found=q?groups.map(g=>({...g,items:g.items.filter(p=>noticeMatch(q,g.label,p))}))
+    .filter(g=>g.items.length).sort((a,b)=>b.items.length-a.items.length||a.label.localeCompare(b.label)):groups;
+  const n=found.reduce((sum,g)=>sum+g.items.length,0);
+  $('#visitorTotals').textContent=count(found.length,'neighbor')+' · '+n+(past?' past':' current')+(n===1?' notice':' notices');
+  $('#visitorResults').innerHTML=n?bubbles(found):q?'':'<p>No notices here yet.</p>';
+  return !q?'':n?count(n,'notice')+' found':'No matches on this board. Try another word.';
 }
-function filterGroup(q){
- const items=opened.items.slice().reverse().filter(p=>(p.title+' '+p.details).toLowerCase().includes(q.toLowerCase()));
- $('#matches').innerHTML='<p>'+items.length+' found</p>'+items.map(p=>card(p,local().day,past,false)).join('');
+let storyGroup;
+function collection(g,story=false){
+  if(!g)return;
+  const q=story?'':$('#visitorSearch').value;
+  modal(story?'Ivy’s story':g.trusted?'Trusted here':'Unmarked',g.label+' · '+count(g.items.length,'notice'),
+    (story?btn('tour:'+tourStep,'Back to story','','plain'):'')+
+    field('find','Find a notice','Search these notices')+'<div id="matches"></div>');
+  const day=story?(tourStep===3?1:0):local().day;
+  listen('find',text=>{
+    const rows=g.items.filter(p=>noticeMatch(text,g.label,p)).reverse();
+    $('#matches').innerHTML=rows.map(p=>card(p,day,!story&&past,false)).join('');
+    return rows.length?count(rows.length,'notice')+' found':'No matches. Try another word.';
+  },q);
 }
-pop.addEventListener('input',e=>{if(e.target.id==='find')filterGroup(e.target.value)});
 function posterLabel(){
  const id=engine.alias(person,board);
  const p=here().host().notices.find(n=>n.alias===id);
@@ -852,7 +976,8 @@ function poster(s){
       <div id="checks"></div>
       <p class="smallText">${posterLabel()}This board knows ${who.name} as <b>${alias}</b>. A different board sees a different code. Visitors see neither code.</p>
       ${btn('role:lab','Change lab settings '+ic('arrow'),'','linkAction')}</section>
-    <section class="box"><h3>${who.name}’s notices here</h3>${mine.length?mine.map(p=>`<div class="miniRow"><div>${tag(p.status)}<h4>${esc(p.title)}</h4></div>${active(p)?btn('withdraw:'+p.id,'Withdraw','','plain danger'):''}</div>`).join(''):'<p class="smallText">No notices yet on this board.</p>'}</section>
+    <section class="box" id="ownPosts"><h3>${who.name}’s notices here</h3>
+    ${mine.length?findField('mySearch','Search my notices','Title, words or status')+mine.map(p=>`<div class="miniRow" ${terms(p.title,p.details,p.status)}><div>${tag(p.status)}<h4>${esc(p.title)}</h4></div>${active(p)?btn('withdraw:'+p.id,'Withdraw','','plain danger'):''}</div>`).join(''):'<p class="smallText">No notices yet on this board.</p>'}</section>
     </div>
   </div>`;
 }
@@ -864,37 +989,98 @@ function refreshDraft(){
 function host(s){
   const policy=s.boards[board], {notices,suspensions}=here().host();
   const pending=notices.filter(r=>r.status==='pending').reverse(), live=notices.filter(r=>r.status==='live').reverse();
+  const totals=new Map();
+  for(const past of [false,true])for(const group of here().circles(past))
+    totals.set(group.label,(totals.get(group.label)||0)+group.items.length);
+  const circles=Array.from(new Map(notices.map(p=>[p.alias,p])).values())
+    .sort((a,b)=>(totals.get(b.label)||0)-(totals.get(a.label)||0)||a.label.localeCompare(b.label));
+  const labels=new Map(circles.map(p=>[p.alias,p.label]));
   function row(p){
     const wait=p.status==='pending',blocked=suspensions.some(r=>r.alias===p.alias);
-    return `<article class="moderate"><div class="between">${tag(p.label+' · '+p.alias,'ink')}<span class="duration">Ends day ${p.ends}</span></div>
+    return `<article class="moderate" ${terms(p.label,p.alias,p.title,p.details,p.intro,p.status)}><div class="between">${tag(p.label+' · '+p.alias,'ink')}<span class="duration">Ends day ${p.ends}</span></div>
       <h3>${esc(p.title)}</h3><p class="userText">${esc(p.details)}</p>
       ${p.art!=='none'?`<details><summary>View artwork and permission</summary>${artworkBlock(p.art)}<p class="userText">${esc(p.intro)}</p><b>${p.consent?'Permission declared':'No declaration'}</b></details>`:''}
       <div class="row">${wait?btn('approve:'+p.id,'Approve','check','btn small')+btn('reject:'+p.id,'Decline','','plain danger'):btn('remove:'+p.id,'Remove notice','','btn small lineBtn')}
       ${blocked?tag('Suspended','bad'):btn('suspend:'+p.alias,'Suspend poster','','plain danger')}</div></article>`;
   }
-  return `<div class="split"><div class="stack">
-    <section class="box"><h2>Waiting for review (${pending.length})</h2>${pending.length?pending.map(row).join(''):'<p>No notices waiting. Turn on host review to try it with the next submission.</p>'}</section>
-    <section class="box"><h2>On the board (${live.length})</h2>${live.map(row).join('')||'<p>No live notices here.</p>'}</section>
+  return `<div class="boardSearch">${field('hostSearch','Find notices and neighbors here','Pseudonym, code or words')}</div>
+    <div class="split" id="hostLists"><div class="stack">
+    <section class="box"><h2>Waiting for review (<span data-host-count>${pending.length}</span>)</h2>${pending.length?pending.map(row).join(''):'<p>No notices waiting. Turn on host review to try it with the next submission.</p>'}</section>
+    <section class="box"><h2>On the board (<span data-host-count>${live.length}</span>)</h2>${live.map(row).join('')||'<p>No live notices here.</p>'}</section>
   </div><div class="stack">
-    <section class="box"><h2>Circle colors</h2><p>Mark a neighbor green on this board. Unmarked circles stay neutral.</p>${Array.from(new Map(notices.map(p=>[p.alias,p])).values()).map(p=>`<div class="miniRow"><b>${p.label}</b>${btn('trust:'+p.alias,p.trusted?'Clear trust':'Mark trusted','','btn small '+(p.trusted?'lineBtn':''))}</div>`).join('')}</section>
+    <section class="box"><h2>Circle colors</h2><p>Mark a neighbor green on this board. Unmarked circles stay neutral.</p>${circles.map(p=>`<div class="miniRow" ${terms(p.label,p.alias)}><div><b>${esc(p.label)}</b><br><small>${count(totals.get(p.label)||0,'post')} · ${esc(p.alias)}</small></div>${btn('trust:'+p.alias,p.trusted?'Clear trust':'Mark trusted','','btn small '+(p.trusted?'lineBtn':''))}</div>`).join('')}</section>
     <section class="box"><h2>Board rules</h2><div class="fields">
       <label class="tick"><input type="checkbox" id="review" ${policy.review?'checked':''}>Review new notices before they appear</label>
       <div class="smallText">No posting limit. Use moderation only for offensive or illegal content.</div>
       ${btn('policy','Save board rules','check','btn small')}
     </div></section>
     <section class="box"><h2>Suspensions &amp; appeals</h2><p class="smallText">A suspension stops new posts here. Remove a live notice separately. Other boards make their own decisions.</p>
-      ${suspensions.map(b=>`<div class="moderate">${tag(b.alias,'ink')} ${tag(b.status,'bad')}<p>${esc(b.reason)}</p>${b.appeal?`<p class="userText"><b>Appeal</b> · ${esc(b.appeal)}</p>`:''}
+      ${suspensions.map(b=>`<div class="moderate" ${terms(b.alias,labels.get(b.alias)||'',b.reason,b.appeal,b.status)}>${tag([labels.get(b.alias),b.alias].filter(Boolean).join(' · '),'ink')} ${tag(b.status,'bad')}<p>${esc(b.reason)}</p>${b.appeal?`<p class="userText"><b>Appeal</b> · ${esc(b.appeal)}</p>`:''}
       ${btn('restore:'+b.alias,'Restore access','check','btn small')}</div>`).join('')||'<p><b>No active suspensions</b></p>'}</section>
   </div></div>`;
 }
 
+// Only Lab controls can link the fictional characters across venues. Count
+// each live or publicly archived notice once. Pending notices that expired
+// before review and notices taken down are absent from both projections.
+function operatorDirectory(s){
+  const entries=Object.entries(s.people).map(([key,p])=>{
+    const profiles=Object.entries(s.boards).map(([place,v])=>({
+      shop:v.name,label:engine.circleLabel(key,place),alias:engine.alias(key,place)
+    }));
+    return {key,...p,profiles,posts:[]};
+  });
+  const authors=new Map(entries.map(row=>[row.key,row]));
+  const owners=new Map(s.posts.map(p=>[p.id,p.person]));
+  Object.keys(s.boards).forEach((place,i)=>{
+    for(const archived of [false,true]){
+      for(const article of engine.publicBoard(place,{past:archived})){
+        const author=authors.get(owners.get(article.id));
+        author.posts.push({...article,...author.profiles[i],archived});
+      }
+    }
+  });
+  return entries.sort((a,b)=>b.posts.length-a.posts.length||a.name.localeCompare(b.name));
+}
+function credentialRow({key,name,credential,profiles,posts}){
+  const names=profiles.map(p=>p.label);
+  return `<div class="miniRow" ${terms(name,...names,...profiles.map(p=>p.alias))}>
+    <div><b>${esc(name)}</b> · ${count(posts.length,'post')}
+      <small>${names.map(esc).join(' · ')}</small>
+      ${posts.length?btn('posts:'+key,'View posts','','plain','aria-label="View posts by '+esc(name)+'"'):''}</div>
+    <select aria-label="${esc(name)}’s practice credential" data-who="${key}">${options(credentials,credential)}</select>
+  </div>`;
+}
+function operatorPosts(key){
+  const s=local(), entry=operatorDirectory(s).find(row=>row.key===key);
+  if(!entry)return;
+  const q=$('#credentialSearch').value.trim();
+  const filter=q && !matches(q,entry.name) && entry.profiles.some(p=>matches(q,p.label,p.alias))?q:'';
+  const rows=entry.posts.sort((a,b)=>Number(a.archived)-Number(b.archived)||b.created-a.created);
+  modal('Lab controls · Practice only',entry.name+' · '+count(rows.length,'post'),
+    field('findPosts','Search these posts','Pseudonym, shop or words')+
+    '<div id="operatorResults"></div>');
+  listen('findPosts',text=>{
+    // A search carried over from the directory is for a pseudonym. For
+    // example, Juniper the poster need not post at Juniper Bookshop.
+    const found=rows.filter(p=>filter && text===filter ? matches(text,p.label,p.alias) :
+      matches(text,p.label,p.alias,p.shop,p.title,p.details,p.intro,p.archived?'Past':'Current'));
+    $('#operatorResults').innerHTML=found.map(p=>
+      `<div class="lab-notice">${esc(p.label)} · ${esc(p.shop)} · ${p.archived?'Past':'Current'}</div>`+
+      card(p,s.day,p.archived,false)).join('');
+    return found.length?count(found.length,'post')+' found':'No matches. Clear the search to see all posts.';
+  },filter);
+}
 function lab(s){
+  const directory=operatorDirectory(s);
   const rows=s.log.slice(0,s.log.length-historyStart);
   return `<div class="between toolbar"><h2>Lab controls</h2><div class="row">${btn('tour:0','Try Ivy’s story','learn','plain')}${btn('examples','Run checks','tests','btn small')}</div></div>
   <div class="split lab"><div class="stack">
-    <section class="box"><h2>Practice credentials</h2>
-      <p>Set a neighbor’s status. Only a valid credential can pass a new posting or approval check. Existing live notices stay up.</p>
-      ${Object.keys(s.people).map(k=>`<label class="miniRow">${s.people[k].name}<select data-who="${k}">${options(credentials,s.people[k].credential)}</select></label>`).join('')}
+    <section class="box" id="credentials"><h2>Practice credentials</h2>
+      <p>Most posts first. Counts include current and past public notices on all practice boards.</p>
+      ${field('credentialSearch','Find a neighbor','Name, pseudonym or host code')}
+      <div class="personDirectory">${directory.map(credentialRow).join('')}</div>
+      <p class="smallText">Only Lab controls can link these pseudonyms across boards. A valid credential is needed to post or approve a notice. Changing it leaves live notices up.</p>
       ${btn('role:poster','Try posting '+ic('arrow'),'','linkAction')}</section>
     <section class="box checkBox"><div class="eyebrow">${ic('moon')} Simulated Midnight</div>
       <h2>${s.providerOnline?'Online':'Offline'}</h2>
@@ -907,11 +1093,12 @@ function lab(s){
   <div class="stack">
     <section class="box">
     <h2>What each board sees</h2><p>Compare the host codes for one neighbor. Only the lab operator sees this whole table.</p>
-    <label>Neighbor <select id="person">${options(s.people,person)}</select></label>
-    ${Object.entries(s.boards).map(([k,v])=>`<div class="miniRow"><span>${v.name}</span>${tag(engine.alias(person,k),'ink')}</div>`).join('')}
+    <div class="searchRow"><label class="row">Neighbor <select id="person">${directory.map(p=>option(p.key,p.name,person)).join('')}</select></label>${btn('findPerson','Choose a neighbor','search','plain')}</div>
+    ${findField('codeSearch','Find a board','Shop name, pseudonym or host code')}
+    ${directory.find(p=>p.key===person).profiles.map(p=>`<div class="miniRow boardAlias" ${terms(p.shop,p.label,p.alias)}><span>${esc(p.shop)}<small>${esc(p.label)}</small></span>${tag(p.alias,'ink')}</div>`).join('')}
     <div class="smallText">These are fixed examples. There is no real identity check or privacy proof. Text or artwork can still identify someone.</div></section>
     <section class="box"><h2>Recent actions</h2><p class="smallText">Newest first · This practice session only</p>
-    ${rows.length?rows.slice(0,25).map(r=>`<div class="event"><div class="eyebrow ${r.ok?'good':'rust'}">Day ${r.day} · ${esc(r.type)} ${r.board?' · '+esc(s.boards[r.board].name):''}</div>${esc(r.message)}</div>`).join(''):'<p>Post a notice or change a setting to begin.</p>'}
+    ${rows.length?findField('logSearch','Search actions','Day, board or action')+rows.map(r=>`<div class="event" ${terms('Day '+r.day,r.type,r.board?s.boards[r.board].name:'',r.message)}><div class="eyebrow ${r.ok?'good':'rust'}">Day ${r.day} · ${esc(r.type)} ${r.board?' · '+esc(s.boards[r.board].name):''}</div>${esc(r.message)}</div>`).join(''):'<p>Post a notice or change a setting to begin.</p>'}
     </section></div></div>`;
 }
 function modal(eyebrow,title,body){
@@ -939,7 +1126,8 @@ function tour(n){
 function examples(){
   const rows=window.runBonIvyExamples(Engine), total=rows.filter(r=>r.ok).length;
   modal('Practice results',total+' of '+rows.length+' checks passed',
-    `<p>Each check uses a fresh village. Open a result to compare the rule with what happened.</p>${rows.map(row=>`<details class="exampleCheck"><summary class="${row.ok?'good':'rust'}">${esc(row.title)} · ${row.ok?'Pass':'Failed'}</summary><p><b>Expected</b> &nbsp;${esc(row.expected)}</p><p><b>Observed</b> &nbsp;${esc(row.observed)}</p></details>`).join('')}<div class="steps">${btn('close','Done','check')}</div>`);
+    `<p>Each check uses a fresh village. Open a result to compare the rule with what happened.</p>${findField('checksSearch','Search checks','Topic or result')}${rows.map(row=>`<details class="exampleCheck" ${terms(row.title,row.expected,row.observed,row.ok?'Pass':'Failed')}><summary class="${row.ok?'good':'rust'}">${esc(row.title)} · ${row.ok?'Pass':'Failed'}</summary><p><b>Expected</b> &nbsp;${esc(row.expected)}</p><p><b>Observed</b> &nbsp;${esc(row.observed)}</p></details>`).join('')}<div class="steps">${btn('close','Done','check')}</div>`);
+  filterRows('checksSearch','.exampleCheck','check');
 }
 function qr(){
   const code=Boards.codes[board];
@@ -1002,6 +1190,11 @@ function doAction(action){
         `<p>${past?'The artwork and introduction have expired. ':''}The board shows the notice, place and dates. The poster’s credential and host code stay off the public board.</p><details><summary>See the exact public data</summary><pre>${esc(JSON.stringify(p,null,2))}</pre></details>`);
       break;
     }
+    case 'findBoard':boardSearch();break;
+    case 'selectBoard':selectBoard(val);break;
+    case 'findPerson':choosePerson();break;
+    case 'selectPerson':close();person=val;notice=null;render();$('#person').focus();break;
+    case 'posts':if(role==='lab')operatorPosts(val);break;
     case 'qr':qr();break;
     case 'readCode':readCode($('#qrCode').value);break;
     case 'day':modal('Practice clock','Day '+local().day,`<p>Skip ahead to watch notices expire. A reset brings back the sample board and clears your changes.</p><div class="row">${[1,3,7,30].map(n=>btn('advance:'+n,'+ '+n+(n===1?' day':' days'),'','btn small')).join('')}</div>`);break;
@@ -1018,7 +1211,7 @@ function doAction(action){
     case 'preview':preview();break;
     case 'submit':post();break;
     case 'open':collection(here().circles(past).find(g=>g.label===val));break;
-    case 'storyOpen':modal('Ivy’s story','Sparrow',btn('tour:'+tourStep,'Back to story')+storyGroup.items.map(p=>card(p,tourStep===3?1:0,false,false)).join(''));break;
+    case 'storyOpen':collection(storyGroup,true);break;
     case 'trust':change({type:'trust',board,alias:val,value:!here().host().notices.find(p=>p.alias===val).trusted});break;
     case 'reject':case 'remove':modal('Host review','Choose a reason',reasonPicker()+'<p id="reasonError"></p>'+btn('moderate:'+key+'_'+val,'Confirm'));break;
     case 'moderate':{
@@ -1061,12 +1254,20 @@ function edit(el){
 work.addEventListener('input',e=>{if(role==='poster')edit(e.target)});
 work.addEventListener('change',e=>{
   const el=e.target;
-  if(el.id==='venue'){board=el.value;past=false;notice=null;render();announce('Selected '+local().boards[board].name);}
+  if(el.id==='venue')selectBoard(el.value);
   else if(el.id==='person'){person=el.value;notice=null;render();}
   else if(el.dataset.who)change({type:'credential',person:el.dataset.who,value:el.value});
   else if(role==='poster')edit(el);
 });
+function credentialsLink(){
+  if(location.hash!=='#credentials')return;
+  close();
+  if(role!=='lab'){role='lab';render()}
+  $('#credentialSearch').focus();
+}
+window.addEventListener('hashchange',credentialsLink);
 begin();
+credentialsLink();
 })();
 
 </script>

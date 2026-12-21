@@ -11,6 +11,7 @@ permalink: /demos/village/
 <meta name="robots" content="noindex">
 <title>Bon Ivy · Community Board</title>
 <meta name="theme-color" content="#fcf7eb">
+<link rel="stylesheet" href="../../finder.css?v=1"><script src="../../finder.js?v=1"></script>
 <link rel="stylesheet" href="../../demo-practice.css">
 <style>
 :root{--ink:#33291e;--ink2:#625441;--paper:#fcf7eb;--sheet:#fffdf5;--pine:#225346;--leaf:#366353;--clay:#9c4628;--rule:#cdbea3;--gold:#975f15;--serif:Fraunces,Georgia,serif;--sans:DM,Arial,sans-serif;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:16px;line-height:1.45}
@@ -42,8 +43,14 @@ h1 em{color:var(--pine);font-weight:400}
 .hero .actions{margin-top:22px}.hero .btn{min-height:51px;padding-inline:23px}
 .board{padding:26px 0 42px;border-top:1px solid #b4a583}
 .board .between{margin-bottom:16px}
-.search{display:flex;align-items:center;gap:9px;border:1px solid var(--rule);border-radius:30px;padding:0 14px;background:#fffcf4;width:252px;color:var(--ink2)}
-.search input{width:100%;border:none;background:none;min-width:0;padding:11px 0;outline:none;font-size:1rem}.search:focus-within{outline:2px solid var(--pine)}input::placeholder,textarea::placeholder{color:#766850}
+.findNotes{min-width:0;width:min(100%,28rem)}.book .findNotes{width:min(100%,36rem)}
+input::placeholder,textarea::placeholder{color:#766850}
+.directory{margin:0 0 1.2rem}.directory .small{margin-bottom:.5rem}
+.choices{display:flex;gap:.5rem;flex-wrap:wrap;max-height:16rem;overflow:auto;padding:.4rem;margin:-.4rem}
+.choices .chip{overflow-wrap:anywhere;max-width:100%}
+#placement-options{max-height:13rem;overflow:auto;padding-inline:.45rem}
+#placement-options .consent{margin:.5rem 0;min-height:42px;align-items:center}
+@media(max-width:740px){.board .findNotes{width:100%}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 21px}.chip{border:1px solid var(--rule);border-radius:22px;padding:8px 16px;background:transparent;color:#504635;font-size:.95rem;min-height:41px}
 .chip:hover{background:#f2ebda}.chip[aria-pressed=true]{color:white;background:var(--pine);border-color:var(--pine)}
 .chip svg{width:18px;height:18px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
@@ -83,7 +90,7 @@ select{appearance:none;padding-right:35px;background-image:linear-gradient(45deg
 .hero h1{font-size:clamp(2rem,6.6vw,3.1rem);width:54%;margin:10px 0 0}.hero .words{padding:22px 0 21px}.hero p{margin:16px 0 0;font-size:1.02rem;max-width:100%}.hero .actions{margin-top:16px;flex-wrap:nowrap;gap:9px}.hero .btn{font-size:1rem;flex:1;padding:10px 7px;min-height:48px;gap:6px}
 .board{padding-top:20px}.board .between{flex-wrap:wrap;margin-bottom:12px}.board .card .between{margin:0}.chips{gap:6px;margin-bottom:15px}.chip{padding:7px 12px;font-size:.9rem;min-height:37px;gap:5px}.chip svg{width:16px;height:16px}.foot{gap:5px}.foot .small{width:100%}
 }
-@media(max-width:600px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px 18px}.card h3{margin-top:10px}.board .search{width:100%;background:var(--sheet);border-radius:8px}.inside{padding:17px}.top{padding:7px 9px 7px 17px}nav button .navword{display:none}nav button:first-child svg{display:block}nav button:first-child,nav button:nth-child(2){width:37px}.titleline{flex-wrap:wrap}.noteRow{gap:8px}nav{gap:5px}.hero h1{font-size:clamp(1.9rem,7vw,2.5rem)}.preview .art{height:clamp(128px,38vw,186px)}.btn{padding:11px 14px}.hero .strap{font-size:.67rem}.hero h1 br{display:none}.hero h1 em{display:block}.hero .words{padding-top:18px}.hero .btn{font-size:.95rem}.board h2{font-size:1.74rem}.hero h1{width:50%}}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:12px}.card{padding:17px 18px}.card h3{margin-top:10px}.inside{padding:17px}.top{padding:7px 9px 7px 17px}nav button .navword{display:none}nav button:first-child svg{display:block}nav button:first-child,nav button:nth-child(2){width:37px}.titleline{flex-wrap:wrap}.noteRow{gap:8px}nav{gap:5px}.hero h1{font-size:clamp(1.9rem,7vw,2.5rem)}.preview .art{height:clamp(128px,38vw,186px)}.btn{padding:11px 14px}.hero .strap{font-size:.67rem}.hero h1 br{display:none}.hero h1 em{display:block}.hero .words{padding-top:18px}.hero .btn{font-size:.95rem}.board h2{font-size:1.74rem}.hero h1{width:50%}}
 @media(max-width:370px){.hero .btn svg{display:none}nav .mini{font-size:.8rem}.brand{font-size:1.52rem}.hero h1{font-size:1.74rem}.hero .strap{font-size:.61rem}.chip{padding-inline:9px}.hero .words p{font-size:.96rem}nav .mini svg{width:17px}}
 @media(max-width:740px){.hero .city{display:none}.hero .strap{font-size:.76rem}.preview .art{height:clamp(124px,35vw,162px);top:5px}.hero h1{width:51%;min-height:calc(clamp(124px,35vw,162px) - 39px)}.hero h1 br{display:none}.hero h1 em{display:block}.hero .words{padding-bottom:24px}.hero p{margin-top:19px}}
 @media(max-width:374px){.hero .strap{font-size:.68rem}.page{width:92%}nav button:first-child,nav button:nth-child(2){width:31px}nav{gap:3px}.brand{font-size:1.43rem}.brand svg{width:24px}.chip{font-size:.88rem}}
@@ -127,7 +134,7 @@ const marks={
 const ic=k=>k?'<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+marks[k]+'"/></svg>':'';
 const logo='<svg viewBox="0 0 42 46" aria-hidden="true" fill="currentColor"><path d="M6 44Q22 34 22 9M17 32 9 19M20 25Q24 21 35 17M19 30l12-1" stroke="currentColor" stroke-width="2" fill="none"/><path d="M22 15Q9 6 25 0q7 11-3 15M16 28Q1 28 3 12q15 2 13 16M22 23Q23 9 40 10 38 24 22 23M20 30Q28 22 38 34q-10 7-18-4M11 39Q1 39 0 29q10-1 11 10"/></svg>';
 const btn=(a,l,i='',cls='btn',attr='')=>'<button type="button" class="'+cls+'" data-a="'+esc(a)+'" '+attr+'>'+ic(i)+l+'</button>';
-const cats={all:'All notes',flyer:'Café boards',help:'Help',goods:'Buy & trade',learn:'Learn & teach',kind:'Neighbor news'};
+const cats={all:'All notes',flyer:'Café boards',neighbors:'Neighbors',help:'Help',goods:'Buy & trade',learn:'Learn & teach',kind:'Neighbor news'};
 const posts=[
  ['ivy','help','Ivy','','Needs a hand','Could you feed my cat?','Just one visit on Saturday. Churro will tell you he hasn’t eaten in a week. He’s lying.','15 min',15,'pets','Offer to help','I can help on Saturday. Let’s talk about what Churro needs.','I’d love that. Churro has already asked for a second opinion on portion sizes.'],
  ['mateo','learn','Mateo','Ivy','Can teach','Fix a wobbly chair','Bring a chair to the repair table. I’ll show you how to fix a loose joint and let you do the work.','Free · 1 hour',60,'skills','Ask Ivy for an introduction','I’d love to learn how to fix my own chair. Would you introduce us?','I asked Mateo and he’s happy to meet at the repair table. He’ll bring the clamps.'],
@@ -146,6 +153,9 @@ const readableModes = new Set([...modes,'Encouragement']);
 const draftDefaults=['Could someone help me with…','I have a little time to help with…','I’m selling… Include a price and condition.','I’m looking for…','I can trade… for…','I can lend or give…','I could show someone how to…','Can someone teach me to…','Something I’d like to share with my neighbors…','Here’s what your help meant to me…','Type your reply…'];
 const initial=()=>({pins:[],demo:{},notes:[]});
 let S=initial(),view='square',filter='all',q='',draft={},pending={},suggest=[],suggestIndex=0,prefs=['any','30','near'],toastTimer;
+let bookQuery='',selectedAuthor='';
+const finder=window.BonSearch;
+const quantity=(n,word)=>n+' '+word+(n===1?'':'s');
 const bytes=t=>new TextEncoder().encode(t).length;
 const clean=s=>String(s).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim();
 function payload(o){return 'Bon Ivy · Neighbor note\n'+o.mode+'\n'+o.body+(o.name?'\nFrom: '+o.name:'')}
@@ -167,27 +177,101 @@ function pin(p){const on=S.pins.includes(p.id);return btn('pin:'+p.id,'','pin','
 function writer(p){return '<div class="writer"><div class="avatar" aria-hidden="true">'+p.name[0]+'</div><div><strong>'+p.name+'</strong><small>'+(p.via?'Through '+p.via:'In your circle')+'</small></div></div>'}
 function card(p){return '<article class="card '+p.cat+'"><div class="between"><div class="cat">'+ic(p.cat)+p.label+'</div>'+pin(p)+'</div><h3>'+btn('post:'+p.id,p.title,'','headline')+'</h3><p>'+p.body+'</p><div class="meta">'+writer(p)+'<span class="terms">'+(S.demo[p.id]?(S.demo[p.id].done?'Completed':'Replied'):p.terms)+'</span></div></article>'}
 function blank(msg){return '<div class="blank"><h3>'+msg+'</h3>'+btn('all','Show all notes','','text')+'</div>'}
+// Search the public card text, never a private reply or an unsent draft.
+const noteMatches=(query,p,...extra)=>finder.matches(query,p.name,p.label,p.body,p.title,p.terms,cats[p.cat],...extra);
+function flyerMatches(n,names){
+ const live=activeArt(n),past=Date.now()>=n.end;
+ return finder.matches(q,n.title,n.place,n.details,...names,timeText(n.start),past?'Past event':n.source||'Community flyer',live?n.art.intro:'','Café boards flyers');
+}
+function boardButtons(indices){
+ return '<div class="choices" role="group" aria-label="Choose a board">'+indices.map(i=>btn('shop:'+i,esc(shops[i]),'','chip',filter==='flyer'&&!q.trim()?'aria-pressed="'+(shop===i)+'"':'')).join('')+'</div>';
+}
+function neighborList(){
+ // Group only by the identity used for these public notes. Never count an
+ // introduction, saved copy or private QR note as a post by a neighbor.
+ const authors=new Map();
+ for(const p of posts){
+   const key=p.authorId||p.id;
+   if(!authors.has(key))authors.set(key,{key,name:p.name,notes:[]});
+   authors.get(key).notes.push(p);
+ }
+ return [...authors.values()].filter(a=>finder.matches(q,a.name))
+   .sort((a,b)=>b.notes.length-a.notes.length||a.name.localeCompare(b.name,'en',{sensitivity:'base'}));
+}
 function fillGrid(){
- const results=posts.filter(p=>(filter==='all'||p.cat===filter)&&[p.name,p.label,p.body,p.title,p.terms,cats[p.cat]].join(' ').toLowerCase().includes(q.toLowerCase().trim()));
- const tiles=results.map(card);
- $('#venues').innerHTML=filter==='flyer'?venuePanel():'';
- if((filter==='all'||(filter==='flyer'&&shop===0))&&[eventNote.title,eventNote.place,eventNote.details,'flyers'].join(' ').toLowerCase().includes(q.trim().toLowerCase()))tiles.splice(filter==='all'?1:0,0,eventCard());
- if(filter==='flyer')localAds.forEach((a,i)=>{if(a.shops.includes(shop)&&[a.title,a.details,a.place,a.source].join(' ').toLowerCase().includes(q.trim().toLowerCase()))tiles.push(boardAd(a,i))});
- $('#results').innerHTML=tiles.join('')||blank('No notes match yet.');
+ const searching=!!q.trim(),flyers=filter==='flyer',all=filter==='all';
+ let panel='',counts=[],tiles=[];
+ if(filter==='neighbors'){
+   const people=neighborList();
+   const selected=people.find(a=>a.key===selectedAuthor);
+   if(people.length){
+     panel='<div class="directory"><p class="small">Most posts first. Choose a name to see just their notes.</p><div class="choices" role="group" aria-label="Neighbors by post count">'+
+       people.map(a=>btn('author:'+a.key,esc(a.name)+' · '+quantity(a.notes.length,'post'),'','chip','aria-pressed="'+(selectedAuthor===a.key)+'"')).join('')+'</div></div>';
+   }
+   tiles=(selected?[selected]:people).flatMap(a=>a.notes.map(card));
+   counts.push(selected?selected.name:quantity(people.length,'neighbor'));
+ }else{
+   tiles=posts.filter(p=>(all||p.cat===filter)&&noteMatches(q,p)).map(card);
+   // Show each public flyer once, even when a search spans several boards.
+   const across=searching&&(all||flyers);
+   if(across){
+     const boards=shops.map((_,i)=>i).filter(i=>finder.matches(q,shops[i]));
+     if(boards.length){
+       panel='<div class="directory"><p class="small">Open a matching board</p>'+boardButtons(boards)+'</div>';
+       counts.push(quantity(boards.length,'board'));
+     }
+   }else if(flyers)panel=venuePanel();
+   if((all||(flyers&&(across||shop===0)))&&flyerMatches(eventNote,[shops[0]]))tiles.splice(all?1:0,0,eventCard());
+   if(flyers||across)localAds.forEach((a,i)=>{
+     if((across||a.shops.includes(shop))&&flyerMatches(a,a.shops.map(j=>shops[j])))tiles.push(boardAd(a,i,across));
+   });
+ }
+ $('#venues').innerHTML=panel;
+ $('#results').innerHTML=tiles.join('')||(!panel||!searching?blank(filter==='neighbors'?'No neighbors match.':'No notes match yet.'):'');
+ counts.push(quantity(tiles.length,'note'));
+ $('#search-status').textContent=searching||filter==='neighbors'?(tiles.length||panel?counts.join(' · '):'No matches. Try a different word.'):'';
+ $('#search').placeholder=filter==='neighbors'?'Name or pseudonym':flyers?'Shop or flyer on any board':all?'Name, topic or shop':'Name or topic';
  document.querySelectorAll('[data-a^="cat:"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.a==='cat:'+filter)))
 }
 function render(){
  header();
  if(view==='book')return book();
  main.innerHTML='<section class="hero"><div class="words"><div class="strap">'+ic('sun')+'<span class="city">Santa Fe &nbsp;·&nbsp;</span> Practice village</div><h1>What brings<br> you <em>here today?</em></h1><p>Ask a neighbor for a hand, trade something you have, or pass along a skill.</p><div class="actions">'+btn('compose','Write a note','write')+btn('match','Find a match','spark','btn light')+'</div></div><div class="preview"><img class="art" alt="Bones gives Ivy a tomato plant at the village fair. Their tiny dog supervises." src="../../neighbors.webp"></div></section>'+
- '<section class="board"><div class="between"><h2>On the board</h2><label class="search">'+ic('search')+'<input type="search" id="search" aria-label="Search notes" placeholder="Search notes" value="'+esc(q)+'"></label></div><div class="chips" role="group" aria-label="Filter by topic">'+Object.entries(cats).map(([c,t])=>btn('cat:'+c,t,c==='all'?'':c==='flyer'?'sun':c,'chip')).join('')+'</div><div id="venues"></div><div id="results" class="grid" aria-live="polite"></div></section>';
- $('#search').oninput=e=>{q=e.target.value;fillGrid()};fillGrid()
+ '<section class="board"><div class="between"><h2>On the board</h2><div class="findNotes">'+finder.field('search','Search notes, neighbors or shops','Name, topic or shop')+'</div></div><div class="chips" role="group" aria-label="Filter by topic">'+Object.entries(cats).map(([c,t])=>btn('cat:'+c,t,c==='all'?'':c==='flyer'?'sun':c==='neighbors'?'':c,'chip')).join('')+'</div><div id="venues"></div><div id="results" class="grid"></div></section>';
+ $('#search').value=q;$('#search').oninput=e=>{q=e.target.value;selectedAuthor='';fillGrid()};fillGrid()
 }
-function go(where){if(modal.open)close();view=where;render();window.scrollTo(0,0)}
+function go(where){if(modal.open)close();selectedAuthor='';bookQuery='';view=where;render();window.scrollTo(0,0)}
 function book(){
- let notes=S.notes.map((n,i)=>'<div class="noteRow"><div><div class="strap">'+(n.incoming?'Received':'You wrote')+(n.name?' · '+esc(n.name):'')+'</div><h3>'+esc(n.mode)+'</h3><p>'+esc(n.body)+'</p></div><div class="actions">'+btn('note:'+i,n.incoming?'Read & reply':'Show QR',n.incoming?'book':'qr','btn mini light')+btn('remove:'+i,'Remove','','text')+'</div></div>').join('');
- let demos=posts.filter(p=>S.demo[p.id]).map(p=>'<div class="noteRow"><div><h3>'+p.name+' · '+p.title+'</h3><p class="small">'+(S.demo[p.id].thanks?'Thanked':S.demo[p.id].done?'Completed':'Replied')+' · Fictional exchange</p></div>'+btn('post:'+p.id,'Open','','btn light mini')+'</div>').join('');
- main.innerHTML='<section class="book"><div class="titleline"><h1>My notebook</h1>'+btn('compose','Write a note','write','btn mini')+'</div><div class="notebox"><div><b>Practice notes</b><div class="small">Reloading or closing the tab clears this notebook.</div></div></div><h2>My QR notes</h2>'+(notes||'<p>Notes you write or choose to keep from a QR code will appear here.</p>')+'<h2>Practice conversations</h2>'+(demos||'<p>Reply to a fictional neighbor to try a conversation.</p>')+'<h2>Saved from the board</h2><div class="grid">'+(S.pins.length?S.pins.map(k=>card(post(k))).join(''):blank('Save a note with the bookmark.'))+'</div></section>'
+ main.innerHTML='<section class="book"><div class="titleline"><h1>My notebook</h1>'+btn('compose','Write a note','write','btn mini')+'</div><div class="notebox"><div><b>Practice notes</b><div class="small">Reloading or closing the tab clears this notebook.</div></div></div><div class="findNotes">'+finder.field('book-search','Search my notebook','Name, words or saved notes')+'</div><div id="book-results">'+bookEntries()+'</div></section>';
+ $('#book-search').value=bookQuery;
+ $('#book-search').oninput=e=>{bookQuery=e.target.value;$('#book-results').innerHTML=bookEntries();bookCount()};
+ bookCount();
+}
+function bookCount(){
+ const count=document.querySelectorAll('#book-results .noteRow,#book-results .card').length;
+ $('#book-search-status').textContent=bookQuery.trim()?(count?count+(count===1?' match':' matches'):'No matches in your notebook. Try another word.'):'';
+}
+function bookEntries(){
+ // Keep original indexes when filtering so opening or removing a search
+ // result always acts on the right QR note.
+ const notes=S.notes.map((n,i)=>{
+   const kind=n.incoming?'Received':'You wrote';
+   if(!finder.matches(bookQuery,kind,n.name,n.mode,n.body,'QR notes'))return '';
+   return '<div class="noteRow"><div><div class="strap">'+kind+(n.name?' · '+esc(n.name):'')+'</div><h3>'+esc(n.mode)+'</h3><p>'+esc(n.body)+'</p></div><div class="actions">'+btn('note:'+i,n.incoming?'Read & reply':'Show QR',n.incoming?'book':'qr','btn mini light')+btn('remove:'+i,'Remove','','text')+'</div></div>';
+ }).join('');
+ const demos=posts.filter(p=>S.demo[p.id]).map(p=>{
+   const d=S.demo[p.id],status=d.thanks?'Thanked':d.done?'Completed':'Replied';
+   if(!finder.matches(bookQuery,p.name,p.via,p.title,d.line,d.thanks||'',p.echo,status,'Practice conversations'))return '';
+   return '<div class="noteRow"><div><h3>'+p.name+' · '+p.title+'</h3><p class="small">'+status+' · Fictional exchange</p></div>'+btn('post:'+p.id,'Open','','btn light mini')+'</div>';
+ }).join('');
+ const saved=S.pins.map(post).filter(p=>noteMatches(bookQuery,p,'Saved from the board')).map(card).join('');
+ const section=(heading,rows,empty,grid=false)=>{
+   if(!rows&&bookQuery.trim())return '';
+   return '<h2>'+heading+'</h2>'+(grid?'<div class="grid">':'')+(rows||empty)+(grid?'</div>':'');
+ };
+ return section('My QR notes',notes,'<p>Notes you write or choose to keep from a QR code will appear here.</p>')+
+   section('Practice conversations',demos,'<p>Reply to a fictional neighbor to try a conversation.</p>')+
+   section('Saved from the board',saved,blank('Save a note with the bookmark.'),true);
 }
 function opts(pairs,v){return pairs.map(([k,t])=>'<option value="'+esc(k)+'" '+(String(k)===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('')}
 function select(id,label,pairs,v){return '<label class="label" for="'+id+'">'+label+'</label><select id="'+id+'">'+opts(pairs,v)+'</select>'}
@@ -297,7 +381,7 @@ function eventEdit(direct=false){
  const n=direct?{...sampleEvent(),title:'',place:'',details:''}:eventNote;
  if(Date.now()>=n.end)return eventShow();
  const field=(id,label,val,max=80,type='text')=>'<label class="label" for="'+id+'">'+label+'</label><input class="field" id="'+id+'" type="'+type+'" required maxlength="'+max+'" value="'+esc(val)+'">';
- pop('Poster · Local preview',direct?'Place a digital flyer':'Show the original flyer','<form id="posterForm">'+(direct?'<b>Where should this appear?</b>'+shops.map((v,i)=>'<label class="consent"><input name="boards" type="checkbox" value="'+i+'" '+(i===shop?'checked':'')+'>'+v+'</label>').join('')+'<p class="small">Use made-up event details for this text-only preview.</p>':'<p>Try Ivy’s sample artwork. See how her permission changes what visitors can see.</p>')+
+ pop('Poster · Local preview',direct?'Place a digital flyer':'Show the original flyer',(direct?finder.field('placement-search','Find a board','Shop name'):'')+'<form id="posterForm">'+(direct?'<b>Where should this appear?</b><div id="placement-options">'+shops.map((v,i)=>'<label class="consent"><input name="boards" type="checkbox" value="'+i+'" '+(i===shop?'checked':'')+'>'+esc(v)+'</label>').join('')+'</div><p class="small">Use made-up event details for this text-only preview.</p>':'<p>Try Ivy’s sample artwork. See how her permission changes what visitors can see.</p>')+
  '<div id="artCheck"></div>'+
  '<div id="factsForm" hidden>'+field('eventTitle','Event',n.title)+field('place','Venue',n.place)+field('details','Short event details',n.details,150)+field('begins','Starts on this device',dateInput(n.start),20,'datetime-local')+'</div>'+
  field('ends','Remove artwork when the event ends',dateInput(n.end),20,'datetime-local')+
@@ -308,7 +392,24 @@ function eventEdit(direct=false){
  let src='',seq=0;
  const art=$('#artCheck'),warn=$('#adWarn'),apply=$('#testAd'),form=$('#posterForm');
  const needArt=needed=>{$('#artConsent').hidden=!needed;$('#permission').required=needed;$('#intro').required=needed};
- if(direct){apply.textContent='Review placement';$('#factsForm').hidden=false}
+ if(direct){
+  apply.textContent='Review placement';$('#factsForm').hidden=false;
+  const search=$('#placement-search'),options=[...form.querySelectorAll('input[name=boards]')];
+  function showBoards(){
+   let n=0;
+   for(const box of options){
+    const match=finder.matches(search.value,shops[Number(box.value)]);
+    if(match)n++;
+    // A checked destination must stay visible, even when the query changes.
+    box.closest('label').hidden=!match&&!box.checked;
+   }
+   const total=options.filter(box=>box.checked).length;
+   $('#placement-search-status').textContent=(n?quantity(n,'board')+' found':'No matching boards')+' · '+total+' selected';
+  }
+  search.oninput=showBoards;
+  options.forEach(box=>box.onchange=showBoards);
+  showBoards();
+ }
  const sample=()=>{if(direct){needArt(false);art.innerHTML='';apply.disabled=false;return}art.innerHTML=poster({...n,art:{src:''}});apply.disabled=false;$('#factsForm').hidden=true;$('#factsForm').querySelectorAll('input').forEach(x=>x.disabled=true)};
  sample();
  form.onsubmit=e=>{e.preventDefault();if(apply.disabled||((src||!direct)&&!$('#permission').checked))return;
@@ -354,11 +455,11 @@ function sampleAds(){
 }
 localAds=sampleAds();
 function venuePanel(){
- return '<div class="venue"><div class="strap">'+ic('goods')+'Practice · Fictional venues</div><div class="between wrapBoard"><h2>'+shops[shop]+'</h2>'+btn('board-code','Board QR','qr','btn light mini')+'</div><div class="actions">'+shops.map((v,i)=>btn('shop:'+i,v,'','chip','aria-pressed="'+(shop===i)+'"')).join('')+'</div><p>See notices from the wall, earlier visits and digital posts. The host chooses which submissions appear.</p><div class="actions">'+btn('direct','Post to a board','write','btn mini')+btn('invitation','Try an organizer invite','','text')+'</div><p class="small">Practice only. No messages or uploads. Board changes last until you reload.</p></div>'
+ return '<div class="venue"><div class="strap">'+ic('goods')+'Practice · Fictional venues</div><div class="between wrapBoard"><h2>'+shops[shop]+'</h2>'+btn('board-code','Board QR','qr','btn light mini')+'</div>'+boardButtons(shops.map((_,i)=>i))+'<p>See notices from the wall, earlier visits and digital posts. The host chooses which submissions appear.</p><div class="actions">'+btn('direct','Post to a board','write','btn mini')+btn('invitation','Try an organizer invite','','text')+'</div><p class="small">Practice only. No messages or uploads. Board changes last until you reload.</p></div>'
 }
-function boardAd(a,i){
+function boardAd(a,i,across=false){
  const past=Date.now()>=a.end;
- return '<article class="card learn"><div class="cat">'+ic('sun')+esc(past?'Past event':a.source)+'</div><h3>'+btn('ad:'+i,esc(a.title),'','headline')+'</h3>'+(activeArt(a)?'<div class="eventThumb">'+poster(a)+'</div>':eventFacts(a))+'<div class="meta"><span class="small">'+esc(shops[shop])+'</span><span class="terms">View details</span></div></article>'
+ return '<article class="card learn"><div class="cat">'+ic('sun')+esc(past?'Past event':a.source)+'</div><h3>'+btn('ad:'+i,esc(a.title),'','headline')+'</h3>'+(activeArt(a)?'<div class="eventThumb">'+poster(a)+'</div>':eventFacts(a))+'<div class="meta"><span class="small">'+esc(across?a.shops.map(j=>shops[j]).join(' · '):shops[shop])+'</span><span class="terms">View details</span></div></article>'
 }
 function setShop(i){
  if(!shops[i])return;
@@ -416,7 +517,8 @@ function act(a){
  case 'square':filter='all';q='';return go('square');
  case 'book':return go('book');
  case 'all':filter='all';q='';go('square');$('.board').scrollIntoView();return;
- case 'cat':filter=id;return fillGrid();
+ case 'cat':filter=id;selectedAuthor='';return fillGrid();
+ case 'author':selectedAuthor=selectedAuthor===id?'':id;fillGrid();return document.querySelector('[data-a="author:'+id+'"]')?.focus({preventScroll:true});
  case 'pin':{const on=S.pins.includes(id);S.pins=on?S.pins.filter(x=>x!==id):[id,...S.pins];
  document.querySelectorAll('[data-a="pin:'+id+'"]').forEach(el=>{el.setAttribute('aria-pressed',String(!on));el.setAttribute('aria-label',(on?'Save':'Unsave')+' note from '+post(id).name)});
  if(view==='book')book();if(!modal.open)notify(on?'Removed from saved notes':'Saved in My notebook');return}

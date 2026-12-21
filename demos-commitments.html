@@ -12,6 +12,7 @@ permalink: /demos/commitments/
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Bon Ivy · Commitments &amp; Reliability Lab</title>
+<link rel="stylesheet" href="../../finder.css?v=1"><script src="../../finder.js?v=1"></script>
 <link rel="stylesheet" href="../../demo-practice.css">
 <style>
 *{box-sizing:border-box}
@@ -177,6 +178,9 @@ code{display:block;font-size:17px;padding:10px;margin:6px 0;text-align:center;fo
 .privateCols{grid-template-columns:1fr 1fr}.stack{display:grid;gap:16px;min-width:0}.choices{margin-bottom:8px}
 #matches{max-height:48vh;overflow:auto;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}
 .item{justify-content:flex-start;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.item[aria-pressed=true]{background:var(--sage)}
+.recordRow button{max-width:100%;text-align:left;overflow-wrap:anywhere}
+@media(max-width:410px){#matches{grid-template-columns:1fr}}
 .records select{margin:15px 0 8px}.coach{background:#f1ead9}.coach h3{margin-top:12px}
 .recordList{overflow:auto;max-height:485px;padding-right:4px;scrollbar-width:thin}
 .recordList summary>span{display:inline-flex;align-items:center;justify-content:space-between;width:calc(100% - 22px);gap:8px;vertical-align:middle}
@@ -1510,14 +1514,25 @@ function personChooser(person){
  return b('picker',esc(person.name)+' '+ic('down'),'person','outline pick','aria-label="Choose neighbor, '+esc(person.name)+'"');
 }
 function picker(){
- open('Choose a neighbor',`<label>Search 500 fictional neighbors<input id="query" type="search" placeholder="Ivy, Bones, Amara…" autocomplete="off"></label><div id="matches"></div>`,'Practice profiles');
+ open('Choose a neighbor',BonSearch.field('query','Search '+people.length+' fictional neighbors','Ivy, Bones, Amara…')+'<div id="matches"></div>','Practice profiles');
  fillPeople('');
+ $('#query').focus({preventScroll:true});
 }
 function fillPeople(text){
- const q=text.toLowerCase().trim();
- const list=people.filter(p=>p.name.toLowerCase().includes(q));
- $('#matches').innerHTML=list.map(p=>b('person:'+p.id,esc(p.name),p.id===id?'check':'','quiet item')).join('')||'<p>No matching name.</p>';
+ // The chooser contains practice names only, without private activity or volunteer identities.
+ const list=people.filter(p=>BonSearch.matches(text,p.name));
+ $('#query-status').textContent=list.length?list.length+' of '+people.length+' neighbors':'No matching names. Try part of a name.';
+ $('#matches').innerHTML=list.map(p=>b('person:'+p.id,esc(p.name),p.id===id?'check':'','quiet item',`aria-pressed="${p.id===id}"`)).join('');
  $('#matches').scrollTop=0;
+}
+function filterRows(input,selector,noun){
+ const rows=stage.querySelectorAll(selector);
+ let count=0;
+ for(const row of rows){
+  row.hidden=!BonSearch.matches(input.value,row.dataset.match);
+  if(!row.hidden)count++;
+ }
+ $('#'+input.id+'-status').textContent=!input.value.trim()?'':count?count+' of '+rows.length+' shown':'No matching '+noun+'. Try a different search.';
 }
 function settle(r){
  const p=r.status,realEvent=r.kind==='event';
@@ -1558,12 +1573,14 @@ function neighbor(n){
  </div>
  <section class="panel records"><div class="between"><h3>My receipts</h3>${b('extra','New commitment','plus','outline tiny')}</div>
  <select id="kind" aria-label="Commitment type">${options(kinds,kind)}</select>
+ ${issues.length?BonSearch.field('receiptQuery','Search these receipts','Title, month or status'):''}
  ${kind==='event'&&p.id==='p01'&&issues.some(row=>row.id==='event-10-p01'&&row.status==='unconfirmed')?tip('Ivy went to October’s sketch walk and forgot to scan. Open that receipt and choose “I was there.”','spark'):''}
  <div class="between"><small>${issues.length} records · ${recent} unconfirmed</small>${b('view:observer','View estimates','chart','quiet tiny')}</div>
- <div class="recordList">${issues.map(m=>`<details><summary><span><small>${months[m.month]} · ${esc(m.title)}</small>${status(m)}</span></summary>
+ <div class="recordList">${issues.map(m=>`<details data-match="${esc([m.title,fullMonths[m.month],statusText(m)].join(' '))}"><summary><span><small>${months[m.month]} · ${esc(m.title)}</small>${status(m)}</span></summary>
  ${m.history.map(o=>line(statusText({...m,...o}),sourceLabel(o.source))).join('')}${settle(m)}</details>`).join('')||'<p>No records in this category yet.</p>'}</div>
  </section></div>`;
 }
+const fullMonths=['','January','February','March','April','May','June','July','August','September','October','November','December'];
 function sourceLabel(k){return ({self:'Self-report',qr:'Practice QR',correction:'Correction',close:'Event closed',host:'Organizer',reminder:'Reminder',volunteered:'Volunteer RSVP'})[k]||'Simulation';}
 
 function observer(data){
@@ -1601,7 +1618,11 @@ function observer(data){
  <div class="row">${b('view:neighbor','Open private receipts','note','outline tiny')}${b('formula','How estimates work','question','quiet tiny')}</div>
  </section>
  <section class="panel roster"><details><summary>Village Festival · Volunteer records</summary><p>The first 50 profiles use the Village Festival matching rules. Confirmed volunteers also have one guest reservation each. Standby helpers are general backups.</p>
- ${data.roster.map(r=>`<div class="between recordRow">${b('person:'+r.id,esc(people.find(v=>v.id===r.id).name)+' · '+esc(r.alias),'','quiet tiny')}<small>${r.standby?'Standby':esc(kindsForRole(r.role))} · ${esc(statusText(r))}</small></div>`).join('')}</details></section>`;
+ ${data.roster.length?BonSearch.field('volunteerQuery','Search volunteer records','Name, pseudonym, role or status'):'<p>No volunteer records yet.</p>'}
+ ${data.roster.map(r=>{
+   const name=people.find(v=>v.id===r.id).name,role=r.standby?'Standby':kindsForRole(r.role);
+   return `<div class="between recordRow" data-match="${esc([name,r.alias,role,statusText(r)].join(' '))}">${b('person:'+r.id,esc(name)+' · '+esc(r.alias),'','quiet tiny')}<small>${esc(role)} · ${esc(statusText(r))}</small></div>`;
+ }).join('')}</details></section>`;
 }
 function kindsForRole(r){return ({wood:'Carpentry',paint:'Painting',music:'Music',help:'Welcome',costume:'Costumes',food:'Food'})[r];}
 function formula(){
@@ -1692,7 +1713,15 @@ function handle(action){
  }
 }
 document.addEventListener('click',e=>{const action=e.target.closest('[data-a]');if(action)handle(action.dataset.a);});
-document.addEventListener('input',e=>{if(e.target.id==='query')fillPeople(e.target.value);});
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='query')fillPeople(el.value);
+ if(el.id==='receiptQuery'){
+  filterRows(el,'.recordList details','receipts in this category');
+  $('.recordList').scrollTop=0;
+ }
+ if(el.id==='volunteerQuery')filterRows(el,'.recordRow','volunteer records');
+});
 document.addEventListener('change',async e=>{
  const el=e.target;
  if(el.id==='kind'){kind=el.value;render('',false);$('.records').scrollIntoView({block:'nearest'});}

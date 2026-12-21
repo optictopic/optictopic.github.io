@@ -141,7 +141,8 @@
     const [prev,venue,days]=archive[x.who];
     const past=new Date(today);past.setDate(today.getDate()-days);
     const prior='<li><b>'+prev+'</b><small>'+places[venue].name+' · Past event · '+past.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small></li>';
-    return title+'<p>'+p[1]+'</p><h3>Other posts they’ve shared</h3><ul class="their-posts">'+rows+prior+'</ul>';
+    const find=expanded?'<button type="button" class="find-author" data-profile="'+x.who+'">Search all posts by '+p[0]+'</button>':'';
+    return title+'<p>'+p[1]+'</p><h3>Other posts they’ve shared</h3><ul class="their-posts">'+rows+prior+'</ul>'+find;
   }
   // A flyer shared by several venues has a single schedule entry. Match that
   // entry, not each posting, and keep the writer's identity out of the search.
@@ -204,8 +205,24 @@
     }).join('');
     return '<div class="matches"><div class="note-type">Santa Fe · All three boards</div>'+
       '<h2 id="event-name" tabindex="-1">More like <em>'+x.title+'</em></h2>'+
+      (sections.reduce((n,[,rows])=>n+rows.length,0)>=4?BonSearch.field('related-query','Search these results','Name, topic or place'):'')+
       (lists||'<p>There are no other upcoming events like this one yet.</p>')+
       '<p class="match-note">Bon Ivy groups these sample flyers by their words. It works on this device and uses no personal history.</p></div>';
+  }
+  function filterRelated(){
+    const input=$('related-query');
+    if(!input)return;
+    let total=0;
+    for(const section of content.querySelectorAll('.matches section')){
+      let n=0;
+      for(const row of section.querySelectorAll('li')){
+        const x=schedule[Number(row.querySelector('button').dataset.read)];
+        row.hidden=!matchFlyer(input.value,x);
+        if(!row.hidden)n++;
+      }
+      total+=n;section.hidden=!n;
+    }
+    $('related-query-status').textContent=!input.value.trim()?'':total?tally(total,'result'):'No matches. Try another word.';
   }
   function render(){
     const {id,mode,scroll,focus}=trail.at(-1);
@@ -217,6 +234,11 @@
     dialog.dataset.mode=mode;
     if(mode==='similar'){
       content.innerHTML=similarView(x);
+      if($('related-query')){
+        $('related-query').oninput=filterRelated;
+        $('related-query').value=trail.at(-1).query||'';
+        filterRelated();
+      }
     }else if(mode==='choice'){
       content.innerHTML=pic+'<div class="choice-info">'+summary(x,true)+'<p class="from">Posted by <strong>'+name(x)+'</strong></p></div>'+actions(x);
     }else{
@@ -240,6 +262,7 @@
     }else{
       const previous=trail.at(-1);
       previous.scroll=dialog.scrollTop;
+      previous.query=$('related-query')?.value;
       previous.focus='[data-read="'+id+'"]'+(button.dataset.mode?'[data-mode="'+mode+'"]':':not([data-mode])');
     }
     trail.push({id,mode,scroll:0,focus:null});
@@ -297,11 +320,169 @@
     const x=schedule[id];
     return '<button type="button" class="gig" data-read="'+id+'" aria-haspopup="dialog"><span>'+legend(x)+'</span><strong>'+x.title+'</strong><small>'+x.where+' · '+x.price+'</small>'+(online(id)?'<em>Digital only</em>':'')+arrow+'</button>';
   }
+  // Search all public boards, not just the notices on the wall in view.
+  const {matches,field}=window.BonSearch;
+  const byDate=(a,b)=>a.when-b.when;
+  const postedAt=id=>places.filter(p=>p.wall.includes(id)||p.web.includes(id)).map(p=>p.name);
+  const publicPeople=Object.entries(profiles).map(([key,[label,bio,alias]])=>{
+    const posts=schedule.filter(x=>x.who===key).sort(byDate);
+    const count=posts.length+(archive[key]?1:0);
+    return {key,label,bio,alias,posts,count};
+  }).filter(p=>p.count).sort((a,b)=>b.count-a.count||a.label.localeCompare(b.label));
+  const matchFlyer=(q,x)=>matches(q,x.title,x.kind,x.where,x.stamp,x.time,x.price,
+    x.topic,x.group,x.info,x.who?profiles[x.who][0]:'Unknown unsigned',...postedAt(x.id));
+  const finder=$('board-finder'), hits=$('board-hits');
+  finder.innerHTML=field('board-query','Search all boards','Shop, flyer or pseudonym')+
+    '<div class="board-scopes" role="group" aria-label="Browse all boards">'+
+    ['Shops','People','Flyers'].map(t=>'<button type="button" data-scope="'+t+'" aria-pressed="false">'+t+'</button>').join('')+'</div>';
+  const query=$('board-query'), status=$('board-query-status');
+  const tally=(n,thing)=>n+' '+thing+(n===1?'':'s');
+  let scope='',author=null,saved=null;
+  function resetSearch(){
+    scope='';query.value='';author=null;saved=null;showResults();
+  }
+  function shopResult(shop){
+    return '<button class="shop-hit" type="button" data-shop="'+places.indexOf(shop)+'">'+placeIcon+
+      '<strong>'+shop.name+'</strong><span>'+tally(shop.wall.length+shop.web.length,'flyer')+'</span></button>';
+  }
+  function personResult(p){
+    return '<button class="person-hit" type="button" data-author="'+p.key+'"><span><strong>'+p.label+
+      '</strong><small>'+(p.alias?'Pseudonym':'Public profile')+'</small></span><b>'+tally(p.count,'post')+
+      '</b><span class="read-posts">View posts</span></button>';
+  }
+  function noticeResult(x){
+    return '<button class="notice-hit" type="button" data-read="'+x.id+'" aria-haspopup="dialog">'+
+      '<span class="thumb art">'+(art(x.id)||'<span class="small-ticket">'+x.stamp.split(',')[0]+'</span>')+
+      '</span><span class="hit-text"><strong>'+x.title+'</strong><small>'+legend(x)+' · '+x.where+' · '+x.price+
+      '</small><small>Posted by '+name(x)+'</small></span><span class="on-boards">'+postedAt(x.id).join(' · ')+'</span></button>';
+  }
+  function pastPost(p,q){
+    if(!archive[p.key])return '';
+    const [title,venue,days]=archive[p.key], at=places[venue].name;
+    const when=new Date(today);when.setDate(today.getDate()-days);
+    const date=when.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    if(!matches(q,title,at,p.label,date,'past event'))return '';
+    return '<div class="past-hit"><strong>'+title+'</strong><small>Past event · '+date+' · '+at+'</small></div>';
+  }
+  function showResults(){
+    const q=query.value.trim();
+    const enabled=Boolean(q||scope||author);
+    const title=author?'Posts by '+author.label:scope||'Search results';
+    const back=author&&saved?'Back to results':'Back to board';
+    hideQuick();
+    if(enabled&&zoom)setZoom(false);
+    $('board-home').hidden=enabled;
+    hits.hidden=!enabled;
+    hits.replaceChildren();
+    status.textContent='';
+    for(const btn of finder.querySelectorAll('[data-scope]'))btn.setAttribute('aria-pressed',String(!author&&scope===btn.dataset.scope));
+    query.placeholder=author?'Search these posts':({Shops:'Shop or board name',People:'Name or pseudonym',Flyers:'Title, topic, place or person'})[scope]||'Shop, flyer or pseudonym';
+    finder.querySelector('label').textContent=author?'Search posts by '+author.label:'Search all boards';
+    if(!enabled)return;
+    let total=0,html='';
+    const include=(label,count,list,intro='')=>{
+      if(!count)return;
+      total+=count;
+      html+='<div class="board-group">'+(!author&&!scope?'<h3>'+label+'</h3>':'')+
+        (intro?'<p>'+intro+'</p>':'')+list+'</div>';
+    };
+    if(author){
+      const found=author.posts.filter(x=>matchFlyer(q,x)),earlier=pastPost(author,q);
+      include('Posts',found.length+Boolean(earlier),found.map(noticeResult).join('')+earlier,author.bio);
+    }else{
+      if(!scope||scope==='Shops'){
+        const shops=places.filter(p=>matches(q,p.name)).sort((a,b)=>a.name.localeCompare(b.name));
+        include('Shops',shops.length,shops.map(shopResult).join(''));
+      }
+      if(!scope||scope==='People'){
+        const people=publicPeople.filter(p=>matches(q,p.label));
+        include('People',people.length,people.map(personResult).join(''),
+          'Most posts first. Each shared flyer counts once, including past posts.');
+      }
+      if(!scope||scope==='Flyers'){
+        const flyers=schedule.filter(x=>matchFlyer(q,x)).sort(byDate);
+        include('Flyers',flyers.length,flyers.map(noticeResult).join(''));
+      }
+    }
+    hits.innerHTML='<div class="hit-heading"><h2>'+title+'</h2><button type="button" data-return>'+back+'</button></div>'+html;
+    status.textContent=total?tally(total,'result'):'No matches. Try fewer words or clear the search.';
+  }
+  function chooseAuthor(key,remember=true){
+    const person=publicPeople.find(p=>p.key===key);
+    if(!person)return;
+    saved=remember?{value:query.value,scope,key,scroll:window.scrollY}:null;
+    author=person;scope='';query.value='';showResults();
+    query.focus({preventScroll:true});
+    finder.scrollIntoView({block:'nearest'});
+  }
+  function selectShop(i){
+    resetSearch();
+    site=i;build();
+    $('places').querySelector('[data-site="'+site+'"]').focus({preventScroll:true});
+    $('town').scrollIntoView({block:'start'});
+  }
+  function returnToList(){
+    if(!saved){
+      resetSearch();
+      query.focus({preventScroll:true});
+      return;
+    }
+    const previous=saved;
+    author=null;saved=null;scope=previous.scope;query.value=previous.value;showResults();
+    hits.querySelector('[data-author="'+previous.key+'"]')?.focus({preventScroll:true});
+    window.scrollTo({top:previous.scroll,behavior:'instant'});
+  }
+  query.addEventListener('input',showResults);
+  query.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!query.value&&!hits.hidden){e.preventDefault();returnToList()}
+    if(e.key==='Enter'&&!e.isComposing){
+      const choices=hits.querySelectorAll('.board-group button');
+      if(choices.length===1)choices[0].click();
+    }
+  });
+  finder.addEventListener('click',e=>{
+    const b=e.target.closest('[data-scope]');
+    if(!b)return;
+    if(author)query.value='';
+    author=null;saved=null;
+    scope=scope===b.dataset.scope?'':b.dataset.scope;
+    showResults();
+  });
+  hits.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.hasAttribute('data-return'))returnToList();
+    if(b.dataset.shop!==undefined)selectShop(Number(b.dataset.shop));
+    if(b.dataset.author)chooseAuthor(b.dataset.author);
+  });
+  // Only catalog IDs, never search text or private identifiers, enter a link.
+  function catalogLink(){
+    const target=location.hash.slice(1);
+    if(!/^(shop|person|flyer)-/.test(target))return;
+    const [type,key]=target.split('-');
+    if(dialog.open)dialog.close();
+    if(type==='shop'){
+      const i=places.findIndex(p=>p.key===key);
+      if(i!==-1)selectShop(i);
+    }else if(type==='person'){
+      chooseAuthor(key,false);
+    }else if(type==='flyer'&&/^\d+$/.test(key)&&schedule[Number(key)]){
+      resetSearch();
+      open(Number(key),'choice',query);
+    }
+  }
+  window.addEventListener('hashchange',catalogLink);
+
   function build(){
     hideQuick();
     const v=place();
     selected=-1;
     $('places').innerHTML=places.map((c,i)=>'<button type="button" aria-pressed="'+(i===site)+'" data-site="'+i+'">'+placeIcon+c.name+'</button>').join('');
+    if(places.length>3){
+      const visible=new Set([site,0,1]);
+      if(visible.size<3)visible.add(2);
+      [...$('places').children].forEach((button,i)=>button.hidden=!visible.has(i));
+    }
     $('onwall').setAttribute('aria-pressed',String(!digital));
     $('digital').setAttribute('aria-pressed',String(digital));
     $('scene-wrap').innerHTML='<div class="picture-board '+v.key+'"><div class="pinned">'+v.wall.map(poster).join('')+'</div></div>';
@@ -313,7 +494,7 @@
     setZoom(false);
   }
   function hint(){
-    const leading=place().name+' · '+(digital?'11 notices, including 4 digital extras.':'7 paper notices.');
+    const leading=place().name+' · '+(digital?view().length+' notices, including '+place().web.length+' digital extras.':place().wall.length+' paper notices.');
     if(document.documentElement.classList.contains('plain')){
       $('board-status').textContent=leading+' Choose a notice to learn more or find similar events.';return;
     }
@@ -322,13 +503,17 @@
   $('places').onclick=e=>{
     const b=e.target.closest('[data-site]');
     if(!b)return;
-    site=Number(b.dataset.site);build();
+    resetSearch();site=Number(b.dataset.site);build();
     $('places').children[site].focus({preventScroll:true});
   };
   $('onwall').onclick=()=>{digital=false;build()};
   $('digital').onclick=()=>{digital=true;build()};
   const town=$('town');
   town.addEventListener('click',e=>{
+    const profile=e.target.closest('[data-profile]');
+    if(profile){
+      dialog.close();chooseAuthor(profile.dataset.profile,!hits.hidden&&!author);return;
+    }
     const b=e.target.closest('[data-read]');
     if(!b||b.closest('.glass'))return;
     if(dragged && e.detail>0 && b.closest('.pin-zone')){dragged=false;return}
@@ -408,4 +593,5 @@
   });
   $('view').addEventListener('click',()=>requestAnimationFrame(()=>setZoom(false)));
   build();
+  catalogLink();
 })();

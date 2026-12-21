@@ -1,0 +1,82 @@
+/* Shared search controls across the site and practice screens. */
+.bon-find{display:block;width:100%;min-width:0;text-align:left;margin:.85rem 0;color:#3b3527;font:400 1rem/1.4 DM,Arial,sans-serif;letter-spacing:normal}
+.bon-find>label{display:block;color:#433424;font:700 .94rem/1.3 DM,Arial,sans-serif;margin:0 0 .4rem;padding:0;text-transform:none;letter-spacing:normal}
+.bon-find .bon-searchbox{display:flex;align-items:center;position:relative;min-width:0;isolation:isolate}
+.bon-find .bon-searchbox>input[type=search]{box-sizing:border-box;display:block;margin:0;flex:1;min-width:0;width:100%;height:auto;min-height:46px;line-height:1.35;font:400 1rem/1.35 DM,Arial,sans-serif;border:1px solid #a18b71;border-radius:8px;padding:.66rem 2.68rem .66rem 2.56rem;color:#30251b;background:#fffdf7;appearance:none;-webkit-appearance:none;box-shadow:inset 0 1px 3px #59341409}
+.bon-find .bon-searchbox>input::placeholder{color:#756656;opacity:1}
+.bon-find .bon-searchbox>input:focus{outline:3px solid #416554;outline-offset:1px;border-color:#345242}
+.bon-find .bon-searchbox input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.bon-lens,.bon-clear>svg,.bon-dismiss>svg{display:block;width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;pointer-events:none;flex:none}
+.bon-searchbox>.bon-lens{position:absolute;left:.82rem;color:#61503d;z-index:1}
+.bon-find .bon-searchbox .bon-clear,.bon-dismiss{margin:0;display:grid;place-content:center;min-height:42px;min-width:42px;width:42px;height:42px;border:0;padding:0;background:none;color:#664124;box-shadow:none;border-radius:6px;cursor:pointer}
+.bon-find .bon-searchbox .bon-clear{position:absolute;right:2px}
+.bon-find .bon-searchbox input:placeholder-shown+.bon-clear{visibility:hidden}
+.bon-find .bon-searchbox .bon-clear:hover,.bon-dismiss:hover{background:#f3e7ce;color:#753619}
+.bon-find .bon-searchbox .bon-clear:focus-visible,.bon-dismiss:focus-visible{outline:3px solid #475d41;outline-offset:-3px}
+.bon-find>.bon-tally{display:block;font:400 .9rem/1.4 DM,Arial,sans-serif;color:#604631;margin-top:.45rem;overflow-wrap:anywhere}
+.bon-find>.bon-tally:empty{margin:0}
+.bon-find[hidden]{display:none!important}
+@media print{.bon-find,.bon-nav-search,.bon-directory{display:none!important}}
+/* Page navigation */
+.bon-nav-search{display:inline-flex;align-items:center;gap:.43rem;justify-content:center}
+.mast .bon-nav-search{min-height:44px}
+.mast .bon-nav-search .bon-lens{color:#8e3a21}
+.site-return .bon-nav-search{height:40px;min-height:40px;border:0;background:none;color:#743816;padding:0 .32rem;margin:0;font:700 14px/1.2 DM,Arial,sans-serif;cursor:pointer}
+.site-return .bon-nav-search>span{font:inherit;text-align:left}
+.site-return .bon-nav-search:hover{color:#382619;text-decoration:underline}
+body:has(.bon-directory[open]){overflow:hidden}
+dialog.bon-directory{box-sizing:border-box;max-width:none;width:min(93%,660px);padding:0 1.4rem 1.2rem;background:#fff9ed;color:#382619;box-shadow:0 14px 60px #28170955;border:1px solid #8e6445;border-radius:10px;overflow:auto;overscroll-behavior:contain;max-height:90vh;max-height:90dvh;font:400 1rem/1.4 DM,Arial,sans-serif}
+dialog.bon-directory[open]{display:flex;flex-direction:column}
+dialog.bon-directory::backdrop{background:#281807ae}
+.bon-directory .bon-dir-head{display:flex;align-items:center;gap:1rem;justify-content:space-between;padding:1rem 0 0;flex-shrink:0}
+.bon-directory .bon-dir-head strong{color:#362519;font:700 clamp(1.35rem,3vw,1.85rem)/1.18 Fraunces,Georgia,serif;letter-spacing:-.035em}
+.bon-directory .bon-dismiss{border-radius:100%;background:#f2e5cc}
+.bon-directory .bon-find{margin:.65rem 0 .85rem;flex-shrink:0}
+#bon-hits{min-height:0;overflow:auto;overscroll-behavior:contain}
+#bon-hits section{border:0;padding:0;margin:0 0 1.25rem;background:none;box-shadow:none}
+#bon-hits h3{margin:.4rem 0 0;padding:0 .18rem .5rem;color:#894023;font:700 .87rem/1.25 DM,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-bottom:3px double #b4966f}
+#bon-hits a{display:block;padding:.77rem .38rem;border-bottom:1px solid #decdb4;color:#353323;text-align:left;text-decoration:none;overflow-wrap:anywhere}
+#bon-hits a b{display:block;font:700 1.02rem/1.3 DM,Arial,sans-serif}
+#bon-hits a span{font:400 .95rem/1.45 DM,Arial,sans-serif;color:#625342;display:block;padding-top:.14rem}
+#bon-hits a:hover,#bon-hits a:focus-visible{background:#f5e8cd;color:#79371b}
+#bon-hits a:focus-visible{outline:3px solid #416554;outline-offset:-3px}
+.home #explore .bon-find{max-width:33rem;margin:.35rem auto 1.5rem}
+.home #explore .guide{margin-bottom:1rem}
+.home #explore .directory.narrowed article{border-left:0}
+.home #explore .directory.narrowed:not(:has(article:not([hidden]))){display:none}
+.home #explore .directory.narrowed{justify-content:center}
+.questions>.bon-find{margin:0 0 .8rem}
+@media(min-width:821px) and (max-width:990px){
+ body .mast .options{gap:.65rem;padding-left:.85rem}
+ body .mast{gap:.8rem}
+ body .mast .brand{font-size:1.45rem}
+}
+@media(max-width:720px){
+ body .mast .options .bon-nav-search span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ body .mast .options .bon-nav-search{width:36px}
+ body .mast .options .bon-lens{width:22px;height:22px}
+}
+@media(max-width:605px){
+ .site-return .bon-nav-search{font-size:.82rem;margin-left:auto}
+ .site-return .bon-nav-search .bon-lens{width:17px}
+ dialog.bon-directory{padding:0 .95rem .85rem}
+}
+@media(max-width:445px){
+ body .mast .options .tiny{width:34px}
+ body .mast .options{gap:.16rem}
+ body .mast{column-gap:.35rem} body .mast .brand{flex-shrink:0;font-size:1.25rem}
+ body .mast .menu span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ body .mast .menu{padding-left:.35rem;width:32px}
+ body .mast .menu .icon{display:block;width:21px}
+}
+@media(max-width:360px){
+ body .mast .brand{font-size:1.04rem}
+ body .mast .options{gap:0} body .mast{column-gap:.18rem}
+ body .mast .options .tiny{width:31px}
+ body .mast .menu{width:32px;padding-inline:.2rem}
+ .site-return .bon-nav-search>span{display:none}
+}
+@media(max-height:450px){
+ .bon-directory .bon-dir-head{padding-top:.25rem}
+ .bon-directory .bon-find{margin:0 0 .45rem}
+}

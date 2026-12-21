@@ -12,6 +12,7 @@ permalink: /demos/festival/
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>The Village Festival · Bon Ivy</title>
+<link rel="stylesheet" href="../../finder.css?v=1"><script src="../../finder.js?v=1"></script>
 <link rel="stylesheet" href="../../demo-practice.css">
 <style>
 *{box-sizing:border-box}
@@ -99,7 +100,10 @@ details{border-top:1px solid var(--line);margin:13px 0 0;padding-top:12px}summar
 .bubble.mine{margin-left:auto;background:#e5eddf;border-radius:13px 13px 1px 13px}.bubble b{font-size:14px}
 .send{margin:10px 0}.introLine{margin:14px 0 6px;padding:14px 0 8px;border-top:1px solid var(--line);font-size:15px}
 .introLine span{gap:7px}.agreement h3 .ico{vertical-align:middle}
-.directory input,.directory select{margin-top:10px}
+.directory select{margin-top:10px}
+.guestList{max-height:48vh;overflow:auto;margin:8px 0 0;scrollbar-width:thin}
+.guestList .thread{border-bottom:1px solid var(--line)}
+.directory .thread>span,.guestList .thread>span{min-width:0;overflow-wrap:anywhere}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:21px}
 .stats div{display:flex;align-items:center;gap:13px;font-size:15px}.stats b{color:var(--forest);font-size:33px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.logItem{display:grid;grid-template-columns:minmax(100px,1fr) 3fr;gap:12px;border-top:1px solid var(--line);padding:10px 0;font-size:14px}
@@ -763,7 +767,7 @@ const draftKey=()=>thread()?side()+'-'+thread().key:'start-'+guestId;
 const describe=key=>({org:'Organizer',guest:'Neighbor',observer:'Observer'})[key];
 function reset(){
   sim=E.create(people);view='org';guestId=observing='p01';activeKey=null;
-  drafts=new Map();filters={status:'',q:''};
+  drafts=new Map();filters={status:'',q:'',reply:''};
   festivalDraft={title:'Santa Fe Harvest Fair',details:'Help turn the plaza into a harvest fair this Saturday. We’ll build stalls, paint signs, dress the parade, play music and share food. Even an hour helps.',needs:{wood:3,paint:2,costume:1,music:3,food:2,help:4}};
   paint();
 }
@@ -778,7 +782,14 @@ function paint(msg='',scroll=true){
   $('#roles').innerHTML=[['org','flag'],['guest','people'],['observer','eye']].map(([v,i])=>button('view:'+v,describe(v),i,'tab',`aria-pressed="${view===v}"`)).join('');
   stage.innerHTML=(msg?`<div class="notice">${ic('check')}<span>${esc(msg)}</span>${button('dismiss','','close','iconOnly quiet','aria-label="Dismiss message"')}</div>`:'')+
     (view==='org'?organizer():view==='guest'?neighbor():observer());
-  if(view==='observer')fillRoster();
+  if(view==='observer'){
+    $('#search').value=filters.q;
+    fillRoster();
+  }
+  if(view==='org'&&host().threads.length){
+    $('#replyQuery').value=filters.reply;
+    filterReplies();
+  }
   $('#live').textContent=msg||describe(view)+' view';
   if(scroll){window.scrollTo(0,0);stage.focus({preventScroll:true});}
   const chat=$('.history'); if(chat)chat.scrollTop=chat.scrollHeight;
@@ -800,6 +811,7 @@ function update(action,refresh=true){
 }
 function changeView(v){
   close();
+  if(v!=='org')filters.reply='';
   if(v==='observer')observing=view==='guest'?guestId:currentReplyId()||observing;
   if(view==='guest'&&guest().thread)activeKey=guest().thread.key;
   view=v;paint();
@@ -809,6 +821,7 @@ function currentReplyId(){
   return activeKey?sim.observe().neighbors.find(n=>n.thread?.key===activeKey)?.person.id:null;
 }
 function swap(){
+  filters.reply='';
   if(view==='org'){const id=currentReplyId();if(!id)return;guestId=id;view='guest';}
   else {activeKey=guest().thread?.key||null;view='org';}
   close();paint();
@@ -840,7 +853,8 @@ function organizer(){
     ${!threads.length?`<div class="blank panel"><div class="seal">${ic('letter')}</div><h2>Your invitation is out</h2><p>Only people who choose to reply will appear here. Step into a neighbor’s shoes or simulate a few replies.</p>
       <div class="row">${button('view:guest','See a private invitation '+ic('arrow'))}${button('view:observer','Look behind the scenes','eye','quiet')}</div></div>`:
     `<div class="cols chatCols"><aside class="panel inbox"><div class="between"><h3>Replies (${threads.length})</h3>${ic('letter')}</div>
-    <div class="threads">${threads.slice().reverse().map(c=>button('select:'+c.key,`${symbol(c.skill)}<span><b>${esc(c.alias)} ${c.confirmed?'✓':''}</b><small>${singular[c.skill]}</small></span>${c.intro.stage==='review'||c.intro.stage==='choosing'?ic('ring'):''}`,'','thread',`aria-pressed="${c.key===activeKey}"`)).join('')}</div>
+    ${BonSearch.field('replyQuery','Find a reply','Pseudonym or role')}
+    <div class="threads"></div>
     ${tip('Passes, ignored invitations and private matches never appear here.')}</aside>
     ${t?conversation(t,'host'):`<section class="panel"><h2>Open a reply</h2><p>Choose a neighbor’s alias to start a conversation.</p></section>`}</div>`}`;
 }
@@ -879,9 +893,30 @@ function privatePanel(entry){
     <hr>${dataRow('Skill',singular[p.skill])}${dataRow('Time',p.hours)}${dataRow('Past projects',p.receipts)}
     <details><summary>My fictional contact details</summary>${contactRows({name:p.name,email:p.email,phone:p.phone})}</details></section>`;
 }
+function chooseGuest(){
+  open('Play as a neighbor',BonSearch.field('guestQuery','Find a neighbor','Name or skill')+'<div class="guestList"></div>','Practice profiles');
+  fillGuests('');
+  $('#guestQuery').focus({preventScroll:true});
+}
+function fillGuests(q){
+  const list=people.filter(p=>BonSearch.matches(q,p.name,singular[p.skill],roles[p.skill]));
+  $('#guestQuery-status').textContent=list.length?list.length+' of '+people.length+' neighbors':'No matching neighbors. Try a name or skill.';
+  const rows=$('.guestList');
+  rows.innerHTML=list.map(p=>button('be:'+p.id,`${symbol(p.skill)}<span><b>${esc(p.name)}</b><small>${singular[p.skill]}</small></span>${p.id===guestId?ic('check'):''}`,'','thread',`aria-pressed="${p.id===guestId}"`)).join('');
+  rows.scrollTop=0;
+}
+function filterReplies(){
+  // Use only the organizer's inbox. A search cannot uncover a private match or a real name.
+  const replies=host().threads;
+  const list=replies.filter(c=>BonSearch.matches(filters.reply,c.alias,singular[c.skill],roles[c.skill]));
+  $('#replyQuery-status').textContent=!filters.reply.trim()?'':list.length?list.length+' of '+replies.length+' shown':'No matching replies. Try a pseudonym or role.';
+  const rows=$('.threads');
+  rows.innerHTML=list.reverse().map(c=>button('select:'+c.key,`${symbol(c.skill)}<span><b>${esc(c.alias)} ${c.confirmed?'✓':''}</b><small>${singular[c.skill]}</small></span>${c.intro.stage==='review'||c.intro.stage==='choosing'?ic('ring'):''}`,'','thread',`aria-pressed="${c.key===activeKey}"`)).join('');
+  rows.scrollTop=0;
+}
 function neighbor(){
   const n=guest(),p=n.person,f=n.festival;
-  const select=`<label class="choose">Play as <select id="person">${options(Object.fromEntries(people.map(x=>[x.id,x.name+' · '+singular[x.skill]])),guestId)}</select></label>`;
+  const select=button('chooseGuest','Play as '+esc(p.name)+' · '+singular[p.skill]+' '+ic('down'),'people','outline','aria-haspopup="dialog"');
   const heading=`<div class="titleRow between"><div>${h('people','Neighbor · Private view')}<h2>Welcome, ${esc(p.name)}</h2></div>${select}</div>`;
   let main='';
   if(n.thread)main=conversation(n.thread,'guest');
@@ -933,6 +968,7 @@ function conversation(t,by){
     ${button('swap','Switch sides','swap','outline tiny')}</div>
     <div class="chatMeta">You’re ${esc(me)} · ${t.intro.stage==='shared'?'Introduction complete':'Using aliases'} ${t.confirmed?' · On the team':''}</div>
     ${proof}
+    ${t.messages.length>=5?BonSearch.field('messageQuery','Search this chat','Words in a message'):''}
     <div class="history" role="log" aria-label="Messages" tabindex="0">${t.messages.map(m=>`<div class="bubble ${m.by===by?'mine':''}"><b>${m.by===by?'You':esc(peer)}</b><div class="prose">${esc(m.text)}</div></div>`).join('')}</div>
     ${write(drafts.get(draftKey())||'','message',2).replace('<textarea','<textarea aria-label="Message to '+esc(peer)+'"')}
     <div class="between send"><small>Use fictional details only.</small><div class="row">${suggested?button('suggest','Suggest a reply','spark','quiet tiny'):''}${button('send','Send','send','primary tiny')}</div></div>
@@ -968,8 +1004,8 @@ function observer(){
  <div class="labNote">${ic('moon')}<span>Only this practice view shows the whole village. Matching and Midnight checks use local rules. No real identities are verified.</span></div>
  <div class="stats">${Object.values(labels).map((label,i)=>`<div><b>${stats[i]}</b>${label}</div>`).join('')}</div>
  <div class="cols observerCols">
-   <section class="panel directory"><div class="between"><h3>Neighbors</h3><small id="found"></small></div>
-     <input type="search" id="search" aria-label="Search neighbors" placeholder="Name, alias or skill" value="${esc(filters.q)}">
+   <section class="panel directory"><div class="between"><h3>Neighbors</h3><small id="found" role="status"></small></div>
+     ${BonSearch.field('search','Search neighbors','Name, pseudonym or skill')}
      <select aria-label="Filter by status" id="filter">${options({'':'All decisions',...statuses},filters.status)}</select>
      <div id="roster"></div></section>
    <section class="panel" id="inspection">
@@ -987,16 +1023,25 @@ function observer(){
       ${['host','guest'].map(b=>dataRow(aliasFor(t,b),selectedFields(x[b])+' · '+okText(x[b+'OK']))).join('')}
       ${dataRow('Contact method',channels[x.channel])}
       ${x.shared?`<b>What ${esc(t.alias)} received</b>${contactRows(x.shared.host)}`:'<p>Both sides can keep talking privately.</p>'}</details>`:''}
-    <details open><summary>Decision history</summary>${log.map(l=>`<div class="logItem"><b>${esc(l.action)}</b><span>${esc(l.detail)}</span></div>`).join('')||'<p>Nothing has happened yet.</p>'}</details>
+    <details open><summary>Decision history</summary>${log.length>=5?BonSearch.field('logQuery','Search decisions','Action or details'):''}${log.map(l=>`<div class="logItem"><b>${esc(l.action)}</b> <span>${esc(l.detail)}</span></div>`).join('')||'<p>Nothing has happened yet.</p>'}</details>
    </section>
  </div>`;
 }
 function fillRoster(){
- const q=filters.q.toLowerCase().trim();
  const list=sim.observe().neighbors.filter(n=>(!filters.status||filters.status===n.status)&&
-  [n.person.name,n.person.alias,singular[n.person.skill],roles[n.person.skill]].some(v=>v.toLowerCase().includes(q)));
+  BonSearch.matches(filters.q,n.person.name,n.person.alias,singular[n.person.skill],roles[n.person.skill]));
  $('#found').textContent=list.length+' of '+people.length;
- $('#roster').innerHTML=list.map(({person:p,status})=>button('inspect:'+p.id,`${symbol(p.skill)}<span><b>${esc(p.name)}</b><small>${statuses[status]}</small></span>${ic('arrow')}`,'','thread',`aria-pressed="${p.id===observing}"`)).join('')||'<p>No matching neighbors.</p>';
+ $('#roster').innerHTML=list.map(({person:p,status})=>button('inspect:'+p.id,`${symbol(p.skill)}<span><b>${esc(p.name)} · ${esc(p.alias)}</b><small>${singular[p.skill]} · ${statuses[status]}</small></span>${ic('arrow')}`,'','thread',`aria-pressed="${p.id===observing}"`)).join('')||'<p>No matching neighbors. Try a different search or decision.</p>';
+ $('#roster').scrollTop=0;
+}
+function filterHistory(input,selector,noun){
+ const rows=stage.querySelectorAll(selector);
+ let count=0;
+ for(const row of rows){
+   row.hidden=!BonSearch.matches(input.value,row.textContent);
+   if(!row.hidden)count++;
+ }
+ $('#'+input.id+'-status').textContent=!input.value.trim()?'':count?count+' of '+rows.length+' shown':'No matching '+noun+'. Try a different word.';
 }
 function checks(){
  const results=window.festivalChecks(E,people);
@@ -1038,6 +1083,7 @@ function handle(command){
   case 'notice':open(host().festival.title,`<p class="prose">${esc(host().festival.details)}</p>${Object.entries(host().festival.needs).filter(([,v])=>v).map(([r,v])=>dataRow(roles[r],v)).join('')}`,'Saturday · Santa Fe');break;
   case 'wave':{
     const r=sim.act({type:'wave'});
+    filters.reply='';
     activeKey=host().threads.at(-1)?.key||activeKey;
     paint(r.message);break;
   }
@@ -1072,7 +1118,8 @@ function handle(command){
   }
   case 'review':reviewDialog();break;
   case 'approve':case 'cancel':if(update({type:act,key:thread().key,by:side()}))focusThread();break;
-  case 'be':guestId=k;view='guest';paint();break;
+  case 'chooseGuest':chooseGuest();break;
+  case 'be':close();guestId=k;view='guest';paint();break;
   case 'inspect':{
    const old=$('#roster').scrollTop;
    observing=k;paint('',false);$('#roster').scrollTop=old;
@@ -1084,10 +1131,19 @@ function handle(command){
 document.addEventListener('click',e=>{
  const item=e.target.closest('[data-do]');if(item)handle(item.dataset.do);
 });
+dialog.addEventListener('input',e=>{
+ if(e.target.id==='guestQuery')fillGuests(e.target.value);
+});
 stage.addEventListener('input',e=>{
  const el=e.target;
  if(el.id==='message')drafts.set(draftKey(),el.value);
  if(el.id==='search'){filters.q=el.value;fillRoster();}
+ if(el.id==='replyQuery'){filters.reply=el.value;filterReplies();}
+ if(el.id==='messageQuery'){
+   filterHistory(el,'.history .bubble','messages');
+   $('.history').scrollTop=el.value.trim()?0:$('.history').scrollHeight;
+ }
+ if(el.id==='logQuery')filterHistory(el,'.logItem','decisions');
 });
 stage.addEventListener('change',e=>{
  const el=e.target;
@@ -1097,7 +1153,6 @@ stage.addEventListener('change',e=>{
   paint(result.message,false);$('#method').focus({preventScroll:true});$('#method').scrollIntoView({block:'nearest'});
  }
  if(el.id==='filter'){filters.status=el.value;fillRoster();}
- if(el.id==='person'){guestId=el.value;paint();}
  if(['optIn','available','suggestions'].includes(el.id)){
   const r=sim.act({type:'preference',id:guestId,optIn:$('#optIn').checked,available:$('#available').checked,suggestions:$('#suggestions').checked});
   paint(r.message,false);
