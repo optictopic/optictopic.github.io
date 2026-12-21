@@ -9,7 +9,7 @@ permalink: /demos/village/
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
-<title>Bon Ivy · The Village Square</title>
+<title>Bon Ivy · Community Board</title>
 <meta name="theme-color" content="#fcf7eb">
 <link rel="stylesheet" href="../../demo-practice.css">
 <style>
@@ -100,7 +100,7 @@ select{appearance:none;padding-right:35px;background-image:linear-gradient(45deg
 </style>
 </head>
 <body>
-<div class="site-return"><div><a href="../../village-square/"><span aria-hidden="true">←</span> Village Square</a><span>Practice only · Use made-up details</span></div></div>
+<div class="site-return"><div><a href="../../community-board/"><span aria-hidden="true">←</span> Community Board</a><a class="all-pages" href="../../#explore">All pages</a><span>Practice only · Use made-up details</span></div></div>
 <div class="page"><header id="head"></header><main id="main"></main><footer class="foot"><span class="small">Bon Ivy · Practice only. The neighbors on this board are fictional.</span><div class="row"><button class="text" data-a="about">How this works</button><button class="text" data-a="clear">Reset</button></div></footer></div>
 <dialog id="modal" aria-labelledby="heading"></dialog><div id="toast" hidden role="status" class="toast"></div>
 <script src="../../demo-qr.js"></script>
@@ -161,7 +161,7 @@ function notify(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearT
 function close(){draftPost=false;modal.close();modal.innerHTML=''}
 function pop(label,h,body){delete modal.dataset.event;modal.innerHTML='<div class="top"><span class="strap">'+esc(label)+'</span>'+btn('close','','close','icon','aria-label="Close"')+'</div><div class="inside"><h2 id="heading" tabindex="-1">'+esc(h)+'</h2>'+body+'</div>';if(!modal.open)modal.showModal();modal.scrollTop=0;$('#heading').focus({preventScroll:true})}
 function header(){
- $('#head').innerHTML=btn('square',logo+'Bon Ivy','','brand','aria-label="Bon Ivy home"')+'<nav aria-label="Main">'+btn('square','<span class="navword">The square</span>','home','','aria-label="The square" '+(view==='square'?'aria-current="page"':''))+btn('book','<span class="navword">My notebook</span>','book','','aria-label="My notebook" '+(view==='book'?'aria-current="page"':''))+btn('read','Try a note','qr','btn mini light')+'</nav>'
+ $('#head').innerHTML=btn('square',logo+'Bon Ivy','','brand','aria-label="Bon Ivy home"')+'<nav aria-label="Main">'+btn('square','<span class="navword">The board</span>','home','','aria-label="The board" '+(view==='square'?'aria-current="page"':''))+btn('book','<span class="navword">My notebook</span>','book','','aria-label="My notebook" '+(view==='book'?'aria-current="page"':''))+btn('read','Try a note','qr','btn mini light')+'</nav>'
 }
 function pin(p){const on=S.pins.includes(p.id);return btn('pin:'+p.id,'','pin','icon pin','aria-pressed="'+on+'" aria-label="'+(on?'Unsave':'Save')+' note from '+esc(p.name)+'"')}
 function writer(p){return '<div class="writer"><div class="avatar" aria-hidden="true">'+p.name[0]+'</div><div><strong>'+p.name+'</strong><small>'+(p.via?'Through '+p.via:'In your circle')+'</small></div></div>'}
@@ -180,14 +180,14 @@ function render(){
  header();
  if(view==='book')return book();
  main.innerHTML='<section class="hero"><div class="words"><div class="strap">'+ic('sun')+'<span class="city">Santa Fe &nbsp;·&nbsp;</span> Practice village</div><h1>What brings<br> you <em>here today?</em></h1><p>Ask a neighbor for a hand, trade something you have, or pass along a skill.</p><div class="actions">'+btn('compose','Write a note','write')+btn('match','Find a match','spark','btn light')+'</div></div><div class="preview"><img class="art" alt="Bones gives Ivy a tomato plant at the village fair. Their tiny dog supervises." src="../../neighbors.webp"></div></section>'+
- '<section class="board"><div class="between"><h2>Around the square</h2><label class="search">'+ic('search')+'<input type="search" id="search" aria-label="Search notes" placeholder="Search notes" value="'+esc(q)+'"></label></div><div class="chips" role="group" aria-label="Filter by topic">'+Object.entries(cats).map(([c,t])=>btn('cat:'+c,t,c==='all'?'':c==='flyer'?'sun':c,'chip')).join('')+'</div><div id="venues"></div><div id="results" class="grid" aria-live="polite"></div></section>';
+ '<section class="board"><div class="between"><h2>On the board</h2><label class="search">'+ic('search')+'<input type="search" id="search" aria-label="Search notes" placeholder="Search notes" value="'+esc(q)+'"></label></div><div class="chips" role="group" aria-label="Filter by topic">'+Object.entries(cats).map(([c,t])=>btn('cat:'+c,t,c==='all'?'':c==='flyer'?'sun':c,'chip')).join('')+'</div><div id="venues"></div><div id="results" class="grid" aria-live="polite"></div></section>';
  $('#search').oninput=e=>{q=e.target.value;fillGrid()};fillGrid()
 }
 function go(where){if(modal.open)close();view=where;render();window.scrollTo(0,0)}
 function book(){
  let notes=S.notes.map((n,i)=>'<div class="noteRow"><div><div class="strap">'+(n.incoming?'Received':'You wrote')+(n.name?' · '+esc(n.name):'')+'</div><h3>'+esc(n.mode)+'</h3><p>'+esc(n.body)+'</p></div><div class="actions">'+btn('note:'+i,n.incoming?'Read & reply':'Show QR',n.incoming?'book':'qr','btn mini light')+btn('remove:'+i,'Remove','','text')+'</div></div>').join('');
  let demos=posts.filter(p=>S.demo[p.id]).map(p=>'<div class="noteRow"><div><h3>'+p.name+' · '+p.title+'</h3><p class="small">'+(S.demo[p.id].thanks?'Thanked':S.demo[p.id].done?'Completed':'Replied')+' · Fictional exchange</p></div>'+btn('post:'+p.id,'Open','','btn light mini')+'</div>').join('');
- main.innerHTML='<section class="book"><div class="titleline"><h1>My notebook</h1>'+btn('compose','Write a note','write','btn mini')+'</div><div class="notebox"><div><b>Practice notes</b><div class="small">Reloading or closing the tab clears this notebook.</div></div></div><h2>My QR notes</h2>'+(notes||'<p>Notes you write or choose to keep from a QR code will appear here.</p>')+'<h2>Practice conversations</h2>'+(demos||'<p>Reply to a fictional neighbor to try a conversation.</p>')+'<h2>Saved from the square</h2><div class="grid">'+(S.pins.length?S.pins.map(k=>card(post(k))).join(''):blank('Save a note with the bookmark.'))+'</div></section>'
+ main.innerHTML='<section class="book"><div class="titleline"><h1>My notebook</h1>'+btn('compose','Write a note','write','btn mini')+'</div><div class="notebox"><div><b>Practice notes</b><div class="small">Reloading or closing the tab clears this notebook.</div></div></div><h2>My QR notes</h2>'+(notes||'<p>Notes you write or choose to keep from a QR code will appear here.</p>')+'<h2>Practice conversations</h2>'+(demos||'<p>Reply to a fictional neighbor to try a conversation.</p>')+'<h2>Saved from the board</h2><div class="grid">'+(S.pins.length?S.pins.map(k=>card(post(k))).join(''):blank('Save a note with the bookmark.'))+'</div></section>'
 }
 function opts(pairs,v){return pairs.map(([k,t])=>'<option value="'+esc(k)+'" '+(String(k)===String(v)?'selected':'')+'>'+esc(t)+'</option>').join('')}
 function select(id,label,pairs,v){return '<label class="label" for="'+id+'">'+label+'</label><select id="'+id+'">'+opts(pairs,v)+'</select>'}
@@ -195,7 +195,7 @@ const summary=p=>'<div class="box '+p.cat+'"><div class="cat">'+ic(p.cat)+p.labe
 function detail(id){
  const p=post(id),d=S.demo[id];
  if(d)return conversation(p);
- pop('Practice · fictional neighbor',p.title,'<div class="between '+p.cat+'">'+writer(p)+pin(p)+'</div>'+summary(p)+(p.id==='rosa'?'<p>You can ask Bones to pass along a note if Rosa is open to it.</p>':p.via?'<p><b>'+p.via+' knows '+p.name+'.</b> You can ask '+p.via+' to check if you both want to meet before exchanging details.</p>':'')+'<p class="small">This is a rehearsal. Your reply stays here. No one will be contacted.</p><div class="actions">'+btn('reply:'+id,p.cta,'write')+btn('close',p.cat==='kind'?'Back to the square':'Maybe later','','text')+'</div>')
+ pop('Practice · fictional neighbor',p.title,'<div class="between '+p.cat+'">'+writer(p)+pin(p)+'</div>'+summary(p)+(p.id==='rosa'?'<p>You can ask Bones to pass along a note if Rosa is open to it.</p>':p.via?'<p><b>'+p.via+' knows '+p.name+'.</b> You can ask '+p.via+' to check if you both want to meet before exchanging details.</p>':'')+'<p class="small">This is a rehearsal. Your reply stays here. No one will be contacted.</p><div class="actions">'+btn('reply:'+id,p.cta,'write')+btn('close',p.cat==='kind'?'Back to the board':'Maybe later','','text')+'</div>')
 }
 function reply(id){
  const p=post(id);
@@ -209,7 +209,7 @@ function conversation(p){
  '<div class="box tint"><b>You'+(p.via?' to '+p.via:'')+'</b><p>'+esc(d.line)+'</p></div>'+
  (p.id==='rosa'?'<p class="small">In this example, Rosa says yes and Bones passes your note along.</p>':p.via&&p.id!=='mateo'?'<p class="small">'+p.via+' asks first. In this example, '+p.name+' agrees to talk.</p>':'')+
  '<div class="box"><b>'+who+'</b><p>'+esc(p.echo)+'</p></div>'+
- (p.cat==='kind'&&!d.done?'<div class="actions">'+btn('close','Back to the square')+btn('undo:'+p.id,'Withdraw reply','','text')+'</div>':!d.done?'<p class="small">Imagine you followed through. Only mark this practice exchange done once you’re ready.</p><div class="actions">'+btn('done:'+p.id,'Mark practice done','check')+btn('undo:'+p.id,'Withdraw reply','','text')+'</div>':
+ (p.cat==='kind'&&!d.done?'<div class="actions">'+btn('close','Back to the board')+btn('undo:'+p.id,'Withdraw reply','','text')+'</div>':!d.done?'<p class="small">Imagine you followed through. Only mark this practice exchange done once you’re ready.</p><div class="actions">'+btn('done:'+p.id,'Mark practice done','check')+btn('undo:'+p.id,'Withdraw reply','','text')+'</div>':
  d.thanks?'<p><b>Your thanks to '+p.name+'</b></p><p>'+esc(d.thanks)+'</p><div class="sep"></div><h3>Who else could benefit?</h3><p>Write your own note for someone else. You’ll decide if you want to share it.</p><div class="actions">'+btn('pass:'+p.id,p.cat==='learn'?'Offer a lesson':'Pass it on','write')+btn('book','My notebook','','text')+'</div>':
  '<form id="thanks"><label class="label" for="gratitude">What would you like to thank '+p.name+' for?</label><textarea maxlength="240" id="gratitude" required>'+esc(p.id==='mateo'?'Thank you for letting me try. Now I can fix the next chair myself.':'Thank you, '+p.name+'. I’m glad we connected.')+'</textarea><div class="actions"><button class="btn">'+ic('heart')+'Save a practice thank-you</button>'+btn('book','Later','','text')+'</div></form>'));
  if($('#thanks'))$('#thanks').onsubmit=e=>{e.preventDefault();const s=clean($('#gratitude').value);if(s){d.thanks=s;render();conversation(p)}}
@@ -262,7 +262,7 @@ function received(o,kept){
  pop('Received · unverified',kept?'Note from your notebook':'Would you like to keep this?',message(pending)+'<p class="small">The sender’s identity hasn’t been checked. This note grants no access to your belongings. A reply makes a new QR for you to show in person.</p><div class="actions">'+(kept?'':btn('keep','Keep in notebook','book'))+btn('answer','Write a reply','write','btn light')+btn('close',kept?'Close':'Discard','','text')+'</div>')
 }
 function about(){
- pop('Bon Ivy · Village Square','A place to practice','<div class="helptext"><p>Here you can offer help, trade, teach or learn. When neighbors share news, you can choose to send them a kind word. There’s no account, fee or required wallet.</p><h3>Try the square</h3><p>Bones, Ivy and their neighbors are fictional. Their replies are written examples. Your helper filters these notes locally. A saved thank-you stays in your notebook.</p><h3>Try a sample note</h3><p>Choose Try a note to read a message from Bones. To make your own practice QR card, write a short note using made-up details. Check the words before you make the code.</p><h3>What stays here</h3><p>Reloading clears the notebook. Your notes stay in this tab. Anyone who sees a code can read its text.</p><p>Practice only. No payments, bookings, public directory or identity checks.</p></div>'+btn('close','Back to Bon Ivy','','btn wide'))
+ pop('Bon Ivy · Community Board','A place to practice','<div class="helptext"><p>Here you can offer help, trade, teach or learn. When neighbors share news, you can choose to send them a kind word. There’s no account, fee or required wallet.</p><h3>Try the board</h3><p>Bones, Ivy and their neighbors are fictional. Their replies are written examples. Your helper filters these notes locally. A saved thank-you stays in your notebook.</p><h3>Try a sample note</h3><p>Choose Try a note to read a message from Bones. To make your own practice QR card, write a short note using made-up details. Check the words before you make the code.</p><h3>What stays here</h3><p>Reloading clears the notebook. Your notes stay in this tab. Anyone who sees a code can read its text.</p><p>Practice only. No payments, bookings, public directory or identity checks.</p></div>'+btn('close','Back to Bon Ivy','','btn wide'))
 }
 function ask(title,msg,a,label){pop('My notebook',title,'<p>'+msg+'</p><div class="actions">'+btn(a,label)+btn('close','Cancel','','text')+'</div>')}
 const timeText=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});

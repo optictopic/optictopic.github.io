@@ -12,9 +12,7 @@
   document.addEventListener('click',e=>{if(!menu.contains(e.target)) toggle(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape' && links.classList.contains('open')) {toggle(false);menu.focus()}});
   document.addEventListener('focusin',e=>{if(!menu.contains(e.target)&&!links.contains(e.target))toggle(false)});
-  const small = matchMedia('(max-width:1090px)');
-  function arrange(){toggle(false);if(small.matches)menu.after(links);else $('.options').before(links)}
-  arrange(); small.addEventListener('change',arrange);
+  matchMedia('(max-width:1090px)').addEventListener('change',()=>toggle(false));
   const view=$('#view');
   function setView(plain){
     root.classList.toggle('plain',plain);

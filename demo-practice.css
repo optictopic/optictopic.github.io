@@ -12,3 +12,11 @@
 @media(max-width:330px){.site-return{font-size:12px}.site-return span{font-size:11px}}
 @media print{.site-return{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.site-return>div{flex-wrap:wrap;column-gap:18px;row-gap:0}
+.site-return .all-pages{margin-right:auto}
+@media(max-width:605px){
+ .site-return>div{column-gap:8px;padding:0 0 6px}
+ .site-return>div>span{max-width:none;width:100%;text-align:left}
+ .site-return .all-pages{margin:0 0 0 auto}
+}
