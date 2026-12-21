@@ -161,32 +161,66 @@ all('dialog').forEach(d=>d.onclick=e=>{
   const r=d.getBoundingClientRect();
   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();
 });
-const video=$('video',film);
-let resumeMusic=false;
-function updateScene(){
-  const n=Math.min(17,Math.floor(video.currentTime/10));
-  $('#previous').disabled=n===0;
-  $('#next').textContent=n===17?'Replay':'Next →';
-  $('#scene').textContent=(n+1)+' / 18';
+const story = {
+  element: $('#bones'),
+  starts: [0,3.5,6.75,9.5,13.5,17.5,20.5,23,26.5,30,33,36.5,40,43,46.75,50,53.5,55.75,58,60.75,63,65.5,68.25,71.5,74.5,78,82,86],
+  title:'Bones & Ivy'
+};
+const walkthrough = {
+  element: $('#rose'),
+  starts: Array.from({length:18},(_,i)=>i*10),
+  title:'Rose’s demo'
+};
+let currentFilm=story, video=story.element, resumeMusic=false;
+function sceneIndex(){
+  const t = video.currentTime + .001;
+  let i = 0;
+  while(i+1 < currentFilm.starts.length && t >= currentFilm.starts[i+1]) i++;
+  return i;
 }
-$('#watch').onclick=()=>{
+function updateScene(){
+  const n=sceneIndex(), count=currentFilm.starts.length;
+  $('#previous').disabled=n===0;
+  $('#next').textContent=n===count-1?'Replay':'Next';
+  $('#scene').textContent=(n+1)+' / '+count;
+}
+function showFilm(movie){
   resumeMusic=!track.paused;
   attempt++;
   track.pause();
+  currentFilm=movie;
+  video=movie.element;
+  film.classList.toggle('landscape',movie===story);
+  story.element.hidden=movie!==story;
+  walkthrough.element.hidden=movie!==walkthrough;
+  $('#storytitle').textContent=movie.title;
+  $('#direct').href=video.getAttribute('src');
+  $('#direct').hidden=true;
   film.showModal();
   root.classList.add('watching');
   if(video.error)video.load();
   if(video.ended)video.currentTime=0;
   updateScene();
-  video.play().catch(()=>{if(video.error)$('#direct').hidden=false;});
-};
-video.onerror=()=>$('#direct').hidden=false;
-video.onplaying=()=>$('#direct').hidden=true;
-video.ontimeupdate=updateScene;
-$('#previous').onclick=()=>{video.currentTime=Math.max(0,Math.min(17,Math.floor(video.currentTime/10))-1)*10;};
+  const player=video;
+  player.play().catch(()=>{if(film.open&&player===video&&player.error)$('#direct').hidden=false;});
+}
+for (const trigger of all('#watch,#watch-again,#caption-play')) trigger.onclick=()=>showFilm(story);
+$('#walkthrough').onclick=()=>showFilm(walkthrough);
+for (const {element} of [story,walkthrough]){
+  element.onerror=()=>{if(element===video)$('#direct').hidden=false;};
+  element.onplaying=()=>{if(element===video)$('#direct').hidden=true;};
+  element.ontimeupdate=element.onseeking=()=>{if(element===video)updateScene();};
+}
+function jumpTo(n){
+  // Jump just past the dissolve so a paused frame is always readable.
+  video.currentTime=currentFilm.starts[n]+(n && currentFilm===story ? .30 : 0);
+  updateScene();
+}
+$('#previous').onclick=()=>jumpTo(Math.max(0,sceneIndex()-1));
 $('#next').onclick=()=>{
-  if(video.currentTime>=170){video.currentTime=0;video.play().catch(()=>{});}
-  else video.currentTime=(Math.floor(video.currentTime/10)+1)*10;
+  const n=sceneIndex()+1;
+  if(n===currentFilm.starts.length){jumpTo(0);video.play().catch(()=>{});}
+  else jumpTo(n);
 };
 film.addEventListener('close',()=>{
   video.pause();
@@ -228,7 +262,7 @@ note.oninput=()=>{note.setCustomValidity('');result.textContent='Nothing is sent
 function getNote(){
   const entry=note.value.trim();
   if(!entry){note.setCustomValidity('Please write a short note first.');note.reportValidity();return '';}
-  return 'SafeNetwork · Bonivi practice\n'+entry;
+  return 'SafeNetwork · Bonivy practice\n'+entry;
 }
 form.onsubmit=async e=>{
   e.preventDefault();const text=getNote();if(!text)return;

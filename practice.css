@@ -60,6 +60,11 @@
 }
 .b-stool{background:#e3f0d4 url(stool.webp) center/cover no-repeat}
 .b-hero{height:clamp(156px,25svh,222px)}
+.b-hero.b-neighbors{height:auto;aspect-ratio:1.8}
+.b-neighbors:before{
+  width:100%;height:100%;
+  background:url(rose-and-ben.webp) center/cover no-repeat;
+}
 .b-short{height:112px}
 .b-thumb{width:68px;height:68px;border-radius:10px}
 .b-banner.b-object:before{width:100cqh;height:100cqh}

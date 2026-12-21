@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fffdf7">
-<meta name="description" content="Explore SafeNetwork and try a sample Private Vault. See how you could keep a private list of what you own and choose what to share.">
-<title>SafeNetwork · A little more freedom for everyone</title>
+<meta name="theme-color" content="#fff9ed">
+<meta name="description" content="Meet Bones and Ivy in a Bonivy story, read why we’re building it and try sharing a lamp in the Private Vault demo.">
+<title>Bonivy by SafeNetwork · A little more freedom for everyone</title>
 <link rel="icon" href="oak.svg">
-<link rel="preload" as="image" href="valley.webp">
+<link rel="preload" as="image" href="neighbors.webp">
 <link rel="preload" as="font" type="font/ttf" href="Fraunces_400Regular.ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=lamp1">
-<script defer src="home.js?v=lamp1"></script>
-<link rel="stylesheet" href="practice.css?v=lamp1">
-<script defer src="practice.js?v=lamp1"></script>
+<link rel="stylesheet" href="style.css?v=bones1">
+<script defer src="home.js?v=bones1"></script>
+<link rel="stylesheet" href="practice.css?v=rose2">
+<script defer src="practice.js?v=rose2"></script>
+<link rel="stylesheet" href="storybook.css">
 <script defer src="globe.js"></script>
 </head>
 <body>
@@ -31,21 +32,22 @@
   <a href="#home" class="brand"><img src="oak.svg" alt="" width="49" height="49">SafeNetwork</a>
   <a class="pill join" href="#help"><svg class="icon"><use href="#heart"/></svg>Help us test</a>
   <button class="menu" aria-expanded="false" aria-label="Menu" aria-controls="links"><span></span><span></span></button>
-  <nav aria-label="Main" id="links"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#network">The network</a><a href="#questions">FAQ</a></nav>
+  <nav aria-label="Main" id="links"><a href="#vision">Our vision</a><a href="#founders">Founders</a><a href="#vault">Private Vault</a><a href="/site2-estate-sales/">Estate sales</a><a href="#questions">FAQ</a></nav>
  </div>
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="welcome">
- <div class="sky" aria-hidden="true">
-   <div class="island"><img fetchpriority="high" src="valley.webp" width="1672" height="941" alt=""><div class="glints"></div></div>
+ <div class="sky">
+   <div class="island"><img fetchpriority="high" src="neighbors.webp" width="1536" height="1024" alt="Bones offers Ivy a tomato plant at the garden fair. His tiny dog wears polka dots just like Ivy."><div class="glints"></div></div>
    <div class="haze"></div>
    <div class="flock"><i></i><i></i><i></i></div>
    <div class="butterfly"><i></i><i></i></div>
  </div>
  <div class="wrap intro">
-  <h1 id="welcome">A little more<br>freedom for<br><em>everyone.<svg aria-hidden="true" viewBox="0 0 430 32" preserveAspectRatio="none"><path d="M4 26 Q161 -8 398 9 Q414 10 425 14 Q180 5 10 30Z"/><path d="M107 22 Q292 3 392 24 Q277 12 107 23Z"/></svg></em></h1>
-  <p>We’re building a way to trade, share, and help each other while keeping control of our own information.</p>
-  <div class="actions"><a class="pill solid" href="#vision"><span class="wide">Explore our vision</span><span class="compact">Our vision</span></a><button class="watch" id="watch"><span><svg class="icon"><use href="#play"/></svg></span>Watch our story</button></div>
+  <div class="bookline"><span>Introducing Bonivy</span></div>
+  <h1 id="welcome">A little more <br>freedom for<br><em>everyone.<svg aria-hidden="true" viewBox="0 0 430 32" preserveAspectRatio="none"><path d="M4 26 Q161 -8 398 9 Q414 10 425 14 Q180 5 10 30Z"/><path d="M107 22 Q292 3 392 24 Q277 12 107 23Z"/></svg></em></h1>
+  <p>Sell a chair, lend a lamp or ask a neighbor for help. We’re building Bonivy so you can choose what to share and who to meet.</p>
+  <div class="actions"><a class="pill solid" href="#vision"><span class="wide">Explore our vision</span><span class="compact">Our vision</span></a><button class="watch" id="watch" aria-haspopup="dialog" aria-label="Watch our story, Bones and Ivy, 90 seconds"><span><svg class="icon"><use href="#play"/></svg></span>Watch our story</button></div>
  </div>
  <div class="hero-bottom wrap">
   <a class="scroll" href="#vision"><span class="mouse"></span>Scroll to explore</a>
@@ -55,13 +57,34 @@
  </div>
 </section>
 <section class="wrap vision section" id="vision" aria-labelledby="why">
- <figure class="garden appear"><img src="garden.webp" loading="lazy" width="1340" height="754" alt="Two neighbors share a potted plant in a sunlit garden."></figure>
+ <figure class="garden appear">
+  <button type="button" class="print" id="watch-again" aria-haspopup="dialog" aria-label="Play Three Blocks Apart, a 90-second Bonivy story"><img src="counter.webp" loading="lazy" width="768" height="512" alt="Ivy brings her pickup number to the clerk, who checks the matching tag on the rocking chair."></button>
+  <figcaption><button type="button" class="print-link" id="caption-play" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Bones &amp; Ivy <span>·</span> Three Blocks Apart</button><span>1:30</span></figcaption>
+ </figure>
  <div class="text appear">
   <span class="kicker">Our vision</span>
   <h2 id="why">It starts with <em>each other.</em></h2>
-  <p>A neighbor needs a reading light. You have a lamp sitting in the garage. What if you could find each other without sharing your whole life online?</p>
-  <p>As machines take on more work, people still have things to offer. We want everyone to have a way to earn a little, lend a hand, or ask for help.</p>
-  <p>That’s the idea behind SafeNetwork. You choose what to share, who to trust, and how to work together.</p>
+  <p>Bones has a chair to sell. Ivy would love to buy it. Neither wants to share a home address or meet a stranger alone.</p>
+  <p>In our story, Bones leaves the chair with a clerk at the neighborhood Exchange. Ivy picks it up later. They can keep trading this way for as long as they like.</p>
+  <p>That’s our hope for Bonivy. Everyone can earn a little, lend a hand or ask for help, on their own terms.</p>
+  <p class="project-note">The Exchange is a proposal. This demo has no real drop-off locations or payments.</p>
+  <a class="letter-link" href="/site2-estate-sales/">Watch Bones &amp; Ivy run an estate sale</a>
+ </div>
+</section>
+<section class="founders" id="founders" aria-labelledby="people">
+ <div class="wrap section cols">
+  <div class="text appear">
+   <span class="kicker">From the founders</span>
+   <h2 id="people">Why we’re building <em>Bonivy.</em></h2>
+   <p>Could you sell a chair from your living room without inviting a stranger into your home? That’s the question we kept asking.</p>
+   <p>If you’ve had a frightening experience, you deserve to set your own limits. If you’re looking for a second chance, you deserve to be known for the work you do today.</p>
+   <p>We want you to be able to show someone the chair you fixed, keep your address private and choose whether to meet. You don’t owe anyone your life story.</p>
+   <button class="letter-link" data-feedback>What would help you feel comfortable?</button>
+  </div>
+  <figure class="founder-portrait appear">
+    <img src="founders.webp" alt="Two fictional founders at a kitchen table sketch the rocking chair and a phone." width="1536" height="1024" loading="lazy">
+    <figcaption>Founder mock-up · Fictional portrait and draft message</figcaption>
+  </figure>
  </div>
 </section>
 <section class="vault section" id="vault" aria-labelledby="private">
@@ -70,13 +93,13 @@
    <span class="kicker">Private Vault</span>
    <h2 id="private">Your things.<br><em>Your choice.</em></h2>
    <p>Keep a private list of what you own, room by room. You choose what to share and who can see it.</p>
-   <p>In <strong>Bonivi</strong>, our practice app, you can sell a lamp and also offer to lend it. A friend might borrow it for free. Someone else might only see the price.</p>
+   <p>In <strong>Bonivy</strong>, our practice app, you can sell a lamp and also offer to lend it. A friend might borrow it for free. Someone else might only see the price.</p>
    <div class="prompt"><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg><div><strong>Try it with Rose’s lamp.</strong><p>Take a pretend photo and follow Rose’s choices or make your own. No real camera, account or money needed.</p></div></div>
-   <a class="pill solid" href="#sample" id="try">Try it</a>
+   <div class="actions demo-links"><a class="pill solid" href="#sample" id="try">Try it</a><button type="button" class="walk" id="walkthrough" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch Rose’s demo</button></div>
   </div>
   <div class="stage appear">
-   <div class="phone" id="sample" tabindex="-1" role="region" aria-label="Bonivi practice app">
-    <div class="phonehead"><span><img src="oak.svg" width="29" height="29" alt="">Bonivi</span><span class="badge">Practice</span></div>
+   <div class="phone" id="sample" tabindex="-1" role="region" aria-label="Bonivy practice app">
+    <div class="phonehead"><span><img src="oak.svg" width="29" height="29" alt="">Bonivy</span><span class="badge">Practice</span></div>
     <div id="practice"></div>
     <noscript>Enable JavaScript to try the lamp example.</noscript>
    </div>
@@ -98,9 +121,10 @@
  </div>
 </section>
 <section class="wrap section questions" id="questions" aria-labelledby="faq">
- <div class="text appear"><span class="kicker">Questions</span><h2 id="faq">A few things <br>you might <em>ask.</em></h2></div>
+ <div class="text appear"><span class="kicker">Questions</span><h2 id="faq">A few things <br>you might <em>ask.</em></h2><img class="last-panel" loading="lazy" src="cuddle.webp" width="768" height="512" alt="Ivy’s enormous cat makes room for Bones’s tiny dog in the rocker."></div>
  <div class="answers appear">
-  <details><summary>Can I use Private Vault today?</summary><p>You can try the Bonivi lamp example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
+  <details><summary>Would I have to meet a stranger?</summary><p>Our plan is to give both people a choice. A staffed Exchange could hold the item between drop-off and pickup. You could choose separate times and keep your address private from the other person. We’re still exploring how a shop would check who can pick up each item.</p></details>
+  <details><summary>Can I use Private Vault today?</summary><p>You can try the Bonivy lamp example here. We’re still testing the full app in private. This page has no real listings, payments, or accounts.</p><a href="#sample">Try the example</a></details>
   <details><summary>Do I need to prove who I am?</summary><p>Keeping your own list should never need an ID. For sales, we’re exploring ways to let you prove who you are without showing your legal name on the listing. You may also choose to have AI check the listing itself.</p></details>
   <details><summary>Where will my pictures go?</summary><p>The plan is to keep originals on your device. You’ll review a separate copy before sharing it. We want to remove location details and give you a way to crop the picture or hide the background. Sending photos to an outside AI should always take your permission.</p></details>
   <details><summary>What happens if I lose my phone?</summary><p>A list kept only on a phone can be lost with it. We’re working toward backups you control, with a way to restore your list on a new device. We’re interested in <a href="https://autonomi.com/" rel="noreferrer">Autonomi</a> as one possible storage option.</p></details>
@@ -109,7 +133,7 @@
  </div>
 </section>
 <section class="help" id="help" aria-labelledby="together">
- <div class="night" aria-hidden="true"><img src="panorama.webp" loading="lazy" alt=""><div class="glints"></div></div>
+ <div class="night" aria-hidden="true"><img src="evening.webp" loading="lazy" alt=""><div class="glints"></div></div>
  <div class="wrap invite appear">
   <span class="kicker">Help us test</span>
   <h2 id="together">Make it work <em>for everyone.</em></h2>
@@ -118,7 +142,7 @@
  </div>
 </section>
 </main>
-<footer><div class="wrap footerrow"><a href="#home" class="brand"><img src="oak.svg" alt="" width="45" height="45">SafeNetwork</a><div class="footlinks"><a href="#vision">Our vision</a><a href="#vault">Private Vault</a><a href="#code" class="code"><svg class="icon"><use href="#github"/></svg>Help with code</a><button class="motion">Pause animations</button></div></div>
+<footer><div class="wrap footerrow"><a href="#home" class="brand"><img src="oak.svg" alt="" width="45" height="45">SafeNetwork</a><div class="footlinks"><a href="#vision">Our vision</a><a href="#founders">Founders</a><a href="#vault">Private Vault</a><a href="#network">The network</a><a href="/site2-estate-sales/">Estate sales</a><a href="#code" class="code"><svg class="icon"><use href="#github"/></svg>Help with code</a><button class="motion">Pause animations</button></div></div>
 <div class="wrap purpose">
   <h2>Free software. Open participation.</h2>
   <p>SafeNetwork is an independent, community-driven project. Our goal is to make Private Vault free for everyone to use and share.</p>
@@ -126,11 +150,17 @@
 </div>
 </footer>
 <dialog class="film" aria-labelledby="storytitle">
- <div class="storyhead"><strong id="storytitle">Bonivi <span id="scene"></span></strong>
- <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button></div>
- <video controls playsinline preload="none" aria-label="How Rose lists a lamp in Bonivi" src="Bonivi-Village.mp4"></video>
- <div class="storynav"><button id="previous">← Back</button><button id="video-try">Let me try</button><button id="next">Next →</button></div>
- <a id="direct" hidden href="Bonivi-Village.mp4">Open the video directly</a>
+ <div class="storyhead">
+  <strong id="storytitle">Bones &amp; Ivy</strong>
+  <span id="scene"></span>
+  <button class="round exit" aria-label="Close story"><svg class="icon"><use href="#close"/></svg></button>
+ </div>
+ <video id="bones" controls playsinline preload="none" aria-label="Bones and Ivy. Three Blocks Apart, a Bonivy story." poster="story-title.webp" src="story.mp4?v=ivy2">
+  <track kind="captions" label="English" srclang="en" src="story.vtt">
+ </video>
+ <video id="rose" hidden controls playsinline preload="none" aria-label="How Rose lists a lamp in Bonivy" src="Bonivi-Village.mp4?v=rose2"></video>
+ <div class="storynav"><button id="previous">Back</button><button id="video-try">Let me try</button><button id="next">Next</button></div>
+ <a id="direct" hidden href="story.mp4?v=ivy2">Open the video directly</a>
 </dialog>
 <dialog class="feedback" aria-labelledby="feedbacktitle">
  <button class="round exit" aria-label="Close feedback"><svg class="icon"><use href="#close"/></svg></button>

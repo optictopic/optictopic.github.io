@@ -139,8 +139,8 @@
   function home(quiet = false) {
     const intro = latest ? button(summary(latest),() => details(latest),'row b-item') :
       '<p>There’s a lamp on the garage shelf. Let’s add it to your list.</p>';
-    screen('Hello, Rose!', picture(latest ? '0' : '1','b-hero',latest ? 'At Rose’s cottage.' :
-      'Rose and Ben find a daisy lamp on a garage shelf.') + intro +
+    screen('Hello, Rose!', picture(latest ? '0' : '1', latest ? 'b-hero' : 'b-hero b-neighbors', latest ? 'At Rose’s cottage.' :
+      'Rose and Ben stand side by side with the daisy lamp between them on a garage shelf.') + intro +
       primary('＋ Add something', () => camera(0)) +
       button('My belongings', inventory) + button('My people', peopleView) +
       hint(icon('lock') + ' Only you can see your list. Reloading clears this practice run.'),
