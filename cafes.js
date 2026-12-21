@@ -45,6 +45,65 @@
     ['Paper flowers','Workshop',4,'3 pm','Juniper reading room','Free','sparrow','Learn to fold a paper marigold. Make one for the theater set and keep one for yourself.'],
     ['Story hour','Reading',6,'10 am','Juniper Bookshop','Free','book','A story about an adventurous mouse and a chat about favorite books. Families welcome.']
   ];
+  // Train a small multinomial Naive Bayes classifier locally. Equal priors
+  // keep the size of the example sets from favoring one type of notice.
+  const classifyEvent = (() => {
+    const samples = [
+      ['Music','Entertainment', ['live music concert band', 'jazz piano trio trumpet blues', 'acoustic set folk songs guitar', 'symphony orchestra recital violin', 'live music choir singalong song rock bluegrass mariachi']],
+      ['Theater','Entertainment', ['theater play comedy cast', 'puppet show puppets stage', 'theatre drama actors play', 'dance performance ballet musical', 'improv comedy show opera']],
+      ['Readings','Entertainment', ['poetry reading poet poem', 'story hour storytelling books', 'author reading novel fiction writer', 'spoken word poems stories']],
+      ['Clubs','Clubs', ['weekly chess club meetup', 'sewing circle members knitting', 'book club monthly discussion group', 'club meeting guild society', 'hobby meetup group meetups']],
+      ['Gardening','Community', ['garden gathering herbs tomato', 'gardeners plant swap vegetables', 'garden exchange seeds seedlings', 'gardening plants seed swap compost']],
+      ['Outings','Community', ['community walk parade', 'guided walking tour', 'trail hike hiking outing', 'outdoor picnic bike ride stroll']],
+      ['Classes','Classes', ['beginner class learn painting', 'workshop weaving loom lessons', 'craft workshop beginners pottery clay', 'class training course instruction', 'learn practical cooking workshop']],
+      ['Sales','Sales', ['estate sale furniture', 'yard sale vintage clothing', 'garage sale used tools', 'flea market auction bargains', 'items sale fundraiser bazaar']]
+    ];
+    const words = text => text.toLowerCase().match(/[a-z]+/g) || [];
+    const vocab = new Set();
+    const weights = [4,3,1];
+    const model = samples.map(([topic,group,examples]) => {
+      const counts = new Map();
+      const tokens = examples.flatMap(words);
+      for(const w of tokens){
+        vocab.add(w);
+        counts.set(w,(counts.get(w)||0)+1);
+      }
+      return {topic,group,counts,total:tokens.length};
+    });
+    return ({title='',kind='',info=''}) => {
+      // A named club can also advertise a class or an activity.
+      if(/\b(club|circle|guild|society)( meeting)?[.!?]*$/i.test(title.trim()))
+        return {topic:'Clubs',group:'Clubs'};
+      const features = [kind, title, info].map(text =>
+        [...new Set(words(text))].filter(w => vocab.has(w)));
+      // A flyer’s heading carries more weight than incidental details.
+      let best = -Infinity, result = {topic:'Community',group:'Community'};
+      if(!features.some(list => list.length)) return result;
+      for(const {topic,group,counts,total} of model){
+        let score = 0;
+        features.forEach((list,i) => {
+          for(const w of list) score += weights[i] *
+            Math.log(((counts.get(w)||0)+1)/(total+vocab.size));
+        });
+        if(score > best){best=score;result={topic,group}}
+      }
+      return result;
+    };
+  })();
+
+  function categoriesFor(flyer){
+    const primary=classifyEvent(flyer);
+    if(primary.topic==='Clubs'){
+      const subject=classifyEvent({
+        title:flyer.title.replace(/\b(club|circle|guild|society|meeting)\b/gi,''),
+        kind:flyer.kind.replace(/\b(meetup|circle|meeting)\b/gi,''),
+        info:flyer.info
+      }).topic;
+      if(!['Community','Clubs'].includes(subject))primary.subject=subject;
+    }
+    return primary;
+  }
+
   const day = new Date();
   const today = new Date(day.getFullYear(),day.getMonth(),day.getDate(),12);
   const schedule = events.map(([title,kind,weekday,time,where,price,who,info],id)=>{
@@ -53,7 +112,7 @@
     const stamp=date.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
     const parts=time.match(/^(\d+) (am|pm)$/);
     date.setHours(parts?Number(parts[1])%12+(parts[2]==='pm'?12:0):12);
-    return {id,title,kind,stamp,time,where,price,who,info,when:+date};
+    return {id,title,kind,stamp,time,where,price,who,info,when:+date,...categoriesFor({title,kind,info})};
   });
   const placeIcon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   const arrow='<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
@@ -84,28 +143,152 @@
     const prior='<li><b>'+prev+'</b><small>'+places[venue].name+' · Past event · '+past.toLocaleDateString('en-US',{month:'short',day:'numeric'})+'</small></li>';
     return title+'<p>'+p[1]+'</p><h3>Other posts they’ve shared</h3><ul class="their-posts">'+rows+prior+'</ul>';
   }
+  // A flyer shared by several venues has a single schedule entry. Match that
+  // entry, not each posting, and keep the writer's identity out of the search.
+  const labels = {
+    Music:'music events', Theater:'shows', Readings:'readings', Clubs:'clubs',
+    Gardening:'garden events', Outings:'outings', Classes:'classes',
+    Sales:'sales', Community:'community events'
+  };
+  function related(x){
+    const sections=new Map();
+    const others=schedule.filter(y=>y.id!==x.id && y.when>Date.now()).sort((a,b)=>a.when-b.when);
+    const sameTopic=others.filter(y=>y.topic===x.topic);
+    if(sameTopic.length)sections.set(labels[x.topic],sameTopic);
+    // A club may have a second topic, such as gardening or an art class.
+    const linked=others.filter(y=>y.topic!==x.topic &&
+      (x.subject===y.topic || y.subject===x.topic));
+    if(linked.length)sections.set(x.subject?labels[x.subject]:'related clubs',linked);
+    const wider=others.filter(y=>y.group===x.group && y.topic!==x.topic && !linked.includes(y));
+    if(wider.length)sections.set(x.group==='Entertainment'?'entertainment':'community events',wider);
+    return [...sections].filter(([,rows])=>rows.length);
+  }
+  function relatedLabel(x){
+    const first=related(x)[0];
+    return first?'See other '+first[0]:'See similar events';
+  }
+  const bookIcon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+  const boardIcon='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
+  function similarButton(x){
+    return '<button type="button" data-mode="similar" data-read="'+x.id+'">'+boardIcon+relatedLabel(x)+'</button>';
+  }
+  function actions(x){
+    return '<div class="flyer-actions"><button type="button" data-mode="detail" data-read="'+x.id+'">'+bookIcon+'Learn more</button>'+similarButton(x)+'</div>';
+  }
+  function summary(x,inside=false){
+    return '<div class="note-type">'+x.kind+(inside?' · Fictional event':online(x.id)?' · Digital only':'')+'</div>'+
+      '<h2'+(inside?' id="event-name" tabindex="-1"':'')+'>'+x.title+'</h2>'+
+      '<p class="date-where"><strong>'+legend(x)+'</strong> · '+x.price+'<br>'+x.where+'</p>';
+  }
   function preview(id){
     if(selected===id)return;
     selected=id;
     const x=schedule[id];
-    $('current-note').innerHTML='<div class="note-type">'+x.kind+(online(id)?' · Digital only':'')+'</div><h2>'+x.title+'</h2><p class="date-where"><strong>'+legend(x)+'</strong> · '+x.price+'<br>'+x.where+'</p>'+byline(x)+'<button class="pLink" data-read="'+id+'">Open flyer '+arrow+'</button>';
-
+    $('current-note').innerHTML=summary(x)+byline(x)+'<button class="pLink" aria-haspopup="dialog" data-read="'+id+'">Open flyer '+arrow+'</button>';
   }
   const dialog=$('open-flyer');
+  const content=$('flyer-content');
+  const back=$('back-note');
   const trail=[];
-  function open(id,more=false,back=false){
-    if(!more)trail.length=0;
-    if(!back)trail.push(id);
+  function matchRow(y){
+    const preview=art(y.id)||'<span class="small-ticket" aria-hidden="true">'+y.stamp.split(',')[0]+'</span>';
+    return '<li><button type="button" class="match-row" data-mode="detail" data-read="'+y.id+'">'+
+      '<span class="match-art art">'+preview+'</span><span class="match-text"><strong>'+y.title+'</strong>'+
+      '<span>'+legend(y)+' · '+y.price+'</span><small>'+y.where+'</small></span><span class="match-kind">'+y.kind+'</span></button></li>';
+  }
+  function similarView(x){
+    const sections=related(x);
+    const lists=sections.map(([label,rows],i)=>{
+      const title=label[0].toUpperCase()+label.slice(1);
+      return '<section><h3>'+(i&&label!=='related clubs'?'Other '+label:title)+'</h3><ul>'+rows.map(matchRow).join('')+'</ul></section>';
+    }).join('');
+    return '<div class="matches"><div class="note-type">Santa Fe · All three boards</div>'+
+      '<h2 id="event-name" tabindex="-1">More like <em>'+x.title+'</em></h2>'+
+      (lists||'<p>There are no other upcoming events like this one yet.</p>')+
+      '<p class="match-note">Bon Ivy groups these sample flyers by their words. It works on this device and uses no personal history.</p></div>';
+  }
+  function render(){
+    const {id,mode,scroll,focus}=trail.at(-1);
     const x=schedule[id];
-    const linked=places.filter(c=>c.wall.includes(id)||c.web.includes(id)).map(c=>c.name+(c.web.includes(id)?' (digital only)':'')).join(' · ');
-    const pic=id<12?'<div class="big-print art">'+art(id)+'</div>':'';
-    $('flyer-content').innerHTML=pic+'<div class="full-desc">'+(trail.length>1?'<button id="back-note">← Previous flyer</button>':'')+'<div class="note-type">'+x.kind+' · Fictional event</div><h2 id="event-name">'+x.title+'</h2><p class="date-where"><strong>'+legend(x)+'</strong> · '+x.price+'<br>'+x.where+'</p><p>'+x.info+'</p><p class="where-posted">Posted at '+linked+'</p>'+byline(x,true)+'</div>';
+    const pic=art(id)?'<div class="big-print art">'+art(id)+'</div>':'';
+    const previous=trail.at(-2);
+    back.hidden=!previous;
+    back.textContent=previous?.mode==='similar'?'Back to results':previous?.mode==='detail'?'Previous flyer':'Back to choices';
+    dialog.dataset.mode=mode;
+    if(mode==='similar'){
+      content.innerHTML=similarView(x);
+    }else if(mode==='choice'){
+      content.innerHTML=pic+'<div class="choice-info">'+summary(x,true)+'<p class="from">Posted by <strong>'+name(x)+'</strong></p></div>'+actions(x);
+    }else{
+      const linked=places.filter(c=>c.wall.includes(id)||c.web.includes(id)).map(c=>c.name+(c.web.includes(id)?' (digital only)':'')).join(' · ');
+      content.innerHTML=pic+'<div class="full-desc">'+summary(x,true)+'<p>'+x.info+'</p>'+
+        '<div class="flyer-actions">'+similarButton(x)+'</div><p class="where-posted">Posted at '+linked+'</p>'+byline(x,true)+'</div>';
+    }
     if(!dialog.open)dialog.showModal();
     document.documentElement.classList.add('watching');
-    dialog.scrollTop=0;
-    dialog.querySelector('.close').focus({preventScroll:true});
+    dialog.scrollTop=scroll;
+    const target=focus?content.querySelector(focus):null;
+    (target || $('event-name')).focus({preventScroll:true});
   }
-  dialog.addEventListener('close',()=>document.documentElement.classList.remove('watching'));
+  function open(id,mode,button){
+    if(!dialog.open){
+      trail.length=0;
+      // A hover menu disappears when the dialog opens. Return to its poster.
+      if(quick.contains(button))anchor?.focus({preventScroll:true});
+      hideQuick();
+      clearLens();
+    }else{
+      const previous=trail.at(-1);
+      previous.scroll=dialog.scrollTop;
+      previous.focus='[data-read="'+id+'"]'+(button.dataset.mode?'[data-mode="'+mode+'"]':':not([data-mode])');
+    }
+    trail.push({id,mode,scroll:0,focus:null});
+    render();
+  }
+  back.onclick=()=>{if(trail.length>1){trail.pop();render()}};
+  dialog.addEventListener('close',()=>{
+    document.documentElement.classList.remove('watching');
+    trail.length=0;
+  });
+
+  // Wait briefly before showing quick actions so a pass across the wall
+  // doesn't cover the art. A click or a tap always works immediately.
+  const quick=$('quick-actions');
+  let anchor=null,showTimer,hideTimer;
+  function hideQuick(){
+    clearTimeout(showTimer);clearTimeout(hideTimer);
+    quick.hidden=true;anchor=null;
+  }
+  function showQuick(button){
+    hideQuick();
+    anchor=button;
+    showTimer=setTimeout(()=>{
+      if(dialog.open||zoom||!button.isConnected||!button.matches(':hover'))return;
+      const x=schedule[Number(button.dataset.read)];
+      quick.innerHTML=actions(x);
+      quick.setAttribute('aria-label',x.title);
+      quick.hidden=false;
+      const r=button.getBoundingClientRect(),w=quick.offsetWidth,h=quick.offsetHeight;
+      const cx=(r.left+r.right)/2;
+      const left=Math.max(8,Math.min(document.documentElement.clientWidth-w-8,cx-w/2));
+      const firstRow=button.closest('.pinned')&&!button.classList.contains('ticket');
+      const above=r.top>h+12 && (firstRow||r.bottom+h+12>window.innerHeight);
+      quick.classList.toggle('above',above);
+      quick.style.setProperty('--pointer',(cx-left)+'px');
+      quick.style.left=left+'px';
+      quick.style.top=(above?r.top-h-2:r.bottom+2)+'px';
+    },300);
+  }
+  function leaveQuick(){
+    clearTimeout(showTimer);
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(hideQuick,210);
+  }
+  quick.addEventListener('pointerenter',()=>clearTimeout(hideTimer));
+  quick.addEventListener('pointerleave',leaveQuick);
+  quick.addEventListener('focusin',()=>clearTimeout(hideTimer));
+  quick.addEventListener('focusout',e=>{if(!quick.contains(e.relatedTarget))hideQuick()});
+  window.addEventListener('scroll',hideQuick,{passive:true});
   function poster(id,index){
     const x=schedule[id];
     return '<button type="button" class="poster f'+index+(id>=12?' ticket':'')+'" aria-haspopup="dialog" data-read="'+id+'" aria-label="'+x.title+', '+legend(x)+'">'+(art(id)||'<span class="mini-title">'+x.title+'</span>')+'<span class="poster-date">'+legend(x)+'</span></button>';
@@ -115,6 +298,7 @@
     return '<button type="button" class="gig" data-read="'+id+'" aria-haspopup="dialog"><span>'+legend(x)+'</span><strong>'+x.title+'</strong><small>'+x.where+' · '+x.price+'</small>'+(online(id)?'<em>Digital only</em>':'')+arrow+'</button>';
   }
   function build(){
+    hideQuick();
     const v=place();
     selected=-1;
     $('places').innerHTML=places.map((c,i)=>'<button type="button" aria-pressed="'+(i===site)+'" data-site="'+i+'">'+placeIcon+c.name+'</button>').join('');
@@ -131,9 +315,9 @@
   function hint(){
     const leading=place().name+' · '+(digital?'11 notices, including 4 digital extras.':'7 paper notices.');
     if(document.documentElement.classList.contains('plain')){
-      $('board-status').textContent=leading+' Choose an event to read the notice and see who posted it.';return;
+      $('board-status').textContent=leading+' Choose a notice to learn more or find similar events.';return;
     }
-    $('board-status').textContent=leading+' '+(zoom?'Move or drag the lens. Tap a flyer for the full notice.':matchMedia('(hover:hover) and (min-width:961px)').matches?'Hover to see who posted. Click a flyer to read it.':'Tap a flyer to see the event and who posted it.');
+    $('board-status').textContent=leading+' '+(zoom?'Move or drag the lens. Select a flyer for options.':matchMedia('(hover:hover) and (min-width:961px)').matches?'Hover or click a flyer to learn more or find similar events.':'Tap a flyer to learn more or find similar events.');
   }
   $('places').onclick=e=>{
     const b=e.target.closest('[data-site]');
@@ -145,18 +329,23 @@
   $('digital').onclick=()=>{digital=true;build()};
   const town=$('town');
   town.addEventListener('click',e=>{
-    if(e.target.closest('#back-note')){trail.pop();open(trail[trail.length-1],true,true);return}
     const b=e.target.closest('[data-read]');
     if(!b||b.closest('.glass'))return;
     if(dragged && e.detail>0 && b.closest('.pin-zone')){dragged=false;return}
-    open(Number(b.dataset.read),dialog.contains(b));
+    open(Number(b.dataset.read),b.dataset.mode||(dialog.contains(b)?'detail':'choice'),b);
   });
   for(const type of ['pointerover','focusin']){
     town.addEventListener(type,e=>{
       const b=e.target.closest('.poster');
-      if(b&&!b.closest('.glass'))preview(Number(b.dataset.read));
+      if(!b||b.closest('.glass')||dialog.open)return;
+      preview(Number(b.dataset.read));
+      if(type==='pointerover'&&e.pointerType==='mouse'&&!zoom&&!b.contains(e.relatedTarget))showQuick(b);
     });
   }
+  town.addEventListener('pointerout',e=>{
+    const b=e.target.closest('.poster');
+    if(b&&b===anchor&&!b.contains(e.relatedTarget))leaveQuick();
+  });
   // The lens duplicates only artwork. The original flyer buttons handle input.
   let active=null,glass=null,copy=null,dragged=false,origin=null;
   function clearLens(){glass?.remove();glass=copy=active=null}
@@ -183,6 +372,7 @@
     copy.style.transform='translate('+(r-x*scale)+'px,'+(r-y*scale)+'px) scale('+scale+')';
   }
   function setZoom(on){
+    hideQuick();
     clearLens();
     zoom=on;origin=null;dragged=false;
     $('zoom-tool').setAttribute('aria-pressed',String(on));
@@ -209,8 +399,13 @@
     z.addEventListener('pointerup',()=>{origin=null});
     z.addEventListener('pointercancel',()=>{origin=null;dragged=false});
   }
-  window.addEventListener('resize',()=>{clearLens();hint()});
-  document.addEventListener('keydown',e=>{if(zoom&&e.key==='Escape'&&!dialog.open)setZoom(false)});
+  window.addEventListener('resize',()=>{hideQuick();clearLens();hint()});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||dialog.open)return;
+    if(quick.contains(document.activeElement))anchor?.focus({preventScroll:true});
+    hideQuick();
+    if(zoom)setZoom(false);
+  });
   $('view').addEventListener('click',()=>requestAnimationFrame(()=>setZoom(false)));
   build();
 })();

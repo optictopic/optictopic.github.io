@@ -175,3 +175,92 @@
  #editions button:last-child{max-width:8rem}
 }
 .privacy-brief{margin:1.3rem auto 0;text-align:center;max-width:70ch}
+
+/* Flyer choices, full notices and the town-wide results list */
+#town .poster{cursor:pointer}
+#town.magnifying .poster{cursor:crosshair}
+#town .flyer-actions{display:grid;gap:.6rem}
+#town .flyer-actions button{display:flex;align-items:center;justify-content:flex-start;gap:.68rem;font-weight:700;font-size:1rem;text-align:left;line-height:1.25;border-radius:6px;padding:.82rem 1rem;min-height:48px;border:1px solid var(--pine);color:var(--pine)}
+#town .flyer-actions button:hover{background:#e7eddd;color:#203e31}
+#town .flyer-actions [data-mode=detail]{background:var(--rust);color:#fffaf1;border-color:#7b351d}
+#town .flyer-actions [data-mode=detail]:hover{background:#733017}
+#town .flyer-actions .icon{width:1.24rem;height:1.24rem}
+#quick-actions{position:fixed;width:max-content;max-width:calc(100vw - 1.5rem);z-index:9;box-shadow:0 5px 19px #2b170958;border:1px solid #704326;border-radius:7px;background:var(--cream);padding:.45rem}
+#quick-actions:before{position:absolute;content:"";top:-7px;left:var(--pointer);transform:translateX(-50%) rotate(45deg);height:12px;width:12px;background:var(--cream);border:1px solid #704326;border-bottom:0;border-right:0}
+#quick-actions.above:before{top:auto;bottom:-7px;transform:translateX(-50%) rotate(225deg)}
+#town #quick-actions .flyer-actions{gap:.28rem}
+#town #quick-actions button{min-height:42px;padding:.58rem .77rem;font-size:.98rem;border:none;position:relative}
+#open-flyer{--pad:clamp(1rem,2vw,1.8rem);padding:0 var(--pad) var(--pad);overscroll-behavior:contain;scroll-padding-top:4.5rem;max-height:92vh;max-height:92dvh}
+#open-flyer .flyer-bar{display:flex;align-items:center;gap:.5rem;position:sticky;top:0;background:var(--cream);padding-block:.7rem;z-index:3}
+#open-flyer .close{margin-bottom:0}
+#open-flyer #back-note{margin:0;font-weight:700;text-underline-offset:4px}
+#event-name:focus{outline:0}
+#open-flyer .full-desc .flyer-actions{margin-block:1rem;width:fit-content}
+#open-flyer .full-desc .where-posted{margin-top:1rem}
+#open-flyer .their-posts{padding-left:0}
+#open-flyer .their-posts button{min-height:44px}
+#open-flyer .their-posts button:hover b{color:var(--ink)}
+#open-flyer[data-mode=choice]{width:min(92%,600px)}
+#open-flyer[data-mode=choice] #flyer-content{display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:1rem 1.6rem}
+#open-flyer[data-mode=choice] .big-print{grid-row:1/3;align-self:center;transform:rotate(-2deg);margin:0;width:100%}
+#open-flyer[data-mode=choice] .choice-info{align-self:end}
+#open-flyer[data-mode=choice] .flyer-actions{align-self:start}
+#open-flyer[data-mode=choice] .from{margin-top:.45rem;color:var(--copy);font-size:.94rem}
+#open-flyer[data-mode=choice] .choice-info:first-child,#open-flyer[data-mode=choice] .choice-info:first-child+.flyer-actions,.plain #open-flyer[data-mode=choice] #flyer-content>*{grid-column:1/-1}
+#open-flyer[data-mode=similar]{width:min(92%,652px)}
+#open-flyer[data-mode=similar] #flyer-content{display:block}
+#open-flyer .matches h2{font-size:clamp(1.8rem,3.3vw,2.55rem);margin-bottom:1.45rem;text-wrap:pretty}
+#open-flyer .matches h3{color:var(--pine);font-size:.86rem;border-bottom:3px double var(--rule);margin:1.35rem 0 .05rem;padding-bottom:.5rem}
+.matches ul{list-style:none;padding:0}
+.matches li{border-bottom:1px solid var(--rule)}
+.match-row{width:100%;min-height:86px;padding:.8rem .35rem;display:flex;align-items:center;text-align:left;gap:1.05rem}
+.match-row:hover,.match-row:focus-visible{background:#f9ecd5}
+.match-row:hover strong,.match-row:focus-visible strong{text-decoration:underline;text-underline-offset:.18em}
+.match-row .match-art{flex:0 0 45px;box-shadow:0 1px 5px #431e0f33;border:2px solid #fff8ef}
+.match-row .small-ticket{display:grid;place-content:center;aspect-ratio:2/3;background:#f6e5bc;color:var(--pine);font:italic 1.03rem/1 var(--font);outline:1px solid #bf9a69;outline-offset:-3px}
+.match-text{display:grid;color:var(--copy);font-size:.94rem;line-height:1.4;gap:.12rem}
+.match-text strong{font:400 1.4rem/1.2 var(--font);letter-spacing:-.035em;color:var(--ink)}
+.match-text span{color:var(--rust);font-weight:700}
+.match-text small,.match-kind,.match-note{font-size:.9rem}
+.match-kind{margin-left:auto;white-space:nowrap;color:var(--pine)}
+.match-note{color:var(--copy);margin-top:1.3rem}
+@media(max-width:580px){
+ #open-flyer[data-mode=choice] #flyer-content{grid-template-columns:min(26%,105px) minmax(0,1fr);gap:1.15rem .95rem}
+ #open-flyer[data-mode=choice] .big-print{grid-row:1}
+ #open-flyer[data-mode=choice] .choice-info{align-self:center}
+ #open-flyer[data-mode=choice] .flyer-actions{grid-column:1/-1}
+ #open-flyer[data-mode=choice] h2{font-size:1.64rem;line-height:1.1}
+ #open-flyer[data-mode=choice] .date-where{font-size:.95rem}
+ #open-flyer[data-mode=choice] .note-type{font-size:.75rem}
+ #open-flyer .flyer-bar{padding-block:.6rem}
+ #open-flyer .match-row{padding-inline:0;gap:.86rem}
+ .match-row .match-art{flex-basis:38px}
+ .match-kind{display:none}
+ .match-text strong{font-size:1.2rem}
+ .match-text span,.match-text small{font-size:.9rem}
+ #open-flyer[data-mode=detail] .big-print{width:min(58%,190px);margin-bottom:1.2rem}
+}
+@media(max-width:370px){
+ #town .flyer-actions button{padding:.8rem .62rem;gap:.56rem}
+ #open-flyer[data-mode=choice] h2{font-size:1.46rem}
+}
+/* Keep both decisions visible on a phone turned on its side. */
+@media(max-height:460px) and (min-width:450px){
+ #open-flyer[data-mode=choice]{--pad:.9rem;max-height:97dvh}
+ #open-flyer[data-mode=choice] .flyer-bar{padding-block:.2rem}
+ #open-flyer[data-mode=choice] #flyer-content{grid-template-columns:min(29%,36dvh) minmax(0,1fr);gap:.5rem 1rem}
+ #open-flyer[data-mode=choice] .big-print{grid-row:1/3}
+ #open-flyer[data-mode=choice] .flyer-actions{grid-column:2;gap:.35rem}
+ #open-flyer[data-mode=choice] .flyer-actions button{min-height:44px;padding:.55rem .7rem}
+ #open-flyer[data-mode=choice] .choice-info h2{font-size:1.5rem;margin:.25rem 0}
+ #open-flyer[data-mode=choice] .choice-info .date-where{font-size:.92rem;line-height:1.3}
+ #open-flyer[data-mode=choice] .choice-info .from{margin-top:.18rem;font-size:.88rem}
+}
+@media(max-width:580px){
+ .match-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ #open-flyer .match-row{gap:.18rem .86rem}
+ .match-kind{display:block;margin:0;color:var(--pine);font-size:.85rem;grid-column:2}
+ .match-row .match-art{width:38px;grid-row:1/3}
+ .plain .match-row{display:block}
+ .plain .match-kind{margin-top:.18rem}
+}
